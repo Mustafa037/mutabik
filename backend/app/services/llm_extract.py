@@ -201,6 +201,8 @@ def build_prompt(method: str, ocr_text: Optional[str] = None) -> str:
 def parse_answer(text: str) -> ItemizedReceipt:
     """Model output -> :class:`ItemizedReceipt` (a surrounding Markdown code fence is tolerated).
 
+    Gemma 4 sometimes ends valid JSON with a closing fence it never opened; that is dropped too.
+
     Raises:
         ValueError: Invalid JSON or values that do not fit the schema (pydantic's
             ``ValidationError`` is a ``ValueError``).
@@ -209,6 +211,8 @@ def parse_answer(text: str) -> ItemizedReceipt:
     if cleaned.startswith("```"):
         cleaned = cleaned.split("\n", 1)[1] if "\n" in cleaned else ""
         cleaned = cleaned.rsplit("```", 1)[0]
+    elif cleaned.endswith("```"):
+        cleaned = cleaned[:-3]
     data = json.loads(cleaned)
     if not isinstance(data, dict):
         raise ValueError("the answer is not a JSON object")

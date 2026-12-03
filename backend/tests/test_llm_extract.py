@@ -112,6 +112,12 @@ def test_parse_answer_accepts_a_code_fence() -> None:
     assert len(receipt.items) == 2
 
 
+def test_parse_answer_drops_a_stray_closing_fence() -> None:
+    # Gemma 4 sometimes ends valid JSON with a fence it never opened.
+    receipt = parse_answer(_answer(28000) + "\n```")
+    assert receipt.totals.total == 28000
+
+
 def test_schema_mirrors_the_pydantic_models() -> None:
     properties = RECEIPT_SCHEMA["properties"]
     assert set(properties["items"]["items"]["properties"]) == set(LineItem.model_fields)
