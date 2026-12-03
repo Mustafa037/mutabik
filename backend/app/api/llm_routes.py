@@ -14,7 +14,9 @@ are read from ``<LLM_SAMPLES_DIR>/llm_cache`` first, so the page works without a
 
 Privacy: an upload is sent to Google's Gemini API only when the request says ``consent=true``
 (on the free tier Google may use the data to improve its products). The upload is re-encoded as
-JPEG, which also drops EXIF metadata such as the GPS position, and it is not stored.
+JPEG, which also drops EXIF metadata such as the GPS position, and the image itself is not stored.
+Like every LLM call, the answer is cached on disk (``LLM_CACHE_DIR``) together with the prompt,
+which holds the OCR text for B and D.
 """
 
 import asyncio

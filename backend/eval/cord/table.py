@@ -90,7 +90,7 @@ def render(results: list[dict[str, Any]], split: str) -> str:
     judged = results[0]["metrics"]["suspicious"]["judged"]
     lines += [
         "",
-        f"CORD v2 `{split}` split, {n} receipts. Every answer passes the same rules ({results[0]['rules']}); "
+        f"CORD v2 `{split}` split, {n} receipts. Every answer is checked by the same rules ({results[0]['rules']}); "
         "a failing answer is retried once with the violations, then flagged as suspicious.",
         "",
         f"- *Correct receipts* and *suspicious precision / recall* use the {judged} receipts whose gold labels pass the "

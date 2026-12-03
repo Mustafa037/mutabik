@@ -11,7 +11,7 @@ Usage (from ``backend/``)::
 Methods: ``A`` PaddleOCR + parser (no LLM), ``B`` OCR text -> Gemini, ``C`` image -> Gemini,
 ``D`` image + OCR text -> Gemini, ``B-open`` OCR text -> an open-weights model (``OPEN_MODEL``,
 default Gemma 4 on the same Gemini API key), ``B-groq`` OCR text -> Groq (``GROQ_MODEL``).
-Every answer passes the same rules (:func:`eval.cord.cord_rules`); a failing answer is retried once
+Every answer is checked by the same rules (:func:`eval.cord.cord_rules`); a failing answer is retried once
 with the violations, then marked suspicious.
 
 Results go to ``eval/results/cord_<split>_<method>.json`` (``..._first<N>.json`` with ``--limit``).
@@ -48,7 +48,7 @@ METHOD_SPECS: Final[dict[str, Optional[tuple[str, str, Optional[str]]]]] = {
     "B-open": ("B", "gemini", "OPEN_MODEL"),
     "B-groq": ("B", "groq", None),
 }
-DEFAULT_OPEN_MODEL: Final[str] = "gemma-4-31b-it"
+DEFAULT_OPEN_MODEL: Final[str] = "gemma-4-26b-a4b-it"
 MAX_CONSECUTIVE_ERRORS: Final[int] = 3
 EXIT_INCOMPLETE: Final[int] = 3
 

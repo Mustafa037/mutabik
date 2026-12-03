@@ -121,7 +121,7 @@ Kalemleri (ad, adet, birim fiyat, tutar) ve toplamları bir LLM okur, sonucu `se
 | `POST /llm/extract` | `method` (B: OCR metni, C: görsel, D: ikisi) + `sample_id` ya da `file` ve `consent=true` |
 
 - Her çağrı `services/llm_client.py`'den geçer: disk önbelleği (anahtar = sağlayıcı + model + prompt + görselin özeti + şema), dakika başına istek sınırı, 429/503'te üstel bekleme, günlük kota bitince `QuotaExhausted`. Örnek fişlerin cevapları önce `fixture/llm_cache`'ten okunur, bu yüzden anahtarsız çalışır.
-- **Gizlilik:** yüklenen fiş Gemini'ye yalnızca `consent=true` ile gider (ücretsiz katmanda veriler Google'ın ürün geliştirmesinde kullanılabilir). Görsel JPEG'e yeniden kodlanır (EXIF/GPS düşer) ve saklanmaz.
+- **Gizlilik:** yüklenen fiş Gemini'ye yalnızca `consent=true` ile gider (ücretsiz katmanda veriler Google'ın ürün geliştirmesinde kullanılabilir). Görsel JPEG'e yeniden kodlanır (EXIF/GPS düşer), görselin kendisi saklanmaz. Her LLM çağrısı gibi cevap diskteki önbelleğe yazılır; B ve D'de prompt'taki OCR metni de onunla birlikte durur.
 - Yöntem karşılaştırması `backend/eval/cord/` ile yapılır; sonuç tablosu README'de.
 
 ## 5. Arayüz — `frontend/app.py`, `ui.py`, `styles.css`
