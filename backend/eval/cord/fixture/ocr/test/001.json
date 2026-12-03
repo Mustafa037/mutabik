@@ -1,0 +1,21 @@
+{
+ "id": "001",
+ "pipeline": {
+  "text": "J.SIB PROHO  17500\nY.B.BAT  46000\nY.B&SO PROM  27500\nT O T A L  9 1 000\nC A S H  9 1 000",
+  "mean_confidence": 0.9355,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "unknown"
+  },
+  "seconds": 5.666
+ },
+ "text": "J.STB PROMO  17500\nY.B.BAT  46000\nY.BASO PROM  27500\nTOTAL  91000\nCASH  91000",
+ "mean_confidence": 0.9759,
+ "seconds": 1.218
+}

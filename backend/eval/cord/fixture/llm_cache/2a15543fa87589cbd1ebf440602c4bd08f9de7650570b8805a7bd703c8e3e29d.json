@@ -1,0 +1,12 @@
+{
+ "key": "2a15543fa87589cbd1ebf440602c4bd08f9de7650570b8805a7bd703c8e3e29d",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "created": "2026-12-03T10:12:38+00:00",
+ "latency_ms": 1329.0,
+ "prompt_tokens": 1419,
+ "output_tokens": 310,
+ "image_sha256": "413474ee01cc39338be7edd8640addff0c5020aca8c9d49839063b6fe460d15b",
+ "prompt": "You extract data from a shop receipt. Return only JSON that matches the schema.\n\nitems: one entry per purchased product line, in printed order.\n- name: the item name as printed.\n- qty: the printed quantity (null if not printed).\n- unit_price: the printed price of one unit (null if not printed).\n- line_total: the printed amount of the line (null if not printed).\n- An add-on or modifier printed with its own non-zero price is a separate item. Skip lines without a\n  price that only describe the item above, and skip cancelled / void lines.\n- A discount, voucher or promotion is not an item, even when it is printed among the items: put it in\n  totals.discount instead.\ntotals: amounts printed in the receipt footer, null when not printed.\n- subtotal, discount (all discounts together, as a positive number), service (service charge), tax,\n  total (the grand total to pay; not the cash tendered and not the change).\n\nNumbers: copy them exactly as printed, as plain JSON numbers without currency symbols or thousands\nseparators. Receipts use \",\" or \".\" as thousands separator: 28,000 and 28.000 both mean 28000;\na separator followed by two digits is a decimal point (5.50 or 5,50 mean 5.5).\nNever calculate a value that is not printed, and never change a number to make the arithmetic work:\nthe numbers are checked independently.\n\nThe receipt image is attached.",
+ "text": "{\n  \"items\": [\n    {\n      \"name\": \"[LG] BLACK SAKURA\",\n      \"qty\": 1,\n      \"unit_price\": 59091,\n      \"line_total\": 59091\n    },\n    {\n      \"name\": \"LONGAN\",\n      \"qty\": 1,\n      \"unit_price\": 0,\n      \"line_total\": 0\n    },\n    {\n      \"name\": \"ROASTED ALMOND\",\n      \"qty\": 1,\n      \"unit_price\": 0,\n      \"line_total\": 0\n    },\n    {\n      \"name\": \"MANGGO\",\n      \"qty\": 1,\n      \"unit_price\": 0,\n      \"line_total\": 0\n    },\n    {\n      \"name\": \"MINERAL WATER (bundling) 5k\",\n      \"qty\": 1,\n      \"unit_price\": 4545,\n      \"line_total\": 4545\n    }\n  ],\n  \"totals\": {\n    \"subtotal\": 63636,\n    \"discount\": null,\n    \"service\": null,\n    \"tax\": 6364,\n    \"total\": 70000\n  }\n}"
+}

@@ -1,0 +1,12 @@
+{
+ "key": "377ec0b4d72289e011a7cfe0d1747a2a9263da84c566986c5ac3264f3f68c52a",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "created": "2026-12-03T12:03:03+00:00",
+ "latency_ms": 10812.0,
+ "prompt_tokens": 491,
+ "output_tokens": 165,
+ "image_sha256": null,
+ "prompt": "You extract data from a shop receipt. Return only JSON that matches the schema.\n\nitems: one entry per purchased product line, in printed order.\n- name: the item name as printed.\n- qty: the printed quantity (null if not printed).\n- unit_price: the printed price of one unit (null if not printed).\n- line_total: the printed amount of the line (null if not printed).\n- An add-on or modifier printed with its own non-zero price is a separate item. Skip lines without a\n  price that only describe the item above, and skip cancelled / void lines.\n- A discount, voucher or promotion is not an item, even when it is printed among the items: put it in\n  totals.discount instead.\ntotals: amounts printed in the receipt footer, null when not printed.\n- subtotal, discount (all discounts together, as a positive number), service (service charge), tax,\n  total (the grand total to pay; not the cash tendered and not the change).\n\nNumbers: copy them exactly as printed, as plain JSON numbers without currency symbols or thousands\nseparators. Receipts use \",\" or \".\" as thousands separator: 28,000 and 28.000 both mean 28000;\na separator followed by two digits is a decimal point (5.50 or 5,50 mean 5.5).\nNever calculate a value that is not printed, and never change a number to make the arithmetic work:\nthe numbers are checked independently.\n\nOCR text of the receipt in reading order (it may contain recognition errors):\n<<<\nKupon15  100,000\nADD CHICKEN BOX  909\nSubtotal  100,909\nPB107  10,091\nTotal  111,000\nCash  Rp.111.008\n>>>\n\nBefore answering, check every amount against the text: a dot or comma followed by exactly three digits separates thousands and is never a decimal point (20.000 is 20000, 63,636 is 63636, 1.818 is 1818).",
+ "text": "{\n  \"items\": [\n    {\n      \"name\": \"Kupon15\",\n      \"qty\": null,\n      \"unit_price\": null,\n      \"line_total\": 100000\n    },\n    {\n      \"name\": \"ADD CHICKEN BOX\",\n      \"qty\": null,\n      \"unit_price\": null,\n      \"line_total\": 909\n    }\n  ],\n  \"totals\": {\n    \"subtotal\": 100909,\n    \"discount\": null,\n    \"service\": null,\n    \"tax\": 10091,\n    \"total\": 111000\n  }\n}"
+}

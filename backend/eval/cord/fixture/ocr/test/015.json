@@ -1,0 +1,21 @@
+{
+ "id": "015",
+ "pipeline": {
+  "text": "",
+  "mean_confidence": 0.0,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "unknown"
+  },
+  "seconds": 1.226
+ },
+ "text": "XXI\ncale\nAX\ndentm\nLemon Tea L)  25.000\n1  Caramel Small  38.000\nTOTAL  63.000\nCASH  70.000\nCHANGED  7.000",
+ "mean_confidence": 0.8974,
+ "seconds": 0.678
+}

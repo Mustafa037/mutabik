@@ -1,0 +1,21 @@
+{
+ "id": "002",
+ "pipeline": {
+  "text": "CHANGE  CASH  TOTAL 1Tt :1S  TOTAL SAitS  SUB T01Al\nHICONUT  ISAINE\n1 JELLY\nOueue No:102\n72.000  100.000  28.000  28,000  4,000  24.000\n+",
+  "mean_confidence": 0.9094,
+  "rotation": "90 degrees clockwise",
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 5.204
+ },
+ "text": "SMIMEMTL  24.000\nCONUT JELLY(L  4,000\nSUB TOIA  28,000\nTOTALSAS  28.000\nTOTALITS  1\nCASH  100,000\nCHANGE  72.000\nJueue No:102",
+ "mean_confidence": 0.9094,
+ "seconds": 0.827
+}

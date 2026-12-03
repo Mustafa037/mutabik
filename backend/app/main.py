@@ -22,6 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app import __version__
+from app.api.llm_routes import router as llm_router
 from app.api.routes import router
 from app.db.database import dispose_engine, init_db
 from app.services.ocr_engine import get_ocr_engine
@@ -88,6 +89,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(router)
+app.include_router(llm_router)
 # Mobile PWA (plain HTML/JS, same origin as the API). Mounted last so it never shadows /api.
 app.mount("/m", StaticFiles(directory=Path(__file__).parent / "static" / "m", html=True), name="mobile")
 

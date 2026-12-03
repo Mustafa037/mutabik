@@ -1,0 +1,21 @@
+{
+ "id": "006",
+ "pipeline": {
+  "text": "1 :GG TART  13,000\n2 CHOCO CUSARD PASTRY  24,300\n1 REDBEAN BIEAD  9,000\nTOTAL  46,000\nCASH  50,000\nCHANC:E  4,000",
+  "mean_confidence": 0.9671,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 7.332
+ },
+ "text": "FLE\n1=GGTART  13,000\n2 CHOCO CUSARD PASTRY  24,000\n1REDBEANBIEAD  9,000\nTOTAL  46,000\nCASH  50,000\nCHANCE  4,000",
+ "mean_confidence": 0.9121,
+ "seconds": 0.791
+}

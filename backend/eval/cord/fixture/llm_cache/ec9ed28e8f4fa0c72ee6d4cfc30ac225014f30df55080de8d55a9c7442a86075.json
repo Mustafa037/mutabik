@@ -1,0 +1,12 @@
+{
+ "key": "ec9ed28e8f4fa0c72ee6d4cfc30ac225014f30df55080de8d55a9c7442a86075",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "created": "2026-12-03T10:11:08+00:00",
+ "latency_ms": 1531.0,
+ "prompt_tokens": 1419,
+ "output_tokens": 215,
+ "image_sha256": "910372079a2bbafc0857931d252608876e3ba6e3ab1b99947f159192f42c9676",
+ "prompt": "You extract data from a shop receipt. Return only JSON that matches the schema.\n\nitems: one entry per purchased product line, in printed order.\n- name: the item name as printed.\n- qty: the printed quantity (null if not printed).\n- unit_price: the printed price of one unit (null if not printed).\n- line_total: the printed amount of the line (null if not printed).\n- An add-on or modifier printed with its own non-zero price is a separate item. Skip lines without a\n  price that only describe the item above, and skip cancelled / void lines.\n- A discount, voucher or promotion is not an item, even when it is printed among the items: put it in\n  totals.discount instead.\ntotals: amounts printed in the receipt footer, null when not printed.\n- subtotal, discount (all discounts together, as a positive number), service (service charge), tax,\n  total (the grand total to pay; not the cash tendered and not the change).\n\nNumbers: copy them exactly as printed, as plain JSON numbers without currency symbols or thousands\nseparators. Receipts use \",\" or \".\" as thousands separator: 28,000 and 28.000 both mean 28000;\na separator followed by two digits is a decimal point (5.50 or 5,50 mean 5.5).\nNever calculate a value that is not printed, and never change a number to make the arithmetic work:\nthe numbers are checked independently.\n\nThe receipt image is attached.",
+ "text": "{\n  \"items\": [\n    {\n      \"name\": \"[REG] BLACK SAKURA\",\n      \"qty\": 1,\n      \"unit_price\": 45455,\n      \"line_total\": 45455\n    },\n    {\n      \"name\": \"COOKIE DOH SAUCES\",\n      \"qty\": 1,\n      \"unit_price\": 0,\n      \"line_total\": 0\n    },\n    {\n      \"name\": \"NATA DE COCO\",\n      \"qty\": 1,\n      \"unit_price\": 0,\n      \"line_total\": 0\n    }\n  ],\n  \"totals\": {\n    \"subtotal\": 45455,\n    \"discount\": null,\n    \"service\": null,\n    \"tax\": 4545,\n    \"total\": 50000\n  }\n}"
+}

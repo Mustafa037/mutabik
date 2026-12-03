@@ -1,0 +1,12 @@
+{
+ "key": "946f9968a3b3fc6b85297c324938cb3cc961b348dfabb1fbb95d2b262589fa19",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "created": "2026-12-03T10:13:12+00:00",
+ "latency_ms": 16875.0,
+ "prompt_tokens": 1419,
+ "output_tokens": 174,
+ "image_sha256": "26d34a136b9c69d6299e98fcf3391729fa3824bdbe968f98a91c9eb7f9c817d0",
+ "prompt": "You extract data from a shop receipt. Return only JSON that matches the schema.\n\nitems: one entry per purchased product line, in printed order.\n- name: the item name as printed.\n- qty: the printed quantity (null if not printed).\n- unit_price: the printed price of one unit (null if not printed).\n- line_total: the printed amount of the line (null if not printed).\n- An add-on or modifier printed with its own non-zero price is a separate item. Skip lines without a\n  price that only describe the item above, and skip cancelled / void lines.\n- A discount, voucher or promotion is not an item, even when it is printed among the items: put it in\n  totals.discount instead.\ntotals: amounts printed in the receipt footer, null when not printed.\n- subtotal, discount (all discounts together, as a positive number), service (service charge), tax,\n  total (the grand total to pay; not the cash tendered and not the change).\n\nNumbers: copy them exactly as printed, as plain JSON numbers without currency symbols or thousands\nseparators. Receipts use \",\" or \".\" as thousands separator: 28,000 and 28.000 both mean 28000;\na separator followed by two digits is a decimal point (5.50 or 5,50 mean 5.5).\nNever calculate a value that is not printed, and never change a number to make the arithmetic work:\nthe numbers are checked independently.\n\nThe receipt image is attached.",
+ "text": "{\n  \"items\": [\n    {\n      \"name\": \"AMBUSH DBL CHS\",\n      \"qty\": 4,\n      \"unit_price\": null,\n      \"line_total\": 60000\n    },\n    {\n      \"name\": \"AMBUSH CHS BUR\",\n      \"qty\": 10,\n      \"unit_price\": null,\n      \"line_total\": 100000\n    }\n  ],\n  \"totals\": {\n    \"subtotal\": 160000,\n    \"discount\": null,\n    \"service\": null,\n    \"tax\": 16000,\n    \"total\": 176000\n  }\n}"
+}

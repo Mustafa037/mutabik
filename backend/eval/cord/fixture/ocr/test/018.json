@@ -1,0 +1,21 @@
+{
+ "id": "018",
+ "pipeline": {
+  "text": "Propolis Cair 1  156000\n156000\nSub Toial\n156000\nTunai  156000\nKembalian  Rp.0",
+  "mean_confidence": 0.9936,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "unknown"
+  },
+  "seconds": 3.056
+ },
+ "text": "Propolis Cair 1  156000\n156000\nSub Total  156000\nTunai  156000\nKombalian  Rp.0",
+ "mean_confidence": 0.9585,
+ "seconds": 0.502
+}

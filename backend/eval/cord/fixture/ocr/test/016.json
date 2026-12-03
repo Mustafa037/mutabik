@@ -1,0 +1,23 @@
+{
+ "id": "016",
+ "pipeline": {
+  "text": "1 [LG] BLACK SAKURA  59,091\n1 LDNGAN  0\n1 ROASTED ALMOND  0\n1 N ANGGO  0\n1 VlNERAL WATER (bundling) 5k  4.545\nSub Total  63,636\nPB1 (10%)  6,364\nRounding  0\nTotal  70,000\nCash Payment  100,000\nChange  30,000\nA  KWW",
+  "mean_confidence": 0.9566,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [
+    "10"
+   ],
+   "locale": "en"
+  },
+  "seconds": 5.937
+ },
+ "text": "1[LG]BLACK SAKURA  59,091\n1LONGAN  0\n1ROASTED ALMOND  0\n1 NANGGO  0\n1 VINERAL. WATER(bundling) 5k  4,545\nSub Total  63,636\nPB110%  6,364\nRounding  0\nTotal  70,000\nCash Payment  100,000\nChange  30,000\nkk  ***",
+ "mean_confidence": 0.929,
+ "seconds": 1.304
+}

@@ -1,0 +1,21 @@
+{
+ "id": "011",
+ "pipeline": {
+  "text": "1 64NA8ERRY FRESH CREAM CAK.230.000\nTOTAL  230,000  230.000\nCASH  0\nCHANGE",
+  "mean_confidence": 0.982,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 2.72
+ },
+ "text": "1BANABERRYFRESH CREAM CAK230.000\nTOTAL  230,000  230,000\nCASH  0\nCHANGE",
+ "mean_confidence": 0.9546,
+ "seconds": 0.439
+}

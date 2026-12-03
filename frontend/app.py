@@ -8,6 +8,9 @@ Layout
                 (only after a receipt was read).
 * Dashboard   - key figures, charts by category / month / merchant (from ``/stats``) and the
                 latest receipts with filters, CSV download, merge and delete.
+* LLM page    - ``/llm``: line items read by an LLM (methods B / C / D) and judged by the item
+                rules; bundled CORD receipts work without an API key, your own receipt is sent
+                to Google Gemini only after the consent box is ticked.
 
 Look and feel: ``styles.css`` (design tokens, light and dark) and ``ui.py`` (HTML components);
 the reasoning is in ``docs/DESIGN.md``. The app only talks to the FastAPI back-end
@@ -31,6 +34,7 @@ from ui import (
     BarRow,
     ColumnRow,
     Kpi,
+    RuleCheck,
     TableRow,
     bars_card_html,
     brand_header_html,
@@ -38,9 +42,12 @@ from ui import (
     charts_grid_html,
     columns_card_html,
     empty_state_html,
+    hint_html,
     kpi_grid_html,
+    ledger_html,
     legend_html,
     notes_html,
+    rules_html,
     sample_text_html,
     section_title_html,
     status_card_html,
@@ -105,6 +112,29 @@ SOURCE_CAMERA = "Kamera"
 SOURCE_FILE = "Dosya"
 SOURCE_SAMPLE = "Örnek fiş"
 SOURCES = [SOURCE_CAMERA, SOURCE_FILE, SOURCE_SAMPLE]
+
+LLM_TIMEOUT_S = 300  # a retry plus the free tier's rate limit can take minutes
+#: method -> (short label for the segmented control, what goes to the model)
+LLM_METHODS = {
+    "B": ("B · Metin", "B: PaddleOCR metni → LLM"),
+    "C": ("C · Görsel", "C: fiş görseli → LLM"),
+    "D": ("D · İkisi", "D: görsel + PaddleOCR metni → LLM"),
+}
+LLM_SOURCE_SAMPLE = "CORD örneği"
+LLM_SOURCE_UPLOAD = "Kendi fişim"
+LLM_CONSENT = (
+    "Bu görselin Google Gemini API'sine gönderilmesini onaylıyorum. Ücretsiz katmanda Google gönderilen "
+    "verileri ürünlerini geliştirmek için kullanabilir; kişisel bilgi içeren fiş yüklemeyin."
+)
+LLM_LINE_RULE = "line_total_mismatch"
+#: (operator, label, field) rows of the totals ledger on the LLM page
+LLM_TOTALS = [
+    ("", "Ara toplam", "subtotal"),
+    ("−", "İndirim", "discount"),
+    ("+", "Servis", "service"),
+    ("+", "Vergi", "tax"),
+    ("=", "Toplam", "total"),
+]
 
 
 class ApiError(Exception):
@@ -222,6 +252,36 @@ def refresh_data() -> None:
     fetch_recent.clear()
     fetch_csv.clear()
     fetch_merchants.clear()
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def fetch_llm_samples() -> list[dict[str, Any]]:
+    """``GET /llm/samples`` - bundled CORD receipts (their answers are cached: no API key needed)."""
+    return _request("GET", "/llm/samples").json()
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def fetch_llm_sample_image(sample_id: str) -> bytes:
+    """``GET /llm/samples/{id}/image`` - the JPEG of one bundled CORD receipt."""
+    return _request("GET", f"/llm/samples/{sample_id}/image").content
+
+
+def llm_extract(
+    method: str,
+    *,
+    sample_id: Optional[str] = None,
+    upload: Optional[tuple[str, bytes, str]] = None,
+    consent: bool = False,
+) -> dict[str, Any]:
+    """``POST /llm/extract`` - one LLM method on a bundled sample, or on an upload (needs ``consent``)."""
+    data = {"method": method}
+    if sample_id is not None:
+        data["sample_id"] = sample_id
+    files = None
+    if upload is not None:
+        files = {"file": upload}
+        data["consent"] = "true" if consent else "false"
+    return _request("POST", "/llm/extract", timeout=LLM_TIMEOUT_S, data=data, files=files).json()
 
 
 # ---------------------------------------------------------------------------
@@ -455,6 +515,86 @@ def build_changes(receipt: dict[str, Any], form: dict[str, Any]) -> dict[str, An
     if form["category"] != (receipt.get("category") or "other"):
         changes["category"] = form["category"]
     return changes
+
+
+def format_amount(value: Optional[Decimal]) -> str:
+    """Amount without currency, Turkish style; whole numbers without decimals (``28000`` -> ``28.000``)."""
+    if value is None:
+        return "—"
+    return format_int(int(value)) if value == value.to_integral_value() else format_number(value)
+
+
+def llm_item_rows(result: dict[str, Any]) -> list[dict[str, str]]:
+    """Rows of the LLM item table: name, quantity, unit price, amount and the line rule as text."""
+    receipt = result.get("receipt") or {}
+    broken = {v.get("item_index") for v in result.get("violations", []) if v.get("kind") == LLM_LINE_RULE}
+    rows: list[dict[str, str]] = []
+    for index, item in enumerate(receipt.get("items", [])):
+        qty, unit, amount = (to_decimal(item.get(key)) for key in ("qty", "unit_price", "line_total"))
+        if index in broken:
+            rule = "✗ tutmuyor"
+        elif qty is not None and unit is not None and amount is not None:
+            rule = "✓ tutuyor"
+        else:
+            rule = "— kontrol yok"
+        rows.append(
+            {
+                "Kalem": item.get("name") or "—",
+                "Adet": format_amount(qty),
+                "Birim fiyat": format_amount(unit),
+                "Tutar": format_amount(amount),
+                "Satır kuralı": rule,
+            }
+        )
+    return rows
+
+
+def llm_rule_checks(result: dict[str, Any]) -> list[RuleCheck]:
+    """The rules applied to the final LLM answer (the failure text is what the model was sent back)."""
+    receipt = result.get("receipt")
+    if receipt is None:
+        return [RuleCheck("Geçerli JSON cevabı", False, result.get("error") or "Model okunabilir bir cevap vermedi.")]
+    violations = result.get("violations", [])
+    line_title = "Satırlar: adet × birim fiyat = tutar"
+    broken_lines = [v for v in violations if v.get("kind") == LLM_LINE_RULE]
+    checkable = sum(
+        1 for item in receipt.get("items", []) if all(item.get(key) is not None for key in ("qty", "unit_price", "line_total"))
+    )
+    if broken_lines:
+        lines = RuleCheck(line_title, False, " ".join(v.get("message", "") for v in broken_lines))
+    elif checkable:
+        lines = RuleCheck(line_title, True, f"{checkable} satır kontrol edildi.")
+    else:
+        lines = RuleCheck(line_title, None, "Adet ve birim fiyatı birlikte basılı satır yok.")
+    broken_total = [v for v in violations if v.get("kind") != LLM_LINE_RULE]
+    accepted = "Vergi dahil fiyatlar" + (" ve 100/500 rupiahlık nakit yuvarlaması" if result.get("source") == "sample" else "")
+    total = RuleCheck(
+        "Toplam: kalemler − indirim + servis + vergi = toplam",
+        not broken_total,
+        " ".join(v.get("message", "") for v in broken_total) if broken_total else f"{accepted} da kabul edilir.",
+    )
+    return [lines, total]
+
+
+def llm_status(result: dict[str, Any]) -> tuple[str, str]:
+    """``(tone, sentence)`` verdict of an LLM answer; tone is ``ok``, ``warn`` or ``bad``."""
+    if result.get("receipt") is None:
+        return "bad", "Model geçerli bir cevap vermedi; fiş şüpheli olarak işaretlendi."
+    if result.get("suspicious"):
+        return "warn", "Şüpheli: kurallar ikinci denemeden sonra da tutmadı. Bu fişe bir insan bakmalı."
+    if result.get("attempts", 1) > 1:
+        return "ok", "Kurallar ikinci denemede tuttu: ilk cevabın hatası modele geri gönderildi ve model düzeltti."
+    return "ok", "Kurallar ilk denemede tuttu."
+
+
+def llm_meta(result: dict[str, Any]) -> str:
+    """``gemini-3.1-flash-lite · 2,5 sn · 1.020 token · 1 çağrı, 1 önbellekten``."""
+    tokens = int(result.get("prompt_tokens") or 0) + int(result.get("output_tokens") or 0)
+    seconds = f"{float(result.get('latency_ms') or 0) / 1000:.1f}".replace(".", ",")
+    calls = f"{result.get('attempts', 1)} çağrı"
+    if result.get("cached_calls"):
+        calls += f", {result['cached_calls']} önbellekten"
+    return " · ".join([result.get("model") or "model yok", f"{seconds} sn", f"{format_int(tokens)} token", calls])
 
 
 # ---------------------------------------------------------------------------
@@ -886,11 +1026,104 @@ def render_recent_table() -> None:
             )
 
 
-def main() -> None:
-    """Page entry point."""
-    st.set_page_config(page_title="Fiş Mutabakat", page_icon=brand_icon(), layout="wide")
-    inject_styles()
-    st.markdown(brand_header_html(), unsafe_allow_html=True)
+def run_llm(
+    method: str,
+    *,
+    sample_id: Optional[str] = None,
+    upload: Optional[tuple[str, bytes, str]] = None,
+    consent: bool = False,
+) -> None:
+    """Call ``/llm/extract`` and keep the outcome in ``st.session_state['llm_result']``."""
+    st.session_state.pop("llm_result", None)
+    st.session_state.pop("llm_error", None)
+    try:
+        with st.spinner("Model cevap veriyor... (kurallar tutmazsa bir kez daha sorulur)"):
+            st.session_state["llm_result"] = llm_extract(method, sample_id=sample_id, upload=upload, consent=consent)
+    except ApiError as exc:
+        st.session_state["llm_error"] = str(exc)
+
+
+def render_llm_source() -> None:
+    """Left card of the LLM page: a bundled CORD receipt or your own, and the method."""
+    with st.container(border=True, key="card_llm_source"):
+        st.markdown(
+            card_title_html("Fiş ve yöntem", "CORD örnekleri önbellekten cevaplanır; API anahtarı gerekmez."),
+            unsafe_allow_html=True,
+        )
+        source = sticky_choice(
+            "Kaynak", [LLM_SOURCE_SAMPLE, LLM_SOURCE_UPLOAD], key="llm_source", default=LLM_SOURCE_SAMPLE, label_visibility="collapsed"
+        )
+        sample_id: Optional[str] = None
+        upload = None
+        consent = False
+        if source == LLM_SOURCE_SAMPLE:
+            try:
+                samples = fetch_llm_samples()
+            except ApiError as exc:
+                samples = []
+                st.error(str(exc))
+            if samples:
+                sample_id = st.selectbox("CORD örneği", [sample["id"] for sample in samples], key="llm_sample")
+                try:
+                    st.image(fetch_llm_sample_image(sample_id), caption=f"CORD v2 · {sample_id}", width=320)
+                except ApiError as exc:
+                    st.warning(str(exc))
+            else:
+                st.info("Paketlenmiş CORD örneği bulunamadı.")
+            ready = sample_id is not None
+        else:
+            upload = st.file_uploader("Fiş görseli", key="llm_upload", label_visibility="collapsed")
+            if upload is not None:
+                st.image(upload, caption=upload.name, width=320)
+            consent = st.checkbox(LLM_CONSENT, key="llm_consent")
+            ready = upload is not None and consent
+        method = sticky_choice(
+            "Yöntem", list(LLM_METHODS), key="llm_method", default="C", format_func=lambda m: LLM_METHODS[m][0]
+        )
+        st.markdown(hint_html(LLM_METHODS[method][1]), unsafe_allow_html=True)
+        if st.button("Kalemleri çıkar", key="llm_run", type="primary", disabled=not ready):
+            payload = (upload.name, upload.getvalue(), upload.type or "application/octet-stream") if upload is not None else None
+            run_llm(method, sample_id=sample_id, upload=payload, consent=consent)
+
+
+def render_llm_result() -> None:
+    """Right side of the LLM page: verdict, rule checks, items and totals."""
+    error = st.session_state.get("llm_error")
+    if error:
+        st.error(error)
+        return
+    result = st.session_state.get("llm_result")
+    if result is None:
+        with st.container(border=True, key="card_llm_idle"):
+            st.markdown(
+                empty_state_html("Henüz çıkarım yapılmadı", "Soldan bir fiş ve yöntem seçip “Kalemleri çıkar”a basın."),
+                unsafe_allow_html=True,
+            )
+        return
+    tone, sentence = llm_status(result)
+    {"ok": st.success, "warn": st.warning, "bad": st.error}[tone](sentence)
+    with st.container(border=True, key="card_llm_result"):
+        title = f"{result.get('sample_id') or 'Kendi fişiniz'} · yöntem {result.get('method', '?')}"
+        st.markdown(card_title_html(title, llm_meta(result)), unsafe_allow_html=True)
+        st.markdown(rules_html(llm_rule_checks(result)), unsafe_allow_html=True)
+        rows = llm_item_rows(result)
+        if rows:
+            st.dataframe(rows, hide_index=True, use_container_width=True)
+        receipt = result.get("receipt")
+        if receipt is not None:
+            totals = receipt.get("totals", {})
+            rows = [(op, label, format_amount(to_decimal(totals.get(key)))) for op, label, key in LLM_TOTALS]
+            st.markdown(ledger_html(rows), unsafe_allow_html=True)
+    if result.get("attempts", 1) > 1 and result.get("first_violations"):
+        with st.expander("İlk cevabın bozduğu kurallar (modele geri gönderilen mesaj)"):
+            st.code("\n".join(v.get("message", "") for v in result["first_violations"]), language=None, wrap_lines=True)
+    if result.get("ocr_text"):
+        with st.expander("Modele gönderilen OCR metni"):
+            st.code(result["ocr_text"], language=None)
+
+
+def render_home() -> None:
+    """Receipt reconciliation page: add a receipt, check it, track spending."""
     left, right = st.columns([1, 1.25], gap="medium")
     with left:
         render_source_panel()
@@ -898,6 +1131,37 @@ def main() -> None:
         render_result_summary()
     render_result_details()
     render_dashboard()
+
+
+def render_llm_page() -> None:
+    """LLM line-item extraction: the model proposes, the rules decide."""
+    st.markdown(
+        section_title_html(
+            "LLM ile kalem çıkarımı",
+            "Model önerir, kurallar karar verir: tutmayan cevap bir kez daha sorulur, yine tutmazsa şüpheli işaretlenir.",
+        ),
+        unsafe_allow_html=True,
+    )
+    left, right = st.columns([1, 1.25], gap="medium")
+    with left:
+        render_llm_source()
+    with right:
+        render_llm_result()
+
+
+def main() -> None:
+    """Entry point: shared header and page links, then the chosen page."""
+    st.set_page_config(page_title="Fiş Mutabakat", page_icon=brand_icon(), layout="wide")
+    pages = [
+        st.Page(render_home, title="Fiş mutabakatı", default=True),
+        st.Page(render_llm_page, title="LLM ile kalem çıkarımı", url_path="llm"),
+    ]
+    page = st.navigation(pages, position="hidden")  # Streamlit's sidebar is hidden with the rest of its chrome
+    inject_styles()
+    st.markdown(brand_header_html(), unsafe_allow_html=True)
+    for column, target in zip(st.columns([1, 1, 3]), pages):
+        column.page_link(target)
+    page.run()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+{
+ "id": "008",
+ "pipeline": {
+  "text": "1 [REG] BLACK SAKURA  45,455\n1 COOKIE DOH SAUCES  0\n1 NATA DE COCO  0\nSub Total  45.455\nPB1 (1C%)  4.545\nRounding  0\nTotal  50,000\nCard Payment  50,000\nAKA",
+  "mean_confidence": 0.9597,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 5.11
+ },
+ "text": "I[REG]BLACKSAKURA  45,455\n1COOKIE DOH SAUCES  0\n1 NATA DE COCO  0\nSub Total  45,455\nPB1(16%  4.545\nRounding  0\nTotal  50,000\nCard Payment  50,000\nKKA  kkA",
+ "mean_confidence": 0.8927,
+ "seconds": 1.241
+}

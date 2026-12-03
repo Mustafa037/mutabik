@@ -1,0 +1,12 @@
+{
+ "key": "70d0321c892b0f71cbc1d0dc65e747d643b475dc780701aaa76a658816b2652c",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "created": "2026-12-03T11:41:05+00:00",
+ "latency_ms": 1860.0,
+ "prompt_tokens": 1551,
+ "output_tokens": 174,
+ "image_sha256": "2f43f90f4470e7a64904c9429c208b73db32e3703bc2660da5eec35eefadd2ac",
+ "prompt": "You extract data from a shop receipt. Return only JSON that matches the schema.\n\nitems: one entry per purchased product line, in printed order.\n- name: the item name as printed.\n- qty: the printed quantity (null if not printed).\n- unit_price: the printed price of one unit (null if not printed).\n- line_total: the printed amount of the line (null if not printed).\n- An add-on or modifier printed with its own non-zero price is a separate item. Skip lines without a\n  price that only describe the item above, and skip cancelled / void lines.\n- A discount, voucher or promotion is not an item, even when it is printed among the items: put it in\n  totals.discount instead.\ntotals: amounts printed in the receipt footer, null when not printed.\n- subtotal, discount (all discounts together, as a positive number), service (service charge), tax,\n  total (the grand total to pay; not the cash tendered and not the change).\n\nNumbers: copy them exactly as printed, as plain JSON numbers without currency symbols or thousands\nseparators. Receipts use \",\" or \".\" as thousands separator: 28,000 and 28.000 both mean 28000;\na separator followed by two digits is a decimal point (5.50 or 5,50 mean 5.5).\nNever calculate a value that is not printed, and never change a number to make the arithmetic work:\nthe numbers are checked independently.\n\nThe receipt image is attached.\n\nOCR text of the receipt in reading order (it may contain recognition errors; trust the image when the two disagree):\n<<<\nOD JOURNEY\nFERE\nSOKLAH  43.6  43.6  AFUNC\nA.MIERALCELAS  13.000  3.000\nTOITAL  46.63\nDFF  46.63\n110.00%  4.66\nCAD TOTAL  51.300  SA\nTLNAT  2.00\nKEMBALT  700\n>>>",
+ "text": "{\n  \"items\": [\n    {\n      \"name\": \"BASO KUAH\",\n      \"qty\": 1,\n      \"unit_price\": 43636,\n      \"line_total\": 43636\n    },\n    {\n      \"name\": \"A.MINERAL GELAS\",\n      \"qty\": 1,\n      \"unit_price\": 3000,\n      \"line_total\": 3000\n    }\n  ],\n  \"totals\": {\n    \"subtotal\": 46636,\n    \"discount\": null,\n    \"service\": null,\n    \"tax\": 4664,\n    \"total\": 51300\n  }\n}"
+}

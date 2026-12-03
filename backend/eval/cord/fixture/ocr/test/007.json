@@ -1,0 +1,21 @@
+{
+ "id": "007",
+ "pipeline": {
+  "text": "Cash  Total  P8(10%)  Subtotal  Kupon 15.\nADO CHICKEN BOX\nRp111,000  10,091  100,  100,000",
+  "mean_confidence": 0.8732,
+  "rotation": "90 degrees clockwise",
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 3.916
+ },
+ "text": "Kupon15  100,000\nADD CHICKEN BOX  909\nSubtotal  100,909\nPB107  10,091\nTotal  111,000\nCash  Rp.111.008",
+ "mean_confidence": 0.9111,
+ "seconds": 0.761
+}

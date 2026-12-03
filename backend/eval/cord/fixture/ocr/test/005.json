@@ -1,0 +1,21 @@
+{
+ "id": "005",
+ "pipeline": {
+  "text": "B187\n8LBC\n787 87",
+  "mean_confidence": 0.4791,
+  "rotation": "180 degrees",
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "unknown"
+  },
+  "seconds": 4.526
+ },
+ "text": "TRAD KY TOAST CARTE  28.182\nITEMS 1.00\nSUBTTL  28.182\nPB-1 10%  2.818\nTOTAL  31.000\nCASH  31-000",
+ "mean_confidence": 0.9723,
+ "seconds": 1.524
+}

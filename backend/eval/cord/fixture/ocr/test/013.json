@@ -1,0 +1,21 @@
+{
+ "id": "013",
+ "pipeline": {
+  "text": "@A FUNG\nA FUNG\nbWLU1C\n.\nP\nL\nEASD KLAH  i 43.6  43.63\nA.MIMERAL GELAS  i 3.000  3.000\nTOTAL  06.6X\nDFF  46.83\nIAX iO.00 %\nGFAD TOTAL:  51.3\nTLNAT  52.0\nKETRALT  700",
+  "mean_confidence": 0.7776,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": "51.30",
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 2.06
+ },
+ "text": "OD JOURNEY\nFERE\nSOKLAH  43.6  43.6  AFUNC\nA.MIERALCELAS  13.000  3.000\nTOITAL  46.63\nDFF  46.63\n110.00%  4.66\nCAD TOTAL  51.300  SA\nTLNAT  2.00\nKEMBALT  700",
+ "mean_confidence": 0.7714,
+ "seconds": 1.145
+}

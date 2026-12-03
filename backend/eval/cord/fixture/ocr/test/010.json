@@ -1,0 +1,21 @@
+{
+ "id": "010",
+ "pipeline": {
+  "text": "CINNAMON SUGAR\n1  x 17.000  17,000\nSUB TOTAL  17.000\nGRAND TOTAL.  17.000\nCASH IDR  20.000\nCHANGE DUE  3,000",
+  "mean_confidence": 0.9816,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 3.116
+ },
+ "text": "C  AantieAnnes\nCINNAMONSUGAR\n1x17.000  17,000\nSUB TOTAL  17,000\nGRAND TOTAL  17,000\nCASHIDR  20,000\nCHANGE DUE  3,000",
+ "mean_confidence": 0.8989,
+ "seconds": 0.694
+}

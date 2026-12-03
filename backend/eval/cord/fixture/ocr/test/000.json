@@ -1,0 +1,21 @@
+{
+ "id": "000",
+ "pipeline": {
+  "text": "901016  -TICKET CP\n2  60.000  €0.000\n1OTRL DISC $  -60.000\nTAX  5.455\nSubtotal  60.000\nT0TAL (Qty 2.00  60.000\n- EOC CIH8 NIAGA No: xx7730  60.000\nTHcO",
+  "mean_confidence": 0.923,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": "2.00",
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 4.629
+ },
+ "text": "901016  -TICKET CP\n2  60.000  0.000\nTOTAL DISC$  -50.000\nTAX  5.455\nSubtotal  60.000\nT0TALQty 2.00 60.000\n-EDC CIMBNIAGANoXx7730  60.000",
+ "mean_confidence": 0.9437,
+ "seconds": 1.188
+}

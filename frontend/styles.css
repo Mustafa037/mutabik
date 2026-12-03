@@ -800,6 +800,45 @@ html {
   color: var(--fm-text-2);
 }
 
+:root .fm-pill--bad {
+  background: var(--fm-bad-bg);
+  color: var(--fm-bad-text);
+}
+
+/* LLM sayfası: kural kontrolleri (durum = simge + sözcük) */
+:root .fm-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:root .fm-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+}
+
+:root .fm-rule .fm-pill {
+  min-width: 92px;
+  justify-content: center;
+}
+
+:root .fm-rule-title {
+  font-weight: 600;
+  color: var(--fm-text);
+}
+
+:root .fm-rule-detail {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fm-text-2);
+  overflow-wrap: anywhere;
+}
+
 :root .fm-chips {
   display: flex;
   flex-wrap: wrap;

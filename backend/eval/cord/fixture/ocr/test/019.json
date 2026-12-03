@@ -1,0 +1,21 @@
+{
+ "id": "019",
+ "pipeline": {
+  "text": "ANOURT DUE  HET SALES  1O HKEuSH CH5\n4 An6u5n D8L CH5 6l08\n176000  13000  100  SUR 1080",
+  "mean_confidence": 0.68,
+  "rotation": "90 degrees clockwise",
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 3.072
+ },
+ "text": "4ANBUDLCHS\n10ANUSH CHSBUR1C0UO\nNETSALES  160000\nTAX  16000\nAMOUNT DUE  176000",
+ "mean_confidence": 0.8818,
+ "seconds": 0.481
+}

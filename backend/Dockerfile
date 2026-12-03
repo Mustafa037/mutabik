@@ -54,6 +54,11 @@ RUN if [ "$PRELOAD_MODELS" = "1" ]; then \
         python -c "from app.services.ocr_engine import get_ocr_engine; get_ocr_engine().warmup()"; \
     fi
 
+# CORD receipts for the LLM page: images, OCR text and cached answers (works without an API key).
+# Copied after the model download, so a new fixture does not download the models again.
+COPY --chown=app:app eval/cord/fixture ./samples/cord
+ENV LLM_SAMPLES_DIR=/app/samples/cord
+
 EXPOSE 8000
 VOLUME ["/app/data"]
 

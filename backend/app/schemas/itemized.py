@@ -6,13 +6,21 @@ all. Amounts reuse :data:`app.schemas.receipt.Money` (``Decimal``, two decimals,
 """
 
 from decimal import Decimal, InvalidOperation
-from typing import Annotated, Any, Optional
+from typing import Annotated, Any, Literal, Optional
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PlainSerializer, field_validator
 
 from app.schemas.receipt import Money
 
-__all__ = ["Quantity", "LineItem", "Totals", "ItemizedReceipt"]
+__all__ = [
+    "Quantity",
+    "LineItem",
+    "Totals",
+    "ItemizedReceipt",
+    "RuleViolationOut",
+    "LLMSample",
+    "LLMExtractResponse",
+]
 
 
 def _to_quantity(value: Any) -> Any:
@@ -90,3 +98,45 @@ class ItemizedReceipt(BaseModel):
 
     items: list[LineItem] = Field(default_factory=list)
     totals: Totals = Field(default_factory=Totals)
+
+
+# ---------------------------------------------------------------------------
+# API: LLM line-item extraction (/api/v1/llm/...)
+# ---------------------------------------------------------------------------
+class RuleViolationOut(BaseModel):
+    """One broken rule (English message from :mod:`app.services.item_rules`)."""
+
+    kind: str = Field(description="line_total_mismatch, total_mismatch, missing_total or no_base.")
+    message: str
+    item_index: Optional[int] = Field(default=None, description="0-based item for a line rule.")
+
+
+class LLMSample(BaseModel):
+    """A bundled CORD receipt whose answers are cached, so it works without an API key."""
+
+    id: str = Field(description="``<split>-<CORD id>``, e.g. ``test-012``.")
+    split: str
+    cord_id: str
+
+
+class LLMExtractResponse(BaseModel):
+    """Outcome of one LLM method on one receipt: the answer and what the rules say about it."""
+
+    source: Literal["sample", "upload"]
+    sample_id: Optional[str] = None
+    method: str = Field(description="B (OCR text), C (image) or D (image + OCR text).")
+    provider: Optional[str] = None
+    model: Optional[str] = None
+    receipt: Optional[ItemizedReceipt] = Field(default=None, description="None when no valid JSON came back.")
+    suspicious: bool = Field(description="The final answer breaks a rule (or is missing).")
+    violations: list[RuleViolationOut] = Field(default_factory=list)
+    first_violations: list[RuleViolationOut] = Field(
+        default_factory=list, description="Violations of the first answer (a retry was asked when not empty)."
+    )
+    attempts: int
+    error: Optional[str] = None
+    latency_ms: float = Field(description="LLM latency (a cached answer keeps the original call's latency).")
+    prompt_tokens: int
+    output_tokens: int
+    cached_calls: int = Field(description="Calls answered from the disk cache (no API request).")
+    ocr_text: Optional[str] = Field(default=None, description="The OCR text sent to the model (B, D).")

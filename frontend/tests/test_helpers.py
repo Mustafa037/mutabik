@@ -127,3 +127,65 @@ def test_receipt_label_and_table_row() -> None:
     assert (row.ident, row.date, row.merchant, row.category, row.method, row.total, row.verified) == (
         "#7", "02.11.2026", "İşletme okunamadı", "Diğer", "oran uyumlu", "94,00 ₺", False,
     )
+
+
+LLM_RESULT = {
+    "source": "sample",
+    "sample_id": "test-012",
+    "method": "C",
+    "model": "gemini-3.1-flash-lite",
+    "receipt": {
+        "items": [
+            {"name": "EGG TART", "qty": 2, "unit_price": 6500, "line_total": 13000},
+            {"name": "KOPI", "qty": 2, "unit_price": 6500, "line_total": 14000},
+            {"name": "", "qty": None, "unit_price": None, "line_total": 5272.73},
+        ],
+        "totals": {"subtotal": None, "discount": None, "service": None, "tax": None, "total": 32272.73},
+    },
+    "suspicious": True,
+    "violations": [{"kind": "line_total_mismatch", "message": "Item 2 'KOPI': ...", "item_index": 1}],
+    "first_violations": [],
+    "attempts": 2,
+    "latency_ms": 2500.0,
+    "prompt_tokens": 900,
+    "output_tokens": 120,
+    "cached_calls": 2,
+}
+
+
+def test_format_amount_drops_zero_decimals() -> None:
+    assert frontend.format_amount(Decimal("28000.00")) == "28.000"
+    assert frontend.format_amount(Decimal("5272.73")) == "5.272,73"
+    assert frontend.format_amount(Decimal("-9545")) == "-9.545"
+    assert frontend.format_amount(None) == "—"
+
+
+def test_llm_item_rows_mark_the_line_rule() -> None:
+    rows = frontend.llm_item_rows(LLM_RESULT)
+    assert [row["Satır kuralı"] for row in rows] == ["✓ tutuyor", "✗ tutmuyor", "— kontrol yok"]
+    assert rows[0]["Tutar"] == "13.000" and rows[2]["Kalem"] == "—" and rows[2]["Tutar"] == "5.272,73"
+
+
+def test_llm_rule_checks_and_verdict() -> None:
+    lines, total = frontend.llm_rule_checks(LLM_RESULT)
+    assert lines.passed is False and "KOPI" in lines.detail
+    assert total.passed is True and "nakit yuvarlaması" in total.detail
+    assert frontend.llm_status(LLM_RESULT)[0] == "warn"
+    fixed = {**LLM_RESULT, "suspicious": False, "violations": []}
+    assert frontend.llm_rule_checks(fixed)[0].passed is True
+    assert frontend.llm_status(fixed) == ("ok", frontend.llm_status(fixed)[1]) and "ikinci" in frontend.llm_status(fixed)[1]
+    upload = {**fixed, "source": "upload", "attempts": 1}
+    assert "yuvarlama" not in frontend.llm_rule_checks(upload)[1].detail
+    assert frontend.llm_status(upload)[1] == "Kurallar ilk denemede tuttu."
+
+
+def test_llm_without_a_valid_answer() -> None:
+    result = {"receipt": None, "error": "Expecting value", "suspicious": True, "attempts": 2}
+    [check] = frontend.llm_rule_checks(result)
+    assert check.passed is False and check.detail == "Expecting value"
+    assert frontend.llm_status(result)[0] == "bad"
+    assert frontend.llm_item_rows(result) == []
+
+
+def test_llm_meta_line() -> None:
+    assert frontend.llm_meta(LLM_RESULT) == "gemini-3.1-flash-lite · 2,5 sn · 1.020 token · 2 çağrı, 2 önbellekten"

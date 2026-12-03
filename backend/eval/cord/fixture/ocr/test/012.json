@@ -1,0 +1,21 @@
+{
+ "id": "012",
+ "pipeline": {
+  "text": "22\n1  2120,000.07  120,000\n1002-0060 SHOFFING BAG\n1  3880 100X  0\nTOTAL (2 ites)  120,000\nCC.Vis3.FC  120,000\nTotal Kesbalisn  0",
+  "mean_confidence": 0.911,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 3.282
+ },
+ "text": "29\n0571-1854RLUS WANITA\n120.0000%  120,000\n1002-0060 SHOPPING BAG\n1  880100%  0\nTOTAL 2 item  120,000\nCC.Visa.BCA  120,000\nTotal Kenbalian  0",
+ "mean_confidence": 0.8988,
+ "seconds": 0.693
+}

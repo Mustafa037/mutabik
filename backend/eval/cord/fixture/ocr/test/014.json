@@ -1,0 +1,21 @@
+{
+ "id": "014",
+ "pipeline": {
+  "text": "1 RedVelvet Cheese Slc  38,000\n1 Chicken Baked Rice  55,000\n1 Fish n Chips  65,000\n1 Nushroom Soup  35,000\n1 Chamomile  25,000\ni Iced Tea  20,000\nSUBTOTAL  238,000\nService  17,850\nPB1  25,585\nTOTAL  281435\nCoupon  100.000\nCASA  200,000\nCharige  18,565",
+  "mean_confidence": 0.9618,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 11.125
+ },
+ "text": "1 RedVelvet Cheese Slr  38,000\n1  Chicken Baked Rice  55,000\n1Fish n Chius  65,000\n1 Mushroom Soup  35,000\n1 Chamomile  25,000\n1 Iced Tea  20,000\nSUBTOTAL  238,000\nService  17.850\nPB1  25,585\nTOTAL  281435\nCoupon  100,000\nCASH  200000\nCharige  18,565",
+ "mean_confidence": 0.9375,
+ "seconds": 1.524
+}

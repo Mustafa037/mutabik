@@ -1,0 +1,21 @@
+{
+ "id": "003",
+ "pipeline": {
+  "text": "esy8\n1X  @11000\n11,000\nDONAT GULA\n1.00xITEHs\nSUBTOTAL  11,000\nTOTAL  11,000\nCASH  11,000",
+  "mean_confidence": 0.9349,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 3.585
+ },
+ "text": "eryaaeke\nD\n1X  @11000  11,000\nDONAT GULA\n1.00xITEMs\nSUBTOTAL  11,000\nTOTAL  11,000\nCASH  11,000",
+ "mean_confidence": 0.9422,
+ "seconds": 0.714
+}

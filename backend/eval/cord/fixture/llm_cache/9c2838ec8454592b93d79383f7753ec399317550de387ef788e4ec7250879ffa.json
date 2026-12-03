@@ -1,0 +1,12 @@
+{
+ "key": "9c2838ec8454592b93d79383f7753ec399317550de387ef788e4ec7250879ffa",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "created": "2026-12-03T11:40:56+00:00",
+ "latency_ms": 5563.0,
+ "prompt_tokens": 1542,
+ "output_tokens": 182,
+ "image_sha256": "ea0a09f22980cd090a413b2b83103a32cd0a8d2186ae2baa82efe7740e324f9f",
+ "prompt": "You extract data from a shop receipt. Return only JSON that matches the schema.\n\nitems: one entry per purchased product line, in printed order.\n- name: the item name as printed.\n- qty: the printed quantity (null if not printed).\n- unit_price: the printed price of one unit (null if not printed).\n- line_total: the printed amount of the line (null if not printed).\n- An add-on or modifier printed with its own non-zero price is a separate item. Skip lines without a\n  price that only describe the item above, and skip cancelled / void lines.\n- A discount, voucher or promotion is not an item, even when it is printed among the items: put it in\n  totals.discount instead.\ntotals: amounts printed in the receipt footer, null when not printed.\n- subtotal, discount (all discounts together, as a positive number), service (service charge), tax,\n  total (the grand total to pay; not the cash tendered and not the change).\n\nNumbers: copy them exactly as printed, as plain JSON numbers without currency symbols or thousands\nseparators. Receipts use \",\" or \".\" as thousands separator: 28,000 and 28.000 both mean 28000;\na separator followed by two digits is a decimal point (5.50 or 5,50 mean 5.5).\nNever calculate a value that is not printed, and never change a number to make the arithmetic work:\nthe numbers are checked independently.\n\nThe receipt image is attached.\n\nOCR text of the receipt in reading order (it may contain recognition errors; trust the image when the two disagree):\n<<<\n29\n0571-1854RLUS WANITA\n120.0000%  120,000\n1002-0060 SHOPPING BAG\n1  880100%  0\nTOTAL 2 item  120,000\nCC.Visa.BCA  120,000\nTotal Kenbalian  0\n>>>",
+ "text": "{\n  \"items\": [\n    {\n      \"name\": \"0571-1854 BLUS WANITA\",\n      \"qty\": 1,\n      \"unit_price\": 120000,\n      \"line_total\": 120000\n    },\n    {\n      \"name\": \"1002-0060 SHOPPING BAG\",\n      \"qty\": 1,\n      \"unit_price\": 880,\n      \"line_total\": 0\n    }\n  ],\n  \"totals\": {\n    \"subtotal\": null,\n    \"discount\": 880,\n    \"service\": null,\n    \"tax\": null,\n    \"total\": 120000\n  }\n}"
+}

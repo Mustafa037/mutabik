@@ -49,6 +49,8 @@ def test_every_component_is_markdown_safe_and_escapes_user_text() -> None:
         ui.table_html(
             [ui.TableRow(EVIL, EVIL, EVIL, EVIL, EVIL, EVIL, True), ui.TableRow("#2", "-", "x", "y", "-", "1", False)]
         ),
+        ui.rules_html([ui.RuleCheck(EVIL, True, EVIL), ui.RuleCheck(EVIL, False, EVIL), ui.RuleCheck(EVIL, None)]),
+        ui.ledger_html([(EVIL, EVIL, EVIL), ("=", EVIL, EVIL)]),
     ]
     for html in parts:
         _assert_markdown_safe(html)
@@ -136,3 +138,17 @@ def test_icons_are_decorative() -> None:
         assert 'aria-hidden="true"' in svg and 'focusable="false"' in svg
     with pytest.raises(KeyError):
         ui.icon("nope")
+
+
+def test_rule_checks_say_their_status_in_words() -> None:
+    html = ui.rules_html([ui.RuleCheck("Satırlar", True, "3 satır"), ui.RuleCheck("Toplam", False), ui.RuleCheck("X", None)])
+    assert html.count('class="fm-rule"') == 3
+    assert "fm-pill--ok" in html and "Tutuyor" in html
+    assert "fm-pill--bad" in html and "Tutmuyor" in html
+    assert "Kontrol yok" in html and "3 satır" in html
+
+
+def test_ledger_marks_the_last_row_as_the_result() -> None:
+    html = ui.ledger_html([("", "Ara toplam", "18.182"), ("+", "Vergi", "1.818"), ("=", "Toplam", "20.000")])
+    assert html.count("fm-ledger-row--total") == 1 and html.rindex("fm-ledger-row--total") > html.index("Vergi")
+    assert html.count('class="fm-op"') == 2

@@ -1,0 +1,21 @@
+{
+ "id": "004",
+ "pipeline": {
+  "text": "5C z1\nsalo\nax\nCE BLACKCOFFE  82,000\nAVOCARO COSFEE  6.00\nOlb  CHIKER HATSU FF  51,000\nR4  8US T8TAL  154,000\nDISCCUNT  19,400\nOR  174.600\n200.000\n25.400",
+  "mean_confidence": 0.7811,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 7.092
+ },
+ "text": "5C71\nCotuavnaml\nUm 0\nw\nPalo\nJras\nLOR\nTCE BLACKCOFFE  82,000\nAVOCADO COFFEE  61,000\nClbe  CHIKEN KATSU FF  5,000\nBlai\nRa  EUETSTAL  194,000\nDESCOUNT  19,400\neR  TOTAN  174,600\nCASH  200,000\nCHANGE  23,400",
+ "mean_confidence": 0.7722,
+ "seconds": 1.296
+}

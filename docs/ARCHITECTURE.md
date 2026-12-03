@@ -111,10 +111,23 @@ Etkileşimli doküman: `http://localhost:8000/docs`.
 
 Güvenlik/sağlamlık notları: yükleme boyutu sınırı (20 MiB), boş/bozuk görsel için anlamlı 4xx, bilinmeyen sorgu parametresi 422, `LIKE` joker karakterleri kaçırılır, CSV'de `= + - @` ile başlayan hücreler formül enjeksiyonuna karşı etkisizleştirilir, OCR hazır değilse 503.
 
+### 4.1 LLM ile kalem çıkarımı — `api/llm_routes.py` (`/api/v1/llm`)
+Kalemleri (ad, adet, birim fiyat, tutar) ve toplamları bir LLM okur, sonucu `services/item_rules.py` denetler: her satırda `adet × birim fiyat = tutar`, fişte `Σ kalem − indirim + servis + vergi = toplam` (vergi dahil fiyat da kabul; CORD fişlerinde 100/500 rupiahlık nakit yuvarlaması), tolerans 0,02. Tutmayan cevap ihlal mesajlarıyla bir kez daha sorulur; yine tutmazsa `suspicious` olur. Model önerir, kurallar karar verir.
+
+| Uç nokta | Ne yapar |
+|---|---|
+| `GET /llm/samples` | Paketlenmiş CORD örnekleri (`LLM_SAMPLES_DIR`, varsayılan `eval/cord/fixture`) |
+| `GET /llm/samples/{id}/image` | Örneğin görseli |
+| `POST /llm/extract` | `method` (B: OCR metni, C: görsel, D: ikisi) + `sample_id` ya da `file` ve `consent=true` |
+
+- Her çağrı `services/llm_client.py`'den geçer: disk önbelleği (anahtar = sağlayıcı + model + prompt + görselin özeti + şema), dakika başına istek sınırı, 429/503'te üstel bekleme, günlük kota bitince `QuotaExhausted`. Örnek fişlerin cevapları önce `fixture/llm_cache`'ten okunur, bu yüzden anahtarsız çalışır.
+- **Gizlilik:** yüklenen fiş Gemini'ye yalnızca `consent=true` ile gider (ücretsiz katmanda veriler Google'ın ürün geliştirmesinde kullanılabilir). Görsel JPEG'e yeniden kodlanır (EXIF/GPS düşer) ve saklanmaz.
+- Yöntem karşılaştırması `backend/eval/cord/` ile yapılır; sonuç tablosu README'de.
+
 ## 5. Arayüz — `frontend/app.py`, `ui.py`, `styles.css`
 Streamlit; yalnızca API ile konuşur (OCR çalıştırmaz). Üç dosya:
 
-- `app.py`: akış ve API istemcisi. Üst satırda **Fiş ekle** (kamera / dosya / örnek fiş) ve **sonuç kartı**; fiş okununca ikinci satırda kutuları güven rengine göre çizilmiş görsel ile **düzeltme formu**; altta **harcama özeti** (KPI kartları, kategori/ay/işletme grafikleri, filtreli son fişler tablosu, CSV indirme, işletme birleştirme, silme).
+- `app.py`: akış ve API istemcisi. Üst satırda **Fiş ekle** (kamera / dosya / örnek fiş) ve **sonuç kartı**; fiş okununca ikinci satırda kutuları güven rengine göre çizilmiş görsel ile **düzeltme formu**; altta **harcama özeti** (KPI kartları, kategori/ay/işletme grafikleri, filtreli son fişler tablosu, CSV indirme, işletme birleştirme, silme). İkinci sayfa `/llm` **LLM ile kalem çıkarımı**: CORD örneği ya da onay kutulu yükleme, yöntem B/C/D, yeşil/kırmızı kural kontrolleri, kalem tablosu ve toplamlar.
 - `ui.py`: HTML bileşenleri (veri → kaçışlı tek satır HTML). Saf fonksiyonlardır, testlidir (kaçışlama, Markdown güvenliği, erişilebilir tablo/grafik yapısı).
 - `styles.css`: tasarım sistemi (açık/koyu palet değişkenleri, tipografi, düğme/giriş/uyarı stilleri, mobil düzen). Gerekçeler ve kaynaklar [`DESIGN.md`](DESIGN.md)'de.
 
@@ -131,17 +144,18 @@ Telefon için ayrı, ince bir arayüz; FastAPI `/m/` altında statik olarak suna
 - Sunucudan gelen her metin `textContent` ile yazılır (`innerHTML` yok).
 
 ## 6. Dağıtım
-`docker compose up --build`: çok aşamalı backend imajı (derleyici son imajda yok, OCR modelleri imaja gömülü → ilk istek internetsiz çalışır, kök olmayan kullanıcı, healthcheck), ayrı frontend imajı, `expense_data` volume'ü veritabanını ve görselleri saklar.
+`docker compose up --build`: çok aşamalı backend imajı (derleyici son imajda yok, OCR modelleri imaja gömülü → ilk istek internetsiz çalışır, kök olmayan kullanıcı, healthcheck), ayrı frontend imajı, `expense_data` volume'ü veritabanını ve görselleri saklar. LLM sayfası için CORD örnekleri ve önbellekli cevapları imaja gömülüdür; `GEMINI_API_KEY` ve model değişkenleri depo kökündeki `.env`'den compose ile geçer.
 
 ## 7. Test ve ölçüm
 - **Gerçek hata fişleri testi** (`tests/test_real_receipts.py`): gerçek bir fiş yanlış okunduğunda OCR satırları *önce* bu dosyaya eklenir, test kırılırken görülür, sonra kod düzeltilir. Fişlerdeki kişisel/terminal bilgileri çıkarılır.
 - `backend/tests` (pytest): reconciler (yöntemler ve ödeme kontrolü dahil), parser (tutar/tarih/anahtar kelime/OCR hataları/gerçek fiş düzeni), kategori, işletme anahtarı, yön düzeltme, veritabanı göçü ve **tüm API** (gerçek SQLite + gerçek ön işleme, OCR yerine sahte motor → hızlı, model gerektirmez).
 - `backend/eval`: tüm hattın alan bazlı doğruluğunu ölçer; sentetik bozulmalarla (döndürme, bulanıklık, gürültü, loş ışık, eğiklik) dayanıklılığı gösterir. **Gerçek fişlerinizle** `python -m eval.evaluate --dir klasörünüz` çalıştırıp gerçek sayıyı README'ye yazın.
-- GitHub Actions: her push'ta testler.
+- `backend/eval/cord`: CORD v2 test setinde A/B/C/D yöntemleri aynı kurallarla (README tablosu). Sonuçlar `eval/results/*.json`, tablo betikle üretilir.
+- GitHub Actions: her push'ta testler; `cord-eval-smoke` işi 20 CORD fişini önbellekten, API anahtarı olmadan koşar (`eval/cord/fixture`).
 
 ## 8. Sınırlar
 - Doğruluk az sayıda gerçek fişle denendi, kapsamlı ölçülmedi; örnek fişler kurgusaldır.
-- Kalem (satır) bazlı ürün çıkarımı yok; yalnızca toplamlar.
+- OCR hattı kalem (satır) çıkarmaz, yalnızca toplamları okur. Kalem çıkarımı yalnızca LLM yolunda (4.1) vardır ve veritabanına yazılmaz.
 - `lower()` SQLite'ta yalnızca ASCII: Türkçe `İ/ı` ile işletme aramasında büyük/küçük harf kaçabilir.
 - İşletme birleştirme addan yapılır: iki harften fazla bozuk okunmuş ad otomatik birleşmez (elle birleştirilir). Farklı işletmelerin benzer adları (nadiren) yanlışlıkla birleşebilir; eşik bilerek yüksek (%90).
 - Toplam onarımı yalnızca baştaki **tek bir fazla hane** için çalışır (`*` → rakam). Ödeme satırı da bozuksa veya fişte hiç bağımsız kanıt yoksa yanlış okunan toplam düzeltilemez; fiş incelemeye düşer ve kullanıcı düzeltir.

@@ -32,8 +32,11 @@ __all__ = [
     "hint_html",
     "icon",
     "kpi_grid_html",
+    "ledger_html",
     "legend_html",
     "notes_html",
+    "RuleCheck",
+    "rules_html",
     "sample_text_html",
     "section_title_html",
     "status_card_html",
@@ -184,6 +187,46 @@ def notes_html(notes: Sequence[str]) -> str:
         f'<div class="fm-note" role="note">{icon("info")}'
         f'<div><div class="fm-note-title">Dikkat edilmesi gerekenler</div><ul>{items}</ul></div></div>'
     )
+
+
+@dataclass(frozen=True)
+class RuleCheck:
+    """One rule check of an LLM answer.
+
+    Attributes:
+        title: What the rule checks.
+        passed: ``True`` (holds), ``False`` (broken) or ``None`` (nothing to check).
+        detail: One quiet line: why it failed, or what was checked.
+    """
+
+    title: str
+    passed: Optional[bool]
+    detail: str = ""
+
+
+def rules_html(checks: Sequence[RuleCheck]) -> str:
+    """Rule checks as a list; every status is icon + word, never colour alone."""
+    items = []
+    for check in checks:
+        if check.passed is None:
+            pill = '<span class="fm-pill fm-pill--neutral">Kontrol yok</span>'
+        elif check.passed:
+            pill = f'<span class="fm-pill fm-pill--ok">{icon("check")}Tutuyor</span>'
+        else:
+            pill = f'<span class="fm-pill fm-pill--bad">{icon("alert")}Tutmuyor</span>'
+        detail = f'<div class="fm-rule-detail">{esc(check.detail)}</div>' if check.detail else ""
+        items.append(f'<li class="fm-rule">{pill}<div><div class="fm-rule-title">{esc(check.title)}</div>{detail}</div></li>')
+    return f'<ul class="fm-rules" aria-label="Kural kontrolleri">{"".join(items)}</ul>'
+
+
+def ledger_html(rows: Sequence[tuple[str, str, str]]) -> str:
+    """Amounts as a ledger of ``(operator, label, value)`` rows; the last row is the result."""
+    body = []
+    for index, (op, label, value) in enumerate(rows):
+        css = "fm-ledger-row fm-ledger-row--total" if index == len(rows) - 1 else "fm-ledger-row"
+        op_html = f'<span class="fm-op">{esc(op)}</span>' if op else ""
+        body.append(f'<div class="{css}"><dt>{op_html}{esc(label)}</dt><dd>{esc(value)}</dd></div>')
+    return f'<dl class="fm-ledger">{"".join(body)}</dl>'
 
 
 def legend_html(count: int, high: str, medium: str) -> str:

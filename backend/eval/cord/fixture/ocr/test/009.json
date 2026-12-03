@@ -1,0 +1,21 @@
+{
+ "id": "009",
+ "pipeline": {
+  "text": "Kombalian  Tunai  Discount (0 %)  Sub Total  36000\nBumbu Kaldu Ayam 1\n14000  50000  36000  36000",
+  "mean_confidence": 0.9921,
+  "rotation": "90 degrees clockwise",
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 2.909
+ },
+ "text": "Bumbu KalduAyam1  36000\n36000\nSub Total  36000\nDiscount0%\nTunai  50000\nKembalian  14000",
+ "mean_confidence": 0.9783,
+ "seconds": 0.568
+}

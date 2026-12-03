@@ -1,0 +1,21 @@
+{
+ "id": "017",
+ "pipeline": {
+  "text": "atxI\n4\nGoblin'a Mace  1  25,000\nMozarella Hiot  2  38,000\nDog\nChili Pepper  1  14.000\nCroquette\nCheese  1  14,000\nCroquette\nPlastik Amook  1  0\nPlastik Putih  1  0\nTako Away\nSubtotal  91,000\nDiscount  (0)\nTOTAL  Rp. 91,000\nDabit  91.000\nXXXXXXXXXXXX",
+  "mean_confidence": 0.8934,
+  "rotation": null,
+  "parsed": {
+   "subtotal_amount": null,
+   "tax_amount": null,
+   "total_amount": null,
+   "paid_amount": null,
+   "subtotal_derived": false,
+   "tax_rates": [],
+   "locale": "en"
+  },
+  "seconds": 6.829
+ },
+ "text": "Goblin's Mace  1  25,000\nMozarellaHot  2  38.000\nDog\nChill Pepper  1  14,000\nCroquette\nCheese  1  14,000\nCroquette\nPlastik Amook  0\nPlastik Putih  1  0\nTake Away\nSubtotal  91,000\nDiscount  (0)\nTOTAL  Rp.91,000\nDebit  91.000\nXXXXXXXXXXXX",
+ "mean_confidence": 0.9275,
+ "seconds": 1.919
+}
