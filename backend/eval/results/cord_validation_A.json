@@ -1,0 +1,6023 @@
+{
+ "split": "validation",
+ "method": "A",
+ "provider": null,
+ "models": [],
+ "complete": true,
+ "stopped": null,
+ "n_total": 100,
+ "created": "2026-12-03T09:46:45+00:00",
+ "rules": "item rules, tolerance 0.02, tax-included accepted, cash rounding 100/500 IDR",
+ "metrics": {
+  "n": 100,
+  "totals": {
+   "micro": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "fields": {
+    "subtotal": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "discount": {
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "service": {
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "tax": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "total": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  "items": null,
+  "suspicious": {
+   "judged": 97,
+   "wrong": 97,
+   "flagged": 97,
+   "precision": 1.0,
+   "recall": 1.0,
+   "silent_errors": []
+  },
+  "accuracy": 0.0,
+  "seconds_per_receipt": 6.165580000000002,
+  "prompt_tokens_per_receipt": 0.0,
+  "output_tokens_per_receipt": 0.0,
+  "calls_per_receipt": 0.0,
+  "cost_per_receipt_usd": null
+ },
+ "receipts": [
+  {
+   "id": "000",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 12.692,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "001",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.836,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "002",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.423,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "003",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.821,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "004",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 2.536,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "005",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.845,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "006",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 123.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked."
+    }
+   ],
+   "seconds": 1.131,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "007",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.519,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "discount",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "008",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.444,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "discount",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "009",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.774,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "010",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.856,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "011",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.177,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "012",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.047,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "013",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.523,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "014",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.824,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "015",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.109,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "016",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.365,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "017",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.257,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "018",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.932,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "019",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.167,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "020",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.718,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "021",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 19.578,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "discount",
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "022",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.033,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "023",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.963,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "024",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 12.284,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "025",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 7.417,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "026",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.606,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "027",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.602,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "028",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.473,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "029",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 2.751,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      0
+     ]
+    },
+    "items": null,
+    "wrong": []
+   }
+  },
+  {
+   "id": "030",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.949,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "031",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.937,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "032",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.576,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "033",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.539,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "034",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 7.061,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "035",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 9.247,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "036",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.948,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "037",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.89,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "038",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.025,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "039",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 7.804,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "040",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.002,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "041",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 10.303,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "042",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.579,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "043",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.816,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "044",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 9.753,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "045",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 13.707,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "046",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.864,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "047",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.213,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "048",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.425,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "049",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.349,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      0
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax"
+    ]
+   }
+  },
+  {
+   "id": "050",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.127,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "051",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.315,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "052",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 7.049,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "053",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 11.666,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "054",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.473,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "055",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 1.416,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "discount",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "056",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 2.074,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "057",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 10.736,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "058",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.994,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "059",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 14.465,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "060",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.64,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "061",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": -10.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked."
+    }
+   ],
+   "seconds": 14.581,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "062",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 7.28,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "063",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": 200.0,
+     "discount": null,
+     "service": null,
+     "tax": 10.0,
+     "total": 110.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Subtotal 200.00 - discount 0.00 + service 0.00 + tax 10.00 = 210.00, but total is 110.00 (difference -100.00). Treating the tax as included gives 200.00, which does not match either. Cash rounding to 100/500 does not explain the difference."
+    }
+   ],
+   "seconds": 1.767,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "064",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.751,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "065",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 10.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked."
+    }
+   ],
+   "seconds": 2.126,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "066",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 1.969,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "067",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.118,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "068",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.632,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "069",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 7.128,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "070",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.196,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "071",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.059,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "072",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.785,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "073",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.413,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "074",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.189,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "075",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.71,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "076",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.976,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "077",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 50.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked."
+    }
+   ],
+   "seconds": 1.502,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "078",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 21.496,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "079",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.538,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "080",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.504,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "081",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 10.817,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "082",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.094,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "083",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 1.254,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "084",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 7.333,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "085",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.221,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "086",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.524,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "087",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.865,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "088",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.863,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "089",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.239,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "090",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 70001.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked."
+    }
+   ],
+   "seconds": 1.033,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "091",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.396,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "092",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 8.968,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "093",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 6.214,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "094",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.892,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "service",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "095",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 5.047,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "096",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 12.817,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "discount",
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "097",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.266,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "098",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 3.577,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "099",
+   "method": "A",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": null
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing."
+    }
+   ],
+   "seconds": 4.773,
+   "calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": null,
+    "wrong": [
+     "total"
+    ]
+   }
+  }
+ ]
+}

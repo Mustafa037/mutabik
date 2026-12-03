@@ -24,10 +24,21 @@ from typing import Final, Optional
 
 from app.schemas.itemized import ItemizedReceipt, LineItem
 
-__all__ = ["DEFAULT_TOLERANCE", "ViolationKind", "Violation", "line_amount", "check_receipt", "describe"]
+__all__ = [
+    "DEFAULT_TOLERANCE",
+    "IDR_ROUNDING_UNITS",
+    "ViolationKind",
+    "Violation",
+    "line_amount",
+    "check_receipt",
+    "describe",
+]
 
 #: Absolute tolerance in currency units (printed amounts are rounded per line).
 DEFAULT_TOLERANCE: Final[Decimal] = Decimal("0.02")
+#: Cash-rounding steps of Indonesian receipts (*pembulatan*), used for the CORD receipts. Chosen
+#: from the gold labels: 7 of 200 correct receipts print a total rounded to 100 or 500 rupiah.
+IDR_ROUNDING_UNITS: Final[tuple[Decimal, ...]] = (Decimal(100), Decimal(500))
 _ZERO: Final[Decimal] = Decimal("0")
 
 

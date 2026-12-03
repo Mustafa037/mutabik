@@ -1,16 +1,20 @@
-"""Run the production OCR pipeline once per CORD image and cache what methods A, B and D need.
+"""Run OCR once per CORD image and cache what methods A, B and D need.
 
 Usage (from ``backend/``)::
 
     python -m eval.cord.ocr                       # validation + test
     python -m eval.cord.ocr --split validation --limit 5
 
-For every receipt ``data/cord/ocr/<split>/<id>.json`` holds the OCR text in reading order (the
-input of methods B and D), the fields the existing parser found (method A) and the time the
-pipeline took. Existing files are skipped, so an interrupted run continues where it stopped.
+``data/cord/ocr/<split>/<id>.json`` holds two readings:
 
-The pipeline is the one the API uses: pre-process -> PaddleOCR -> parse -> orientation recovery
-(the same steps as :func:`eval.evaluate.read_image`).
+* ``text`` / ``seconds`` - PaddleOCR on the original image: the input of methods B and D
+  ("PaddleOCR text -> LLM"). CORD images are upright receipt crops, so no warp or rotation.
+* ``pipeline`` - the full production pipeline the API uses (pre-process -> PaddleOCR -> parse ->
+  orientation recovery, as :func:`eval.evaluate.read_image`): method A. It was built for phone
+  photos of Turkish / English receipts; on CORD its rotation heuristic fires on about a fifth of
+  the (upright) images because the parser finds no total, which is why B and D do not use it.
+
+Existing files are completed, not recomputed, so an interrupted run continues where it stopped.
 """
 
 import argparse
@@ -23,11 +27,13 @@ from typing import Any, Optional
 from app.services.ocr_engine import get_ocr_engine
 from app.services.orientation import needs_rotation_check, recover_orientation
 from app.services.parser import parse_receipt
-from app.services.preprocessor import preprocess_receipt
+from app.services.preprocessor import decode_image, preprocess_receipt
 from eval.cord import DATA_DIR, SPLITS
 from eval.cord.loader import CordSample, load_split
 
-__all__ = ["ocr_path", "load_ocr", "read_receipt", "main"]
+__all__ = ["ocr_path", "load_ocr", "read_pipeline", "read_raw", "main"]
+
+_PIPELINE_KEYS = ("text", "mean_confidence", "rotation", "parsed", "seconds")
 
 
 def ocr_path(sample: CordSample, root: Path = DATA_DIR) -> Path:
@@ -36,11 +42,12 @@ def ocr_path(sample: CordSample, root: Path = DATA_DIR) -> Path:
 
 
 def load_ocr(sample: CordSample, root: Path = DATA_DIR) -> Optional[dict[str, Any]]:
-    """Cached OCR result of ``sample`` (``None`` when :func:`main` has not processed it yet)."""
+    """Cached OCR result of ``sample`` (``None`` until :func:`main` has processed it completely)."""
     path = ocr_path(sample, root)
     if not path.is_file():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    record = json.loads(path.read_text(encoding="utf-8"))
+    return record if "pipeline" in record else None
 
 
 def _amount(value: Any) -> Optional[str]:
@@ -48,8 +55,8 @@ def _amount(value: Any) -> Optional[str]:
     return None if value is None else f"{value:.2f}"
 
 
-async def read_receipt(image_bytes: bytes) -> dict[str, Any]:
-    """OCR + parse one image the way the API does; returns the JSON-ready record (without id)."""
+async def read_pipeline(image_bytes: bytes) -> dict[str, Any]:
+    """Production pipeline (method A): text, rotation, parsed amounts and time."""
     started = time.perf_counter()
     engine = get_ocr_engine()
     pre = await asyncio.to_thread(preprocess_receipt, image_bytes)
@@ -76,20 +83,45 @@ async def read_receipt(image_bytes: bytes) -> dict[str, Any]:
     }
 
 
+async def read_raw(image_bytes: bytes) -> dict[str, Any]:
+    """PaddleOCR on the original image (methods B and D): text in reading order and time."""
+    started = time.perf_counter()
+    image = await asyncio.to_thread(decode_image, image_bytes)
+    ocr = await get_ocr_engine().recognize_async(image)
+    return {
+        "text": ocr.text,
+        "mean_confidence": round(ocr.mean_confidence, 4),
+        "seconds": round(time.perf_counter() - started, 3),
+    }
+
+
+async def _complete(sample: CordSample, root: Path) -> Optional[dict[str, Any]]:
+    """Add whatever reading is missing from the cached record; ``None`` when nothing was missing."""
+    path = ocr_path(sample, root)
+    record: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"id": sample.id}
+    if "pipeline" not in record and "parsed" in record:  # first version of this cache: pipeline only
+        record = {"id": sample.id, "pipeline": {key: record.get(key) for key in _PIPELINE_KEYS}}
+    elif "pipeline" in record and "text" in record:
+        return None
+    image_bytes = sample.image_path.read_bytes()
+    if "pipeline" not in record:
+        record["pipeline"] = await read_pipeline(image_bytes)
+    record.update(await read_raw(image_bytes))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+    return record
+
+
 async def _run(samples: list[CordSample], root: Path) -> None:
-    """Process every sample that has no cached result yet."""
-    todo = [sample for sample in samples if not ocr_path(sample, root).is_file()]
-    print(f"{len(samples) - len(todo)} cached, {len(todo)} to read")
-    for index, sample in enumerate(todo, 1):
+    """Complete the cache for every sample (one unreadable image does not stop the run)."""
+    for index, sample in enumerate(samples, 1):
         try:
-            record = {"id": sample.id, **await read_receipt(sample.image_path.read_bytes())}
-        except Exception as exc:  # one unreadable image must not stop the run
-            print(f"! {sample.split}/{sample.id}: {exc}")
+            record = await _complete(sample, root)
+        except Exception as exc:  # keep going; the receipt is reported as skipped later
+            print(f"! {sample.split}/{sample.id}: {exc}", flush=True)
             continue
-        path = ocr_path(sample, root)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"[{index}/{len(todo)}] {sample.split}/{sample.id}: {record['seconds']:.1f} s", flush=True)
+        if record is not None:
+            print(f"[{index}/{len(samples)}] {sample.split}/{sample.id}: {record['seconds']:.1f} s", flush=True)
 
 
 def main() -> None:

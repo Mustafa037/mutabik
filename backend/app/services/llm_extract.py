@@ -78,15 +78,25 @@ items: one entry per purchased product line, in printed order.
 - line_total: the printed amount of the line (null if not printed).
 - An add-on or modifier printed with its own non-zero price is a separate item. Skip lines without a
   price that only describe the item above, and skip cancelled / void lines.
+- A discount, voucher or promotion is not an item, even when it is printed among the items: put it in
+  totals.discount instead.
 totals: amounts printed in the receipt footer, null when not printed.
-- subtotal, discount (as a positive number), service (service charge), tax, total (the grand total to
-  pay; not the cash tendered and not the change).
+- subtotal, discount (all discounts together, as a positive number), service (service charge), tax,
+  total (the grand total to pay; not the cash tendered and not the change).
 
 Numbers: copy them exactly as printed, as plain JSON numbers without currency symbols or thousands
 separators. Receipts use "," or "." as thousands separator: 28,000 and 28.000 both mean 28000;
 a separator followed by two digits is a decimal point (5.50 or 5,50 mean 5.5).
 Never calculate a value that is not printed, and never change a number to make the arithmetic work:
 the numbers are checked independently."""
+
+#: Text-only method B turned "20.000" into 20.0 on validation receipts (with the image, C and D did
+#: not); a uniform scale error keeps the arithmetic intact, so the rules cannot catch it.
+TEXT_NUMBER_REMINDER: Final[str] = (
+    "Before answering, check every amount against the text: a dot or comma followed by exactly three "
+    "digits separates thousands and is never a decimal point (20.000 is 20000, 63,636 is 63636, "
+    "1.818 is 1818)."
+)
 
 RETRY_INSTRUCTIONS: Final[str] = """Your previous answer was:
 {answer}
@@ -145,7 +155,7 @@ class ExtractionResult:
         """JSON-ready summary (for results files and the API)."""
 
         def violations(items: list[Violation]) -> list[dict[str, Any]]:
-            return [{"kind": v.kind.value, "message": v.message} for v in items]
+            return [{"kind": v.kind.value, "message": v.message, "item_index": v.item_index} for v in items]
 
         return {
             "method": self.method,
@@ -183,6 +193,8 @@ def build_prompt(method: str, ocr_text: Optional[str] = None) -> str:
         if needs_image:
             note += "; trust the image when the two disagree"
         parts.append(f"OCR text of the receipt in reading order ({note}):\n<<<\n{ocr_text.strip()}\n>>>")
+        if not needs_image:
+            parts.append(TEXT_NUMBER_REMINDER)
     return "\n\n".join(parts)
 
 

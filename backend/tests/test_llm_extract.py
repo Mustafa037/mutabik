@@ -9,7 +9,7 @@ import pytest
 from app.schemas.itemized import LineItem, Totals
 from app.services.item_rules import ViolationKind
 from app.services.llm_client import LLMRequest, LLMResponse
-from app.services.llm_extract import RECEIPT_SCHEMA, build_prompt, extract, parse_answer
+from app.services.llm_extract import RECEIPT_SCHEMA, TEXT_NUMBER_REMINDER, build_prompt, extract, parse_answer
 
 
 def _answer(total: float, items: list[tuple[str, float]] = (("Kopi", 20000.0), ("Roti", 8000.0))) -> str:
@@ -103,6 +103,8 @@ def test_prompts_carry_the_right_inputs() -> None:
     assert "image is attached" in build_prompt("C") and "<<<" not in build_prompt("C")
     both = build_prompt("D", "Total 9")
     assert "image is attached" in both and "trust the image" in both
+    assert TEXT_NUMBER_REMINDER in build_prompt("B", "Total 9")  # text only: thousands-separator reminder
+    assert TEXT_NUMBER_REMINDER not in both and TEXT_NUMBER_REMINDER not in build_prompt("C")
 
 
 def test_parse_answer_accepts_a_code_fence() -> None:

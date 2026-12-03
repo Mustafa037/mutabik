@@ -133,7 +133,7 @@ class LLMConfig:
 
     gemini_api_key: Optional[str] = field(default=None, repr=False)
     groq_api_key: Optional[str] = field(default=None, repr=False)
-    gemini_model: str = "gemini-3.5-flash"
+    gemini_model: str = "gemini-3.1-flash-lite"  # 3.5-flash allows only 20 free requests a day
     groq_model: str = "llama-3.3-70b-versatile"
     rpm: int = 10
     cache_dir: Path = DEFAULT_CACHE_DIR
