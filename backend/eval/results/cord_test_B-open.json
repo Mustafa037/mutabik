@@ -1,0 +1,8355 @@
+{
+ "split": "test",
+ "method": "B-open",
+ "provider": "gemini",
+ "models": [
+  "gemma-4-26b-a4b-it"
+ ],
+ "complete": true,
+ "stopped": null,
+ "n_total": 100,
+ "created": "2026-12-08T13:28:40+00:00",
+ "rules": "item rules, tolerance 0.02, tax-included accepted, cash rounding 100/500 IDR",
+ "metrics": {
+  "n": 100,
+  "totals": {
+   "micro": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6055045871559633,
+    "f1": 0.6346153846153847
+   },
+   "fields": {
+    "subtotal": {
+     "precision": 0.6617647058823529,
+     "recall": 0.6923076923076923,
+     "f1": 0.6766917293233082
+    },
+    "discount": {
+     "precision": 0.16666666666666666,
+     "recall": 0.4,
+     "f1": 0.23529411764705882
+    },
+    "service": {
+     "precision": 0.3333333333333333,
+     "recall": 0.16666666666666666,
+     "f1": 0.2222222222222222
+    },
+    "tax": {
+     "precision": 0.7307692307692307,
+     "recall": 0.4634146341463415,
+     "f1": 0.5671641791044776
+    },
+    "total": {
+     "precision": 0.7441860465116279,
+     "recall": 0.6736842105263158,
+     "f1": 0.707182320441989
+    }
+   }
+  },
+  "items": {
+   "precision": 0.4951923076923077,
+   "recall": 0.40551181102362205,
+   "f1": 0.44588744588744594
+  },
+  "suspicious": {
+   "judged": 93,
+   "wrong": 48,
+   "flagged": 41,
+   "precision": 0.975609756097561,
+   "recall": 0.8333333333333334,
+   "silent_errors": [
+    "001",
+    "005",
+    "013",
+    "042",
+    "075",
+    "083",
+    "089",
+    "090"
+   ]
+  },
+  "accuracy": 0.4838709677419355,
+  "seconds_per_receipt": 19.937529999999995,
+  "prompt_tokens_per_receipt": 1117.95,
+  "output_tokens_per_receipt": 572.36,
+  "calls_per_receipt": 1.58,
+  "cost_per_receipt_usd": null
+ },
+ "receipts": [
+  {
+   "id": "000",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "TICKET CP",
+      "qty": 2.0,
+      "unit_price": 30000.0,
+      "line_total": 60000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 60000.0,
+     "discount": 50000.0,
+     "service": null,
+     "tax": 5455.0,
+     "total": 15455.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'TICKET CP': qty 2 x unit_price 60000.00 = 120000.00, but line_total is 0.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 2 'name_error_in_ocr_text': qty 2 x unit_price 60000.00 = 120000.00, but line_total is 60000.00.",
+     "item_index": 1
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 13563.0,
+   "prompt_tokens": 1349,
+   "output_tokens": 223,
+   "cached_calls": 2,
+   "seconds": 14.751,
+   "calls": 2,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "discount",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "001",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "J.STB PROMO",
+      "qty": null,
+      "unit_price": -17500.0,
+      "line_total": 17500.0
+     },
+     {
+      "name": "signet_id",
+      "qty": null,
+      "unit_price": -46000.0,
+      "line_total": 46000.0
+     },
+     {
+      "name": "---",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "Y.BASO PROM",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 27500.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": 17500.0,
+     "service": 17500.0,
+     "tax": null,
+     "total": 91000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 52500.00 - discount 0.00 + service 0.00 + tax 0.00 = 52500.00, but total is 91000.00 (difference 38500.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 12829.0,
+   "prompt_tokens": 1218,
+   "output_tokens": 279,
+   "cached_calls": 2,
+   "seconds": 14.047,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      0
+     ],
+     "service": [
+      0,
+      1,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     4,
+     3
+    ],
+    "wrong": [
+     "discount",
+     "service"
+    ]
+   }
+  },
+  {
+   "id": "002",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "SMIMEMTL",
+      "qty": null,
+      "unit_price": 24000.0,
+      "line_total": 24000.0
+     },
+     {
+      "name": "CONUT JELLY(L",
+      "qty": null,
+      "unit_price": 4000.0,
+      "line_total": 4000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 28000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 28000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 47359.0,
+   "prompt_tokens": 3139,
+   "output_tokens": 2146,
+   "cached_calls": 2,
+   "seconds": 48.186,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "003",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "DONAT GULA",
+      "qty": 1.0,
+      "unit_price": 11000.0,
+      "line_total": 11000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 11000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 11000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2329.0,
+   "prompt_tokens": 488,
+   "output_tokens": 76,
+   "cached_calls": 1,
+   "seconds": 3.043,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "004",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "TCE BLACKCOFFE",
+      "qty": null,
+      "unit_price": 82000.0,
+      "line_total": 8000.0
+     },
+     {
+      "name": "unit_price_placeholder-AVOCADO COFFEE",
+      "qty": null,
+      "unit_price": 61000.0,
+      "line_total": null
+     },
+     {
+      "name": "density_placeholder-Ra EUETSTAL",
+      "qty": null,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": 1.0,
+     "service": 0.0,
+     "tax": null,
+     "total": 174600.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 8000.00 - discount 1.00 + service 0.00 + tax 0.00 = 7999.00, but total is 174600.00 (difference 166601.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 358001.00 - discount 19400.00 + service 0.00 + tax 0.00 = 338601.00, but total is 174600.00 (difference -164001.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 8001.0,
+   "prompt_tokens": 1436,
+   "output_tokens": 313,
+   "cached_calls": 2,
+   "seconds": 9.297,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      1,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     3,
+     3
+    ],
+    "wrong": [
+     "discount",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "005",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "TRAD KY TOAST CARTE",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 28.18
+     }
+    ],
+    "totals": {
+     "subtotal": 28.18,
+     "discount": null,
+     "service": null,
+     "tax": 2.82,
+     "total": 31.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2282.0,
+   "prompt_tokens": 488,
+   "output_tokens": 72,
+   "cached_calls": 1,
+   "seconds": 3.806,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": [
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "006",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 13000.00 - discount 0.00 + service 0.00 + tax 0.00 = 13000.00, but total is 46000.00 (difference 33000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "1 validation error for ItemizedReceipt items.3.name String should have at most 255 characters [type=string_too_long, input_value='0.00 Z_V_O_I_D-O_T_T_O_M...ns. <|thought|>```json{', input_type=str] For further information visit https://errors.pydantic.dev/2.10/v/string_too_long",
+   "latency_ms": 13625.0,
+   "prompt_tokens": 1214,
+   "output_tokens": 571,
+   "cached_calls": 2,
+   "seconds": 14.416,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     3
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "007",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "ADD CHICKEN BOX",
+      "qty": null,
+      "unit_price": 909.0,
+      "line_total": 909.0
+     }
+    ],
+    "totals": {
+     "subtotal": 100909.0,
+     "discount": 10000.0,
+     "service": null,
+     "tax": 10091.0,
+     "total": 100909.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 909.00 - discount 10000.00 + service 0.00 + tax 10091.00 = 1000.00, but total is 100909.00 (difference 99909.00). Treating the tax as included gives -9091.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 909.00 - discount 100000.00 + service 0.00 + tax 10.00 = -99081.00, but total is 111000.00 (difference 210081.00). Treating the tax as included gives -99091.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 17124.0,
+   "prompt_tokens": 1234,
+   "output_tokens": 152,
+   "cached_calls": 2,
+   "seconds": 17.885,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     1,
+     2
+    ],
+    "wrong": [
+     "discount",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "008",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "COOKIE DOH SAUCES",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "n/a",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 0.0
+     },
+     {
+      "name": "1 NATA DE COCO",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 45455.0,
+     "discount": 0.0,
+     "service": 0.0,
+     "tax": 4545.0,
+     "total": 50.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 0.00 - discount 0.00 + service 0.00 + tax 4545.00 = 4545.00, but total is 50.00 (difference -4495.00). Treating the tax as included gives 0.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 0.00 - discount 0.00 + service 0.00 + tax 4545.00 = 4545.00, but total is 50000.00 (difference 45455.00). Treating the tax as included gives 0.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 11438.0,
+   "prompt_tokens": 1293,
+   "output_tokens": 226,
+   "cached_calls": 2,
+   "seconds": 12.679,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     3,
+     1
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "009",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Bumbu KalduAyam1",
+      "qty": null,
+      "unit_price": 36000.0,
+      "line_total": 30000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 36000.0,
+     "discount": 0.0,
+     "service": null,
+     "tax": null,
+     "total": 36000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 30000.00 - discount 0.00 + service 0.00 + tax 0.00 = 30000.00, but total is 36000.00 (difference 6000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 7829.0,
+   "prompt_tokens": 1082,
+   "output_tokens": 136,
+   "cached_calls": 2,
+   "seconds": 8.397,
+   "calls": 2,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "010",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "CINNAMONSUGAR",
+      "qty": 1.0,
+      "unit_price": 17000.0,
+      "line_total": 17000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 17000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 17000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2141.0,
+   "prompt_tokens": 493,
+   "output_tokens": 67,
+   "cached_calls": 1,
+   "seconds": 2.835,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "011",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "BANABERRY FRESH CREAM CAKE",
+      "qty": null,
+      "unit_price": 230000.0,
+      "line_total": 230000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 230000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2141.0,
+   "prompt_tokens": 465,
+   "output_tokens": 68,
+   "cached_calls": 1,
+   "seconds": 2.58,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "012",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "0571-1854RLUS WANITA",
+      "qty": 1.0,
+      "unit_price": 120000.0,
+      "line_total": 120000.0
+     },
+     {
+      "name": "0fmt-0060 SHOPPING BAG",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 120000.0,
+     "discount": 0.0,
+     "service": 0.0,
+     "tax": 0.0,
+     "total": 120000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 6266.0,
+   "prompt_tokens": 518,
+   "output_tokens": 108,
+   "cached_calls": 1,
+   "seconds": 6.959,
+   "calls": 1,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "013",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "SOKLAH",
+      "qty": null,
+      "unit_price": 43.6,
+      "line_total": 46.63
+     }
+    ],
+    "totals": {
+     "subtotal": 46.63,
+     "discount": null,
+     "service": null,
+     "tax": 4.66,
+     "total": 51.3
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 43.60 - discount 0.00 + service 0.00 + tax 40.66 = 84.26, but total is 51.30 (difference -32.96). Treating the tax as included gives 43.60, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 13078.0,
+   "prompt_tokens": 1278,
+   "output_tokens": 137,
+   "cached_calls": 2,
+   "seconds": 14.223,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     1,
+     2
+    ],
+    "wrong": [
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "014",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "RedVelvet Cheese Slr",
+      "qty": 1.0,
+      "unit_price": 38000.0,
+      "line_total": 30000.0
+     },
+     {
+      "name": "0Chicken Baked Rice",
+      "qty": 1.0,
+      "unit_price": 55000.0,
+      "line_total": 55000.0
+     },
+     {
+      "name": "1Fish n Chius",
+      "qty": 1.0,
+      "unit_price": 65000.0,
+      "line_total": 35000.0
+     },
+     {
+      "name": "0Mushroom Soup",
+      "qty": 0.0,
+      "unit_price": 135000.0,
+      "line_total": 35000.0
+     },
+     {
+      "name": "0Chamomile",
+      "qty": 0.0,
+      "unit_price": 0.0,
+      "line_total": 125000.0
+     },
+     {
+      "name": "0Iced Tea",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "items",
+      "qty": null,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "items",
+      "qty": 0.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 238000.0,
+     "discount": 100000.0,
+     "service": 100000.0,
+     "tax": 25585.0,
+     "total": 281435.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'RedVelvet Cheese Slr': qty 1 x unit_price 38000.00 = 38000.00, but line_total is 30000.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 '1Fish n Chius': qty 1 x unit_price 65000.00 = 65000.00, but line_total is 35000.00.",
+     "item_index": 2
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 4 '0Mushroom Soup': qty 0 x unit_price 135000.00 = 0.00, but line_total is 35000.00.",
+     "item_index": 3
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 5 '0Chamomile': qty 0 x unit_price 0.00 = 0.00, but line_total is 125000.00.",
+     "item_index": 4
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 6 '0Iced Tea': qty 1 x unit_price 0.00 = 0.00, but line_total is 20000.00.",
+     "item_index": 5
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 300000.00 - discount 100000.00 + service 100000.00 + tax 25585.00 = 325585.00, but total is 281435.00 (difference -44150.00). Treating the tax as included gives 300000.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 5 'Chamomile': qty 1 x unit_price 25000.00 = 25000.00, but line_total is 35000.00.",
+     "item_index": 4
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 248000.00 - discount 100000.00 + service 17850.00 + tax 25585.00 = 191435.00, but total is 281435.00 (difference 90000.00). Treating the tax as included gives 165850.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 18078.0,
+   "prompt_tokens": 1613,
+   "output_tokens": 514,
+   "cached_calls": 2,
+   "seconds": 19.602,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      0
+     ],
+     "service": [
+      0,
+      1,
+      1
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     8,
+     6
+    ],
+    "wrong": [
+     "discount",
+     "service",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "015",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Lemon Tea L)",
+      "qty": 1.0,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     },
+     {
+      "name": "Caramel Small",
+      "qty": 1.0,
+      "unit_price": 38000.0,
+      "line_total": 38000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 63000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 63000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2750.0,
+   "prompt_tokens": 485,
+   "output_tokens": 96,
+   "cached_calls": 1,
+   "seconds": 3.428,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "016",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "BLACK SAKURA",
+      "qty": 1.0,
+      "unit_price": 59091.0,
+      "line_total": 59091.0
+     },
+     {
+      "name": "LONGAN",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "ROASTED ALMOND",
+      "qty": 0.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "NANGGO",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "VINERAL. WATER(bundling) 5k",
+      "qty": 1.0,
+      "unit_price": 4545.0,
+      "line_total": 4545.0
+     }
+    ],
+    "totals": {
+     "subtotal": 63636.0,
+     "discount": 0.0,
+     "service": 0.0,
+     "tax": 6364.0,
+     "total": 70000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 4328.0,
+   "prompt_tokens": 539,
+   "output_tokens": 172,
+   "cached_calls": 1,
+   "seconds": 5.632,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     5,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "017",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Goblin's Mace",
+      "qty": 1.0,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     },
+     {
+      "name": "MozarellaHot",
+      "qty": 2.0,
+      "unit_price": 19000.0,
+      "line_total": 38000.0
+     },
+     {
+      "name": "Chill Pepper",
+      "qty": 1.0,
+      "unit_price": 14000.0,
+      "line_total": 14000.0
+     },
+     {
+      "name": "Cheese",
+      "qty": 1.0,
+      "unit_price": 14000.0,
+      "line_total": 14000.0
+     },
+     {
+      "name": "Plastik Putih",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 91000.0,
+     "discount": 0.0,
+     "service": null,
+     "tax": null,
+     "total": 91000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 48953.0,
+   "prompt_tokens": 3213,
+   "output_tokens": 2226,
+   "cached_calls": 2,
+   "seconds": 50.872,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     5,
+     6
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "018",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Propolis Cair 1",
+      "qty": null,
+      "unit_price": 156000.0,
+      "line_total": 156000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 156000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 156000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2594.0,
+   "prompt_tokens": 471,
+   "output_tokens": 85,
+   "cached_calls": 1,
+   "seconds": 3.096,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "019",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": 16000.0,
+     "discount": null,
+     "service": null,
+     "tax": 16000.0,
+     "total": 176000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Subtotal 16000.00 - discount 0.00 + service 0.00 + tax 16000.00 = 32000.00, but total is 176000.00 (difference 144000.00). Treating the tax as included gives 16000.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 10922.0,
+   "prompt_tokens": 1076,
+   "output_tokens": 99,
+   "cached_calls": 2,
+   "seconds": 11.403,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     0,
+     2
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "020",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'cashew nuts chkn': qty 1 x unit_price 64500.00 = 64500.00, but line_total is 64.50.",
+     "item_index": 0
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 2 'garlic pepper baef': qty 1 x unit_price 79500.00 = 79500.00, but line_total is 79.50.",
+     "item_index": 1
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 5 'name_error_in_ocr_text_is_not_an_item': qty 4 x unit_price 47600.00 = 190400.00, but line_total is 47600.00.",
+     "item_index": 4
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 95478.00 - discount 0.00 + service 17.91 + tax 34.35 = 95530.26, but total is 377059.00 (difference 281528.74). Treating the tax as included gives 95495.91, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "Unterminated string starting at: line 1 column 91 (char 90)",
+   "latency_ms": 50782.0,
+   "prompt_tokens": 1679,
+   "output_tokens": 2306,
+   "cached_calls": 2,
+   "seconds": 51.715,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     5
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "021",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 41000.00 - discount 0.00 + service 0.00 + tax 0.00 = 41000.00, but total is 38000.00 (difference -3000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "Unterminated string starting at: line 1 column 171 (char 170)",
+   "latency_ms": 47625.0,
+   "prompt_tokens": 1275,
+   "output_tokens": 2178,
+   "cached_calls": 2,
+   "seconds": 48.448,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     2
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "022",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "2[MD] SOFT STEAMED CHEESEC",
+      "qty": null,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "2 MD] SOFT STEAMEO CHOCCCA",
+      "qty": null,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 40000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3109.0,
+   "prompt_tokens": 487,
+   "output_tokens": 108,
+   "cached_calls": 1,
+   "seconds": 3.996,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "023",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "6 TWIST DONUT",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 54000.0
+     },
+     {
+      "name": "name_error_placeholder-REDBEAN BREAD",
+      "qty": null,
+      "unit_price": 0.0,
+      "line_total": 9000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 63000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 63000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 108000.00 - discount 0.00 + service 0.00 + tax 0.00 = 108000.00, but total is 63000.00 (difference -45000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 9515.0,
+   "prompt_tokens": 1202,
+   "output_tokens": 211,
+   "cached_calls": 2,
+   "seconds": 10.118,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "024",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "5001-Corn Flakes Cookies",
+      "qty": 1.0,
+      "unit_price": 56000.0,
+      "line_total": 56000.0
+     },
+     {
+      "name": "5003-Chokoreto Cookies",
+      "qty": 1.0,
+      "unit_price": 62000.0,
+      "line_total": 62000.0
+     },
+     {
+      "name": "6002-PlasticRag Hedium",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 118000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 13250.0,
+   "prompt_tokens": 536,
+   "output_tokens": 133,
+   "cached_calls": 1,
+   "seconds": 14.383,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "025",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1 TWIST STRAWBERRY DONUT",
+      "qty": 1.0,
+      "unit_price": 10000.0,
+      "line_total": 10000.0
+     },
+     {
+      "name": "1 TLJ CROQUETTE",
+      "qty": 1.0,
+      "unit_price": 17000.0,
+      "line_total": 17000.0
+     },
+     {
+      "name": "1 POTATO PEPPER BAGEL",
+      "qty": 1.0,
+      "unit_price": 16000.0,
+      "line_total": 16000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 43000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 43000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3672.0,
+   "prompt_tokens": 501,
+   "output_tokens": 138,
+   "cached_calls": 1,
+   "seconds": 4.843,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "026",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Nasi Cap Cay Porsi Besar",
+      "qty": 1.0,
+      "unit_price": 65000.0,
+      "line_total": 65000.0
+     },
+     {
+      "name": "Te0.000 2.000",
+      "qty": null,
+      "unit_price": 24000.0,
+      "line_total": 2000.0
+     },
+     {
+      "name": "Minuman Teh Tawar",
+      "qty": null,
+      "unit_price": 14000.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "index-1.000 65.000 65.000",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "0.000 65.000 60.000 60.000 60.000 6thought",
+      "qty": null,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 100000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 138000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 67000.00 - discount 0.00 + service 0.00 + tax 0.00 = 67000.00, but total is 138000.00 (difference 71000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 132000.00 - discount 0.00 + service 0.00 + tax 0.00 = 132000.00, but total is 138000.00 (difference 6000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 50624.0,
+   "prompt_tokens": 1373,
+   "output_tokens": 375,
+   "cached_calls": 2,
+   "seconds": 52.659,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     5,
+     3
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "027",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "PKT AYAM",
+      "qty": null,
+      "unit_price": 33000.0,
+      "line_total": 33000.0
+     },
+     {
+      "name": "GULAI OTAK",
+      "qty": null,
+      "unit_price": 23000.0,
+      "line_total": 23000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 56000.0,
+     "discount": null,
+     "service": null,
+     "tax": 5600.0,
+     "total": 61600.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 21360.0,
+   "prompt_tokens": 495,
+   "output_tokens": 101,
+   "cached_calls": 1,
+   "seconds": 22.172,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "028",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": "Expecting ',' delimiter: line 3 column 59 (char 573)",
+   "latency_ms": 89063.0,
+   "prompt_tokens": 1168,
+   "output_tokens": 4096,
+   "cached_calls": 2,
+   "seconds": 90.593,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     3
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "029",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 4 'WCKERED TOFU ROLL 1 12,727': qty 1 x unit_price 17.73 = 17.73, but line_total is 12.73.",
+     "item_index": 3
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 5 'EBI TEMPURA 1 13,636': qty 1 x unit_price 13.64 = 13.64, but line_total is 1.00.",
+     "item_index": 4
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 6 '11 28,182': qty 11 x unit_price 28.18 = 309.98, but line_total is 28.18.",
+     "item_index": 5
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 54520.55 - discount 0.00 + service 0.00 + tax 13.26 = 54533.81, but total is 145.90 (difference -54387.91). Treating the tax as included gives 54520.55, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "1 validation error for ItemizedReceipt items.5.name String should have at most 255 characters [type=string_too_long, input_value='end_of_text_tota_mismatc...igit_digit_digit_digit_', input_type=str] For further information visit https://errors.pydantic.dev/2.10/v/string_too_long",
+   "latency_ms": 30656.0,
+   "prompt_tokens": 1829,
+   "output_tokens": 726,
+   "cached_calls": 2,
+   "seconds": 32.506,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     6
+    ],
+    "wrong": [
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "030",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Kupon 3",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 28636.0
+     }
+    ],
+    "totals": {
+     "subtotal": 28636.0,
+     "discount": 2864.0,
+     "service": null,
+     "tax": null,
+     "total": 31500.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 28636.00 - discount 2864.00 + service 0.00 + tax 0.00 = 25772.00, but total is 31500.00 (difference 5728.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 28636.00 - discount 2864.00 + service 0.00 + tax 0.00 = 25772.00, but total is 31500.00 (difference 5728.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 11219.0,
+   "prompt_tokens": 1193,
+   "output_tokens": 130,
+   "cached_calls": 2,
+   "seconds": 11.834,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "discount",
+     "tax"
+    ]
+   }
+  },
+  {
+   "id": "031",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "SALMON PESTO",
+      "qty": null,
+      "unit_price": 85500.0,
+      "line_total": 85500.0
+     },
+     {
+      "name": "DSC-100%ITM06",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 85500.0,
+     "discount": 85500.0,
+     "service": 85500.0,
+     "tax": 85500.0,
+     "total": 113886.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 85500.00 - discount 85500.00 + service 85500.00 + tax 85500.00 = 171000.00, but total is 113886.00 (difference -57114.00). Treating the tax as included gives 85500.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 85500.00 - discount 85500.00 + service 10260.00 + tax 18126.00 = 28386.00, but total is 113886.00 (difference 85500.00). Treating the tax as included gives 10260.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 6204.0,
+   "prompt_tokens": 1326,
+   "output_tokens": 222,
+   "cached_calls": 2,
+   "seconds": 7.782,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      1,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      1,
+      1
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "032",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "THAI ICED GREEN TEA",
+      "qty": 1.0,
+      "unit_price": 24000.0,
+      "line_total": 24000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 24000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 24000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2188.0,
+   "prompt_tokens": 489,
+   "output_tokens": 68,
+   "cached_calls": 1,
+   "seconds": 3.145,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "033",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "GRILLED BABY POTATOR",
+      "qty": null,
+      "unit_price": 50500.0,
+      "line_total": 50500.0
+     },
+     {
+      "name": "HOT TUNA",
+      "qty": 1.0,
+      "unit_price": 67000.0,
+      "line_total": 67000.0
+     },
+     {
+      "name": "HOT TUNA",
+      "qty": 1.0,
+      "unit_price": 67000.0,
+      "line_total": 67000.0
+     },
+     {
+      "name": "Disc-100%ITM06",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 117500.0,
+     "discount": 67000.0,
+     "service": 11070.0,
+     "tax": 19557.0,
+     "total": 148127.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 4344.0,
+   "prompt_tokens": 530,
+   "output_tokens": 171,
+   "cached_calls": 1,
+   "seconds": 5.471,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      1,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     4,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "034",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": "Unterminated string starting at: line 1 column 312 (char 311)",
+   "latency_ms": 88312.0,
+   "prompt_tokens": 1165,
+   "output_tokens": 4096,
+   "cached_calls": 2,
+   "seconds": 89.464,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     2
+    ],
+    "wrong": [
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "035",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "2 TWIST DONUT",
+      "qty": 2.0,
+      "unit_price": 9000.0,
+      "line_total": 18000.0
+     },
+     {
+      "name": "1BANANA DONUT",
+      "qty": 1.0,
+      "unit_price": 11000.0,
+      "line_total": 11000.0
+     },
+     {
+      "name": "1 CREAMCHEESEBREAD BREAD",
+      "qty": 1.0,
+      "unit_price": 13000.0,
+      "line_total": 1300.0
+     },
+     {
+      "name": "1 FRANKFRUT SAUSAGE ROLL",
+      "qty": 1.0,
+      "unit_price": 12000.0,
+      "line_total": 12000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 5000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 5000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 '1 CREAMCHEESEBREAD BREAD': qty 1 x unit_price 13000.00 = 13000.00, but line_total is 1300.00.",
+     "item_index": 2
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 42300.00 - discount 0.00 + service 0.00 + tax 0.00 = 42300.00, but total is 5000.00 (difference -37300.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 '2 TWIST DONUT': qty 2 x unit_price 18000.00 = 36000.00, but line_total is 18000.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 4 '1 FRANKFRUT SAUSAGE ROLL': qty 1 x unit_price 11000.00 = 11000.00, but line_total is 12000.00.",
+     "item_index": 3
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 66000.00 - discount 0.00 + service 0.00 + tax 0.00 = 66000.00, but total is 5000.00 (difference -61000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 113250.0,
+   "prompt_tokens": 1492,
+   "output_tokens": 378,
+   "cached_calls": 2,
+   "seconds": 114.25,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     3,
+     4,
+     4
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "036",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "geera XXLCnspy Chicken",
+      "qty": null,
+      "unit_price": 40000.0,
+      "line_total": 40000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 40000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2532.0,
+   "prompt_tokens": 488,
+   "output_tokens": 69,
+   "cached_calls": 1,
+   "seconds": 3.688,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "037",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Popcorn Salt S",
+      "qty": null,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 20000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2031.0,
+   "prompt_tokens": 470,
+   "output_tokens": 62,
+   "cached_calls": 1,
+   "seconds": 2.849,
+   "calls": 1,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "038",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": "Expecting ',' delimiter: line 3 column 21 (char 427)",
+   "latency_ms": 108687.0,
+   "prompt_tokens": 1269,
+   "output_tokens": 2048,
+   "cached_calls": 2,
+   "seconds": 110.655,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     9
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "039",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "HPL754R LUNCH 90X3P SETW/REDBA6&SPO0",
+      "qty": 8.0,
+      "unit_price": 243.0,
+      "line_total": 1944.0
+     },
+     {
+      "name": "DTEKON-C20X",
+      "qty": null,
+      "unit_price": 1555.2,
+      "line_total": null
+     },
+     {
+      "name": "5FC9",
+      "qty": 4.0,
+      "unit_price": 195.0,
+      "line_total": 975.0
+     },
+     {
+      "name": "DTSKON:-2871",
+      "qty": null,
+      "unit_price": 79.0,
+      "line_total": null
+     },
+     {
+      "name": "HP75ABRUMCH PCXZP SET/ELACK RAGSP",
+      "qty": 4.0,
+      "unit_price": 243.08,
+      "line_total": 972.0
+     },
+     {
+      "name": "DISCOUNT:20%",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": 777.6,
+     "service": null,
+     "tax": null,
+     "total": 3412.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 '5FC9': qty 4 x unit_price 195.00 = 780.00, but line_total is 975.00.",
+     "item_index": 2
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 5 'HP75ABRUMCH PCXZP SET/ELACK RAGSP': qty 4 x unit_price 243.08 = 972.32, but line_total is 972.00.",
+     "item_index": 4
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 3891.00 - discount 777.60 + service 0.00 + tax 0.00 = 3113.40, but total is 3412.00 (difference 298.60). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 131437.0,
+   "prompt_tokens": 3360,
+   "output_tokens": 2298,
+   "cached_calls": 2,
+   "seconds": 133.129,
+   "calls": 2,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     0,
+     6,
+     3
+    ],
+    "wrong": [
+     "discount",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "040",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 41000.00 - discount 0.00 + service 0.00 + tax 0.00 = 41000.00, but total is 68000.00 (difference 27000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "Expecting value: line 1 column 1 (char 0)",
+   "latency_ms": 78032.0,
+   "prompt_tokens": 1328,
+   "output_tokens": 116,
+   "cached_calls": 2,
+   "seconds": 79.269,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     2
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "041",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": "Unterminated string starting at: line 1 column 1022 (char 1021)",
+   "latency_ms": 60234.0,
+   "prompt_tokens": 2096,
+   "output_tokens": 2761,
+   "cached_calls": 2,
+   "seconds": 61.913,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     10
+    ],
+    "wrong": [
+     "service",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "042",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Pei Chicken HCC,1Pce",
+      "qty": null,
+      "unit_price": 15000.0,
+      "line_total": 15000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 15000.0,
+     "discount": null,
+     "service": null,
+     "tax": 1500.0,
+     "total": 15000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 15000.00 - discount 0.00 + service 0.00 + tax 0.00 = 15000.00, but total is 16500.00 (difference 1500.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4547.0,
+   "prompt_tokens": 1205,
+   "output_tokens": 145,
+   "cached_calls": 2,
+   "seconds": 5.534,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "043",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "6 Pcs=Cheese Tart",
+      "qty": 6.0,
+      "unit_price": null,
+      "line_total": 165000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 165000.0,
+     "discount": null,
+     "service": null,
+     "tax": 15000.0,
+     "total": 165000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 '6 Pcs=Cheese Tart': qty 6 x unit_price 165000.00 = 990000.00, but line_total is 165000.00.",
+     "item_index": 0
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4906.0,
+   "prompt_tokens": 1268,
+   "output_tokens": 166,
+   "cached_calls": 2,
+   "seconds": 5.954,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "044",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Combo1",
+      "qty": null,
+      "unit_price": 30000.0,
+      "line_total": 30000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 30000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2109.0,
+   "prompt_tokens": 461,
+   "output_tokens": 60,
+   "cached_calls": 1,
+   "seconds": 2.66,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "045",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Lemon Tea (L)",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "Mike & Ike Original",
+      "qty": 0.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "Roti Keju Manis",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": 0.0,
+     "service": null,
+     "tax": null,
+     "total": 88000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 0.00 - discount 0.00 + service 0.00 + tax 0.00 = 0.00, but total is 88000.00 (difference 88000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 63000.00 - discount 0.00 + service 0.00 + tax 0.00 = 63000.00, but total is 88000.00 (difference 25000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 8359.0,
+   "prompt_tokens": 1336,
+   "output_tokens": 325,
+   "cached_calls": 2,
+   "seconds": 9.392,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     3,
+     4
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "046",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "S-Bubble Milk Tea",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "S-Caramel Milk Tea",
+      "qty": 1.0,
+      "unit_price": 40000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "unit_price_mismatch-S-Car0-S-Caramel Milk Tea",
+      "qty": 0.0,
+      "unit_price": 1.0,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 40000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 2 'S-Caramel Milk Tea': qty 1 x unit_price 40000.00 = 40000.00, but line_total is 20000.00.",
+     "item_index": 1
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 20000.00 - discount 0.00 + service 0.00 + tax 0.00 = 20000.00, but total is 40000.00 (difference 20000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 34843.0,
+   "prompt_tokens": 1247,
+   "output_tokens": 237,
+   "cached_calls": 2,
+   "seconds": 35.733,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     3,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "047",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "PLASTIC BAG RED CENTRAL SI",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 45000.0,
+     "discount": 0.0,
+     "service": null,
+     "tax": null,
+     "total": 63000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 0.00 - discount 0.00 + service 0.00 + tax 0.00 = 0.00, but total is 63000.00 (difference 63000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 0.00 - discount 0.00 + service 0.00 + tax 0.00 = 0.00, but total is 63000.00 (difference 63000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4359.0,
+   "prompt_tokens": 1368,
+   "output_tokens": 142,
+   "cached_calls": 2,
+   "seconds": 5.384,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     3
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "048",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "S-Hazelnut KOI Cafe",
+      "qty": 1.0,
+      "unit_price": 25000.0,
+      "line_total": 20456.0
+     }
+    ],
+    "totals": {
+     "subtotal": 22728.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 25000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'S-Hazelnut KOI Cafe': qty 1 x unit_price 25000.00 = 25000.00, but line_total is 20456.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 20456.00 - discount 0.00 + service 0.00 + tax 0.00 = 20456.00, but total is 25000.00 (difference 4544.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 27272.00 - discount 0.00 + service 0.00 + tax 0.00 = 27272.00, but total is 25000.00 (difference -2272.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4984.0,
+   "prompt_tokens": 1255,
+   "output_tokens": 167,
+   "cached_calls": 2,
+   "seconds": 5.753,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": [
+     "tax",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "049",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Ptgs Eggtart",
+      "qty": 1.0,
+      "unit_price": 12000.0,
+      "line_total": 12000.0
+     },
+     {
+      "name": "Choco Mel",
+      "qty": 1.0,
+      "unit_price": 11000.0,
+      "line_total": 11000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 23000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 23000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2672.0,
+   "prompt_tokens": 498,
+   "output_tokens": 96,
+   "cached_calls": 1,
+   "seconds": 3.715,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "050",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "SpcFrice Cauuurry",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 17727.0
+     }
+    ],
+    "totals": {
+     "subtotal": 17727.0,
+     "discount": null,
+     "service": null,
+     "tax": 1773.0,
+     "total": 19500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2328.0,
+   "prompt_tokens": 497,
+   "output_tokens": 76,
+   "cached_calls": 1,
+   "seconds": 3.205,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "051",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "TA BIHUN GORENG",
+      "qty": 1.0,
+      "unit_price": 40456.0,
+      "line_total": 40456.0
+     },
+     {
+      "name": "TAKWETIAW SEAFOOD SIRAM",
+      "qty": 2.0,
+      "unit_price": 42274.0,
+      "line_total": 42274.0
+     },
+     {
+      "name": "TANASIGORENG",
+      "qty": 2.0,
+      "unit_price": 110912.0,
+      "line_total": 110912.0
+     }
+    ],
+    "totals": {
+     "subtotal": 303646.0,
+     "discount": 30365.0,
+     "service": null,
+     "tax": null,
+     "total": 344000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 2 'TAKWETIAW SEAFOOD SIRAM': qty 2 x unit_price 42274.00 = 84548.00, but line_total is 42274.00.",
+     "item_index": 1
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 'TANASIGORENG': qty 2 x unit_price 110912.00 = 221824.00, but line_total is 110912.00.",
+     "item_index": 2
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 193642.00 - discount 30365.00 + service 0.00 + tax 0.00 = 163277.00, but total is 344000.00 (difference 180723.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 193642.00 - discount 30365.00 + service 0.00 + tax 0.00 = 163277.00, but total is 344000.00 (difference 180723.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 7749.0,
+   "prompt_tokens": 1455,
+   "output_tokens": 293,
+   "cached_calls": 2,
+   "seconds": 9.806,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     3,
+     4
+    ],
+    "wrong": [
+     "discount",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "052",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "THAI ICED TEA",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "THAI ICED TEA",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 40000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3218.0,
+   "prompt_tokens": 510,
+   "output_tokens": 122,
+   "cached_calls": 1,
+   "seconds": 4.195,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "053",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Pecel Komplit + Nasi",
+      "qty": 1.0,
+      "unit_price": 42000.0,
+      "line_total": 42000.0
+     },
+     {
+      "name": "SOTOKUDUS",
+      "qty": 1.0,
+      "unit_price": 47000.0,
+      "line_total": 47000.0
+     },
+     {
+      "name": "Mineral water",
+      "qty": 1.0,
+      "unit_price": 18000.0,
+      "line_total": 18000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 107000.0,
+     "discount": null,
+     "service": 5350.0,
+     "tax": 11235.0,
+     "total": 123585.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3703.0,
+   "prompt_tokens": 526,
+   "output_tokens": 140,
+   "cached_calls": 1,
+   "seconds": 5.743,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "054",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "KACANG MERAH",
+      "qty": null,
+      "unit_price": 10000.0,
+      "line_total": 10000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 10000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 10000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2062.0,
+   "prompt_tokens": 468,
+   "output_tokens": 67,
+   "cached_calls": 1,
+   "seconds": 2.746,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "055",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "APPLE CINNAMON PASTRY",
+      "qty": null,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     },
+     {
+      "name": "ROYALCHEESE TART",
+      "qty": null,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "total_not_found",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 5000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 22000.00 - discount 0.00 + service 0.00 + tax 0.00 = 22000.00, but total is 5000.00 (difference -17000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 22000.00 - discount 0.00 + service 0.00 + tax 0.00 = 22000.00, but total is 5000.00 (difference -17000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 5781.0,
+   "prompt_tokens": 1177,
+   "output_tokens": 209,
+   "cached_calls": 2,
+   "seconds": 6.677,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     3,
+     2
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "056",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "AIR MINERAL",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 8181.0
+     }
+    ],
+    "totals": {
+     "subtotal": 8181.0,
+     "discount": null,
+     "service": null,
+     "tax": 818.0,
+     "total": 8909.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 8181.00 - discount 0.00 + service 0.00 + tax 818.00 = 8999.00, but total is 8909.00 (difference -90.00). Treating the tax as included gives 8181.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 8181.00 - discount 0.00 + service 0.00 + tax 818.00 = 8999.00, but total is 8909.00 (difference -90.00). Treating the tax as included gives 8181.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4187.0,
+   "prompt_tokens": 1168,
+   "output_tokens": 122,
+   "cached_calls": 2,
+   "seconds": 5.793,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "057",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "ICED TT",
+      "qty": null,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "ICEOGT",
+      "qty": null,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 42000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2562.0,
+   "prompt_tokens": 457,
+   "output_tokens": 91,
+   "cached_calls": 1,
+   "seconds": 3.67,
+   "calls": 1,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "058",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "PHO RO TAT",
+      "qty": null,
+      "unit_price": 55000.0,
+      "line_total": 55000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 55000.0,
+     "discount": null,
+     "service": null,
+     "tax": 5500.0,
+     "total": 60500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2125.0,
+   "prompt_tokens": 498,
+   "output_tokens": 69,
+   "cached_calls": 1,
+   "seconds": 3.883,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "059",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": "Unterminated string starting at: line 1 column 969 (char 968)",
+   "latency_ms": 88844.0,
+   "prompt_tokens": 3322,
+   "output_tokens": 4096,
+   "cached_calls": 2,
+   "seconds": 92.093,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     9
+    ],
+    "wrong": [
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "060",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Topping Milo Sparkle untuk 1 Porsi",
+      "qty": 1.0,
+      "unit_price": 1250.0,
+      "line_total": 1250.0
+     },
+     {
+      "name": "Bola Ubi MiniOriginal 14 Pcs",
+      "qty": 2.0,
+      "unit_price": 12500.0,
+      "line_total": 25000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 26250.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 26250.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 23781.0,
+   "prompt_tokens": 511,
+   "output_tokens": 107,
+   "cached_calls": 1,
+   "seconds": 25.834,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "061",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1X 5500",
+      "qty": 1.0,
+      "unit_price": 5500.0,
+      "line_total": 5500.0
+     },
+     {
+      "name": "TALAH UNGU 6.500",
+      "qty": null,
+      "unit_price": 6500.0,
+      "line_total": 6500.0
+     },
+     {
+      "name": "DISCITEM 40.000",
+      "qty": null,
+      "unit_price": 40000.0,
+      "line_total": 40000.0
+     },
+     {
+      "name": "1X 3000",
+      "qty": 1.0,
+      "unit_price": 3000.0,
+      "line_total": 3000.0
+     },
+     {
+      "name": "AREH-AREM 8.000",
+      "qty": 1.0,
+      "unit_price": 8000.0,
+      "line_total": 8000.0
+     },
+     {
+      "name": "DISC ITEM -40.000%",
+      "qty": null,
+      "unit_price": 40000.0,
+      "line_total": 40000.0
+     },
+     {
+      "name": "2X 3000",
+      "qty": 2.0,
+      "unit_price": 3000.0,
+      "line_total": 6000.0
+     },
+     {
+      "name": "LEMPER 18.00",
+      "qty": null,
+      "unit_price": 18.0,
+      "line_total": 18.0
+     },
+     {
+      "name": "DISCITEH 40000",
+      "qty": null,
+      "unit_price": 40000.0,
+      "line_total": 40000.0
+     },
+     {
+      "name": "1X 5000",
+      "qty": 1.0,
+      "unit_price": 5000.0,
+      "line_total": 5000.0
+     },
+     {
+      "name": "TEH KOTAK 5.00",
+      "qty": null,
+      "unit_price": 5.0,
+      "line_total": 5.0
+     },
+     {
+      "name": "7.00ITEMs",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 24500.0,
+     "discount": 40000.0,
+     "service": null,
+     "tax": null,
+     "total": 24500.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 154023.00 - discount 40000.00 + service 0.00 + tax 0.00 = 114023.00, but total is 24500.00 (difference -89523.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 54422.0,
+   "prompt_tokens": 3339,
+   "output_tokens": 2481,
+   "cached_calls": 2,
+   "seconds": 56.696,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      1,
+      1
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     12,
+     6
+    ],
+    "wrong": [
+     "discount",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "062",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "XXI Java Tea (M)",
+      "qty": null,
+      "unit_price": 18000.0,
+      "line_total": 18000.0
+     },
+     {
+      "name": "Combo 2",
+      "qty": 1.0,
+      "unit_price": 30000.0,
+      "line_total": 30000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 48000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 48000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2782.0,
+   "prompt_tokens": 486,
+   "output_tokens": 99,
+   "cached_calls": 1,
+   "seconds": 4.484,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "063",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Kopi Susu Kampung",
+      "qty": 1.0,
+      "unit_price": 19000.0,
+      "line_total": 19000.0
+     },
+     {
+      "name": "Kopi Susu Kampung",
+      "qty": 2.0,
+      "unit_price": 19000.0,
+      "line_total": 38000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 57000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 57000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2750.0,
+   "prompt_tokens": 507,
+   "output_tokens": 99,
+   "cached_calls": 1,
+   "seconds": 4.896,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "064",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "STNGLE SCOOF",
+      "qty": null,
+      "unit_price": 16000.0,
+      "line_total": 16000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 16000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1984.0,
+   "prompt_tokens": 464,
+   "output_tokens": 63,
+   "cached_calls": 1,
+   "seconds": 3.144,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "065",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "ubur Polos + Telur",
+      "qty": null,
+      "unit_price": 13000.0,
+      "line_total": 13000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 13000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 13000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2313.0,
+   "prompt_tokens": 468,
+   "output_tokens": 69,
+   "cached_calls": 1,
+   "seconds": 3.701,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "066",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "PILLOH DURIA 36:364",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "PILLOH DURIA 36: true/false",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "36:364",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 36364.0,
+     "discount": null,
+     "service": null,
+     "tax": 10000.0,
+     "total": 40000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Subtotal 36364.00 - discount 0.00 + service 0.00 + tax 10000.00 = 46364.00, but total is 40000.00 (difference -6364.00). Treating the tax as included gives 36364.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Subtotal 36364.00 - discount 0.00 + service 0.00 + tax 0.00 = 36364.00, but total is 40000.00 (difference 3636.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 6562.0,
+   "prompt_tokens": 1264,
+   "output_tokens": 250,
+   "cached_calls": 2,
+   "seconds": 7.724,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     3,
+     2
+    ],
+    "wrong": [
+     "tax",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "067",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "2005-CHEESEJOHN",
+      "qty": 1.0,
+      "unit_price": 9500.0,
+      "line_total": 9500.0
+     }
+    ],
+    "totals": {
+     "subtotal": 9500.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 9500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2266.0,
+   "prompt_tokens": 485,
+   "output_tokens": 74,
+   "cached_calls": 1,
+   "seconds": 3.401,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "068",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "ICED TT",
+      "qty": null,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 20000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2032.0,
+   "prompt_tokens": 468,
+   "output_tokens": 61,
+   "cached_calls": 1,
+   "seconds": 3.285,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "069",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "[MD] SOFT MORNING ROLL",
+      "qty": 1.0,
+      "unit_price": 18000.0,
+      "line_total": 18000.0
+     },
+     {
+      "name": "REAL HONEY PANCAKE BREAD",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "CUSTARD BRIOCHE",
+      "qty": 1.0,
+      "unit_price": 36000.0,
+      "line_total": 36000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 74000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 74000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 2 'REAL HONEY PANCAKE BREAD': qty 2 x unit_price 20000.00 = 40000.00, but line_total is 20000.00.",
+     "item_index": 1
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 'CUSTARD BRIOCHE': qty 4 x unit_price 36000.00 = 144000.00, but line_total is 36000.00.",
+     "item_index": 2
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 7360.0,
+   "prompt_tokens": 1344,
+   "output_tokens": 275,
+   "cached_calls": 2,
+   "seconds": 9.82,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "070",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'UDANGRE2': qty 2 x unit_price 16.00 = 32.00, but line_total is 216.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 540.00 - discount 0.00 + service 80.58 + tax 142.36 = 762.94, but total is 1565.94 (difference 803.00). Treating the tax as included gives 620.58, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "Unterminated string starting at: line 6 column 79 (char 2130)",
+   "latency_ms": 48703.0,
+   "prompt_tokens": 1761,
+   "output_tokens": 2229,
+   "cached_calls": 2,
+   "seconds": 52.581,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     10
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "071",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "CukaApel Tetes1",
+      "qty": null,
+      "unit_price": 198000.0,
+      "line_total": 198000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 198000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 198000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2407.0,
+   "prompt_tokens": 475,
+   "output_tokens": 73,
+   "cached_calls": 1,
+   "seconds": 3.112,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "072",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Choco Devil",
+      "qty": null,
+      "unit_price": 15909.0,
+      "line_total": 15909.0
+     }
+    ],
+    "totals": {
+     "subtotal": 15909.0,
+     "discount": null,
+     "service": null,
+     "tax": 1591.0,
+     "total": 15500.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 15909.00 - discount 0.00 + service 0.00 + tax 1591.00 = 17500.00, but total is 15500.00 (difference -2000.00). Treating the tax as included gives 15909.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 15909.00 - discount 0.00 + service 0.00 + tax 0.00 = 15909.00, but total is 17500.00 (difference 1591.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4720.0,
+   "prompt_tokens": 1204,
+   "output_tokens": 135,
+   "cached_calls": 2,
+   "seconds": 6.568,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "073",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1001-ChocoBun",
+      "qty": 1.0,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     },
+     {
+      "name": "6001-Plastic Bag Small",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 22000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2609.0,
+   "prompt_tokens": 503,
+   "output_tokens": 93,
+   "cached_calls": 1,
+   "seconds": 3.941,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "074",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 524000.00 - discount 0.00 + service 22240.00 + tax 30024.00 = 576264.00, but total is 330264.00 (difference -246000.00). Treating the tax as included gives 546240.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "1 validation error for ItemizedReceipt items.4.name String should have at most 255 characters [type=string_too_long, input_value='//- /- /- /- /- /- /- /-...- /- /- /- /- / - /- /-', input_type=str] For further information visit https://errors.pydantic.dev/2.10/v/string_too_long",
+   "latency_ms": 16798.0,
+   "prompt_tokens": 1506,
+   "output_tokens": 728,
+   "cached_calls": 2,
+   "seconds": 18.662,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     4
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "075",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1CHOCOFUFF",
+      "qty": 1.0,
+      "unit_price": 29.09,
+      "line_total": 29.09
+     },
+     {
+      "name": "1 CREAMY BEEF CLSFTC",
+      "qty": 1.0,
+      "unit_price": 42.73,
+      "line_total": 42.73
+     },
+     {
+      "name": "1 NEW ORIENTALCHK RICE",
+      "qty": 1.0,
+      "unit_price": 34.55,
+      "line_total": 34.55
+     },
+     {
+      "name": "1LIPTON PITCHER",
+      "qty": 1.0,
+      "unit_price": 54.55,
+      "line_total": 54.55
+     },
+     {
+      "name": "1 SC/P SUPER SUFREME",
+      "qty": 1.0,
+      "unit_price": 47.27,
+      "line_total": 47.27
+     },
+     {
+      "name": "1 CR/P BLACK PEPP BEEF",
+      "qty": 1.0,
+      "unit_price": 48.18,
+      "line_total": 48.18
+     }
+    ],
+    "totals": {
+     "subtotal": 256.36,
+     "discount": 0.0,
+     "service": null,
+     "tax": 25.64,
+     "total": 282.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 13281.0,
+   "prompt_tokens": 1519,
+   "output_tokens": 559,
+   "cached_calls": 2,
+   "seconds": 15.115,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     6,
+     6
+    ],
+    "wrong": [
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "076",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "BASO TAHU",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 46000.0
+     },
+     {
+      "name": "name_error_in_extraction-1",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 6000.0
+     },
+     {
+      "name": "BASO TAHU",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 46000.0
+     },
+     {
+      "name": "name_extraction_error-2",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 12000.0
+     },
+     {
+      "name": "item_extraction_error-3",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 110000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 110000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 220000.00 - discount 0.00 + service 0.00 + tax 0.00 = 220000.00, but total is 110000.00 (difference -110000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 8734.0,
+   "prompt_tokens": 1206,
+   "output_tokens": 346,
+   "cached_calls": 2,
+   "seconds": 9.673,
+   "calls": 2,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     2,
+     5,
+     4
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "077",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "TRIPPLE CHEESE",
+      "qty": 1.0,
+      "unit_price": 17000.0,
+      "line_total": 17000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 17000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 17000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'TRIPPLE CHEESE': qty 17000 x unit_price 17000.00 = 289000000.00, but line_total is 17000.00.",
+     "item_index": 0
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4312.0,
+   "prompt_tokens": 1173,
+   "output_tokens": 138,
+   "cached_calls": 2,
+   "seconds": 5.804,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "078",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Lemon Tea (L)",
+      "qty": null,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     },
+     {
+      "name": "Extra Jelly Lychee",
+      "qty": null,
+      "unit_price": 5000.0,
+      "line_total": 5000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": 0.0,
+     "service": null,
+     "tax": null,
+     "total": 30000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3141.0,
+   "prompt_tokens": 472,
+   "output_tokens": 112,
+   "cached_calls": 1,
+   "seconds": 4.337,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "079",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1001-Choco Bun",
+      "qty": 1.0,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     },
+     {
+      "name": "6001-Plastic Bag Small",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 22000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 22000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3078.0,
+   "prompt_tokens": 495,
+   "output_tokens": 97,
+   "cached_calls": 1,
+   "seconds": 4.645,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "080",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1 Viet Milk Coffee",
+      "qty": null,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 25000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 25000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2110.0,
+   "prompt_tokens": 479,
+   "output_tokens": 66,
+   "cached_calls": 1,
+   "seconds": 2.911,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "081",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "3002-Kyoto Choco Mochi",
+      "qty": 2.0,
+      "unit_price": 14000.0,
+      "line_total": 28000.0
+     },
+     {
+      "name": "1001-Choco Bum",
+      "qty": 1.0,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     },
+     {
+      "name": "6001-PlasticBag Small",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": 50000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 50000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3516.0,
+   "prompt_tokens": 508,
+   "output_tokens": 135,
+   "cached_calls": 1,
+   "seconds": 5.015,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "082",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Chocolate Log Cake",
+      "qty": 1.0,
+      "unit_price": 115000.0,
+      "line_total": 115000.0
+     },
+     {
+      "name": "Snowman Cake Chocolate",
+      "qty": 1.0,
+      "unit_price": 60000.0,
+      "line_total": 60000.0
+     },
+     {
+      "name": "Strawberry Log Cake",
+      "qty": 2.0,
+      "unit_price": 105000.0,
+      "line_total": 210000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 385000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 385000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 48077.0,
+   "prompt_tokens": 3217,
+   "output_tokens": 2180,
+   "cached_calls": 2,
+   "seconds": 49.87,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "083",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "COOKIESND CFEFM",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 20909.0,
+     "discount": null,
+     "service": null,
+     "tax": 2091.0,
+     "total": 20909.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Subtotal 20909.00 - discount 0.00 + service 0.00 + tax 0.10 = 20909.10, but total is 23000.00 (difference 2090.90). Treating the tax as included gives 20909.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4202.0,
+   "prompt_tokens": 1213,
+   "output_tokens": 127,
+   "cached_calls": 2,
+   "seconds": 5.104,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "084",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Kroket",
+      "qty": 1.0,
+      "unit_price": 12000.0,
+      "line_total": 12000.0
+     },
+     {
+      "name": "Arem Arem",
+      "qty": 2.0,
+      "unit_price": 12000.0,
+      "line_total": 24000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 36000.0,
+     "discount": null,
+     "service": null,
+     "tax": 3600.0,
+     "total": 39600.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3328.0,
+   "prompt_tokens": 516,
+   "output_tokens": 123,
+   "cached_calls": 1,
+   "seconds": 4.816,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "085",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "3 Nasi Putih",
+      "qty": 3.0,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "null Nasi Tambah",
+      "qty": 1.0,
+      "unit_price": 30000.0,
+      "line_total": 30000.0
+     },
+     {
+      "name": "1 Ayam Pop",
+      "qty": 2.0,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "Samabal SP",
+      "qty": null,
+      "unit_price": 40000.0,
+      "line_total": 40000.0
+     },
+     {
+      "name": "null Sambal Gabus Asin Cb",
+      "qty": null,
+      "unit_price": 11000.0,
+      "line_total": null
+     },
+     {
+      "name": "KerupuK Kuah",
+      "qty": null,
+      "unit_price": 18000.0,
+      "line_total": null
+     },
+     {
+      "name": "15.000",
+      "qty": null,
+      "unit_price": 15000.0,
+      "line_total": 15000.0
+     },
+     {
+      "name": "1 Telur Dadah",
+      "qty": 1.0,
+      "unit_price": 10000.0,
+      "line_total": 10000.0
+     },
+     {
+      "name": "T Teh Es",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "0 1 Teh Manis",
+      "qty": null,
+      "unit_price": 9000.0,
+      "line_total": 9000.0
+     },
+     {
+      "name": "Es Batu",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 179500.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 197450.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 104000.00 - discount 0.00 + service 0.00 + tax 0.00 = 104000.00, but total is 197450.00 (difference 93450.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 8 '1 Telur Dadar': qty 0 x unit_price 10000.00 = 0.00, but line_total is 10000.00.",
+     "item_index": 7
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 95000.00 - discount 0.00 + service 0.00 + tax 0.00 = 95000.00, but total is 197450.00 (difference 102450.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 16421.0,
+   "prompt_tokens": 1764,
+   "output_tokens": 702,
+   "cached_calls": 2,
+   "seconds": 20.094,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     11,
+     11
+    ],
+    "wrong": [
+     "tax",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "086",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "Chrezemania",
+      "qty": 1.0,
+      "unit_price": 9500.0,
+      "line_total": 9500.0
+     },
+     {
+      "name": "Chrezemania",
+      "qty": 1.0,
+      "unit_price": 12500.0,
+      "line_total": 12500.0
+     }
+    ],
+    "totals": {
+     "subtotal": 22000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 22000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2875.0,
+   "prompt_tokens": 497,
+   "output_tokens": 95,
+   "cached_calls": 1,
+   "seconds": 4.222,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "087",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "VAIIIA",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 0.0
+     },
+     {
+      "name": "line_item_placeholder-1",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 0.0
+     },
+     {
+      "name": "no_item_placeholder-1",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "unidentified-1",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 1.0
+     }
+    ],
+    "totals": {
+     "subtotal": 36500.0,
+     "discount": null,
+     "service": null,
+     "tax": 3650.0,
+     "total": 40150.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 1.00 - discount 0.00 + service 0.00 + tax 3650.00 = 3651.00, but total is 40150.00 (difference 36499.00). Treating the tax as included gives 1.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Subtotal 36500.00 - discount 0.00 + service 0.00 + tax 0.00 = 36500.00, but total is 40150.00 (difference 3650.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 7672.0,
+   "prompt_tokens": 1280,
+   "output_tokens": 298,
+   "cached_calls": 2,
+   "seconds": 8.945,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     4,
+     1
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "088",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "STIXECLAIRS",
+      "qty": 1.0,
+      "unit_price": 19000.0,
+      "line_total": 19000.0
+     },
+     {
+      "name": "ALMONDCREAM CHEESE",
+      "qty": 1.0,
+      "unit_price": 28000.0,
+      "line_total": 28000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 47000.0,
+     "discount": null,
+     "service": null,
+     "tax": 0.0,
+     "total": 47000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2938.0,
+   "prompt_tokens": 513,
+   "output_tokens": 100,
+   "cached_calls": 1,
+   "seconds": 4.248,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "089",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "XXLCrispy Chicken",
+      "qty": null,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "ITEMS:1",
+      "qty": 1.0,
+      "unit_price": 40.0,
+      "line_total": 40.0
+     }
+    ],
+    "totals": {
+     "subtotal": 40.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2625.0,
+   "prompt_tokens": 483,
+   "output_tokens": 91,
+   "cached_calls": 1,
+   "seconds": 3.959,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     2,
+     1
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "090",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1 CIRENG PANDAWA",
+      "qty": 1.0,
+      "unit_price": 26818.0,
+      "line_total": 26818.0
+     }
+    ],
+    "totals": {
+     "subtotal": 26818.0,
+     "discount": null,
+     "service": 2681.0,
+     "tax": null,
+     "total": 29500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 26818.00 - discount 0.00 + service 0.00 + tax 0.00 = 26818.00, but total is 29500.00 (difference 2682.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4640.0,
+   "prompt_tokens": 1198,
+   "output_tokens": 143,
+   "cached_calls": 2,
+   "seconds": 6.488,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      1,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "service",
+     "tax"
+    ]
+   }
+  },
+  {
+   "id": "091",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "BAKS0BNKS",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 21000.0
+     },
+     {
+      "name": "6 GORENG0AN",
+      "qty": 6.0,
+      "unit_price": 1000.0,
+      "line_total": 6000.0
+     },
+     {
+      "name": "TL",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 0.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 21000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 27000.00 - discount 0.00 + service 0.00 + tax 0.00 = 27000.00, but total is 21000.00 (difference -6000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 42.00 - discount 0.00 + service 0.00 + tax 0.00 = 42.00, but total is 21.00 (difference -21.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 6360.0,
+   "prompt_tokens": 1229,
+   "output_tokens": 240,
+   "cached_calls": 2,
+   "seconds": 7.895,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     3,
+     2
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "092",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": 0.0,
+     "total": 60000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "no_base",
+     "message": "There are no line amounts and no subtotal, so the total cannot be checked.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 3234.0,
+   "prompt_tokens": 1100,
+   "output_tokens": 85,
+   "cached_calls": 2,
+   "seconds": 4.474,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     1
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "093",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "THAI ICED TEA (L",
+      "qty": 1.0,
+      "unit_price": 16363.0,
+      "line_total": 16363.0
+     }
+    ],
+    "totals": {
+     "subtotal": 16363.0,
+     "discount": null,
+     "service": null,
+     "tax": 1636.0,
+     "total": 17999.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2187.0,
+   "prompt_tokens": 485,
+   "output_tokens": 72,
+   "cached_calls": 1,
+   "seconds": 3.34,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "094",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 '1PHOTAICHINTR': qty 4 x unit_price 63000.00 = 252000.00, but line_total is 63000.00.",
+     "item_index": 2
+    }
+   ],
+   "attempts": 2,
+   "error": "Unterminated string starting at: line 3 column 9 (char 2438)",
+   "latency_ms": 48657.0,
+   "prompt_tokens": 1450,
+   "output_tokens": 2218,
+   "cached_calls": 2,
+   "seconds": 50.889,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     4
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "095",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "BASO TAHU",
+      "qty": null,
+      "unit_price": 143181.0,
+      "line_total": 43181.0
+     },
+     {
+      "name": "BASO TAHU",
+      "qty": null,
+      "unit_price": 113000.0,
+      "line_total": 13000.0
+     },
+     {
+      "name": "TEH MANIS",
+      "qty": null,
+      "unit_price": 56181.0,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 113000.0,
+     "discount": null,
+     "service": null,
+     "tax": 61799.0,
+     "total": 64000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 56181.00 - discount 0.00 + service 0.00 + tax 61799.00 = 117980.00, but total is 64000.00 (difference -53980.00). Treating the tax as included gives 56181.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 99362.00 - discount 0.00 + service 0.00 + tax 0.00 = 99362.00, but total is 62000.00 (difference -37362.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 6469.0,
+   "prompt_tokens": 1268,
+   "output_tokens": 235,
+   "cached_calls": 2,
+   "seconds": 7.521,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     3,
+     2
+    ],
+    "wrong": [
+     "tax",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "096",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "BBQ Chicken",
+      "qty": null,
+      "unit_price": 41000.0,
+      "line_total": 41000.0
+     },
+     {
+      "name": "-Tidak Pedas",
+      "qty": null,
+      "unit_price": 0.0,
+      "line_total": 41000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 41000.0,
+     "discount": 0.0,
+     "service": null,
+     "tax": null,
+     "total": 41.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 82000.00 - discount 0.00 + service 0.00 + tax 0.00 = 82000.00, but total is 41.00 (difference -81959.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 82000.00 - discount 0.00 + service 0.00 + tax 0.00 = 82000.00, but total is 41000.00 (difference -41000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 5532.0,
+   "prompt_tokens": 1218,
+   "output_tokens": 194,
+   "cached_calls": 2,
+   "seconds": 6.425,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     2,
+     1
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "097",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "DmM AYAAE",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 20000.0
+     },
+     {
+      "name": "BUBUR GO",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 40000.0
+     },
+     {
+      "name": "PUYUH GO",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 6000.0
+     },
+     {
+      "name": "3",
+      "qty": null,
+      "unit_price": 3000.0,
+      "line_total": 3000.0
+     },
+     {
+      "name": "3",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 9000.0
+     },
+     {
+      "name": "3",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 9000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 55000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 87000.00 - discount 0.00 + service 0.00 + tax 0.00 = 87000.00, but total is 55000.00 (difference -32000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 49391.0,
+   "prompt_tokens": 3190,
+   "output_tokens": 2232,
+   "cached_calls": 2,
+   "seconds": 51.138,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     6,
+     3
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "098",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": null,
+   "suspicious": true,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'BLACK PEPPER MEATBALL PAS': qty 1 x unit_price 79000.00 = 79000.00, but line_total is 77000.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": "Expecting ',' delimiter: line 2 column 84 (char 230)",
+   "latency_ms": 48031.0,
+   "prompt_tokens": 1422,
+   "output_tokens": 2187,
+   "cached_calls": 2,
+   "seconds": 51.716,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      1
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      0,
+      0,
+      1
+     ]
+    },
+    "items": [
+     0,
+     0,
+     3
+    ],
+    "wrong": [
+     "service",
+     "tax",
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "099",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "receipt": {
+    "items": [
+     {
+      "name": "1FL-Xmas 30Off 68,180",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 68180.0
+     },
+     {
+      "name": "name_error_placeholder-1",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "1 PAKET SLICES 0",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "1 PAKET SLICES 0",
+      "qty": 0.0,
+      "unit_price": -1.0,
+      "line_total": -1.0
+     }
+    ],
+    "totals": {
+     "subtotal": 65000.0,
+     "discount": 0.0,
+     "service": 0.0,
+     "tax": 6.82,
+     "total": 75000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 4 '1 PAKET SLICES 0': qty 0 x unit_price -1.00 = -0.00, but line_total is -1.00.",
+     "item_index": 3
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 68179.00 - discount 0.00 + service 0.00 + tax 6.82 = 68185.82, but total is 75000.00 (difference 6814.18). Treating the tax as included gives 68179.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 6 '1 PAKET SLICES O': qty 1 x unit_price 0.00 = 0.00, but line_total is 1.00.",
+     "item_index": 5
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 10688.0,
+   "prompt_tokens": 1556,
+   "output_tokens": 445,
+   "cached_calls": 2,
+   "seconds": 13.305,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      1,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      1,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     3,
+     1
+    ],
+    "wrong": [
+     "discount",
+     "tax"
+    ]
+   }
+  }
+ ]
+}

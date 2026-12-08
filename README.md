@@ -114,15 +114,16 @@ python -m eval.evaluate --dir benim_fislerim       # kendi fişleriniz + labels.
 
 *The model proposes, the rules decide.* An LLM reads the line items and totals; deterministic rules check them; an answer that breaks a rule is asked once more with the violations, then flagged as suspicious with the reason.
 
-**Result:** on the 100 CORD v2 test receipts, Gemini reading the image (C) got 91 of the 93 judged receipts right (totals F1 96.0%, item F1 94.4%). The rules catch the errors that break the arithmetic, mostly in B, which sees only OCR text; C's and D's wrong answers (two each) were scale errors that keep every sum intact, so none of them was flagged.
+**Result:** on the 100 CORD v2 test receipts, Gemini reading the image (C) got 91 of the 93 judged receipts right (totals F1 96.0%, item F1 94.4%). When the model sees only OCR text, the rules catch the errors that break the arithmetic: 9 of 14 wrong receipts in B (no false alarms) and 40 of 48 in B-open (Gemma 4 26B, cutting 48 wrong readings down to 8 silent errors). C's and D's wrong answers (two each) were scale errors that keep every sum intact, so none of them was flagged.
 
 <!-- cord-table:start -->
 | Method | Model | Totals F1 | Item F1 | Correct receipts | Suspicious precision / recall | Silent errors | s / receipt | Tokens / receipt | $ / 1k receipts* |
 |---|---|---|---|---|---|---|---|---|---|
 | **A** PaddleOCR + parser, no LLM | — | 1.8% | — | 1.1% | 98.9% / 100.0% | 0 | 7.1 | — | — |
-| **B** OCR text → LLM (partial: 35/100) | gemini-3.1-flash-lite | 87.3% | 82.1% | 78.1% | 100.0% / 57.1% | 3 | 13.5 | 991 | 0.57 |
+| **B** OCR text → LLM | gemini-3.1-flash-lite | 90.6% | 80.7% | 84.9% | 100.0% / 64.3% | 5 | 11.0 | 941 | 0.54 |
 | **C** image → LLM | gemini-3.1-flash-lite | 96.0% | 94.4% | 97.8% | — / 0.0% | 2 | 21.1 | 1,711 | 0.70 |
 | **D** image + OCR text → LLM | gemini-3.1-flash-lite | 93.8% | 93.7% | 97.8% | — / 0.0% | 2 | 7.7 | 1,834 | 0.72 |
+| **B-open** OCR text → open-weights LLM | gemma-4-26b-a4b-it | 63.5% | 44.6% | 48.4% | 97.6% / 83.3% | 8 | 19.9 | 1,690 | — |
 
 CORD v2 `test` split, 100 receipts. Every answer is checked by the same rules (item rules, tolerance 0.02, tax-included accepted, cash rounding 100/500 IDR); a failing answer is retried once with the violations, then flagged as suspicious.
 
@@ -160,11 +161,11 @@ flowchart LR
 
    ![Receipt lines: TRAD KY TOAST CARTE 28.182, SUBTTL 28.182, PB-1 10% 2.818, TOTAL 31.000](docs/cord_errors/test-005.jpg)
 
-2. **The right amount in the wrong field (B).** OCR text loses the layout. `Pajak (10%)` (tax), read by OCR as `Palak10`, became an item "Palak, 10 × 850" (034); the restaurant tax `PB1`, read as `F81`, was filed as service (030). The receipt still adds up either way, because the rules add service and tax the same way. C and D read both receipts correctly.
+2. **The right amount in the wrong field (B).** OCR text loses the layout. `Pajak (10%)` (tax), read by OCR as `Palak10`, became an item "Palak, 10 × 850" (034); the restaurant tax `PB1`, read as `F81`, was filed as service (030), and so was `P.Rest10` (042). The receipt still adds up either way, because the rules add service and tax the same way. C and D read all three receipts correctly. On 095 B took the cash paid (`TUNAI 62,000`) for the grand total (`61,799`); CORD's cash rounding lets that pass.
 
    ![Receipt lines: Subtotal 85.000, Pajak (10%) 8.500, Total 93.500](docs/cord_errors/test-034.jpg)
 
-3. **Caught by the rules.** A broken rule sends the answer back once with the violation. On 014 the model took the `Coupon 100,000` payment line for a discount; the total was off by exactly 100,000, and C and D dropped it on the retry, while B kept it and was flagged. In B the retry also fixed a line total read as the unit price (017) and a quantity that OCR read as `11` instead of `1` (029). B's other flags are OCR misreads: a wrong total (020: `377,859` read as `377059`; 035: `54,000` read as `5000`) and amounts cut short (013: `43.636` read as `43.6`).
+3. **Caught by the rules.** A broken rule sends the answer back once with the violation. On 014 the model took the `Coupon 100,000` payment line for a discount; the total was off by exactly 100,000, and C and D dropped it on the retry, while B kept it and was flagged. In B the retry also fixed a line total read as the unit price (017), a quantity that OCR read as `11` instead of `1` (029) or as `4` (087), and a missing total (071). B's other flags are OCR misreads: a wrong total (020: `377,859` read as `377059`; 035 and 055: `54,000` read as `5000` and `5,000`; 056: `8,999` read as `8909`), amounts cut short (013: `43.636` read as `43.6`) or lost (085: `?.000`), and line amounts shifted to the wrong lines (061, 098).
 
    ![Receipt lines: TOTAL 281,435, then Coupon 100,000, CASH 200,000, Change 18,565](docs/cord_errors/test-014.jpg)
 
@@ -180,9 +181,8 @@ The images are crops of CORD v2 test receipts (CC BY 4.0, Park et al., 2019).
 
 - *Small, Indonesian test set.* The CORD v2 test split has 100 receipts from Indonesian shops (rupiah, `.` or `,` as the thousands separator). 93 of them have gold labels that pass the rules, so one receipt moves *Correct receipts* by about one point. The prompt was tuned on the first 30 validation receipts, then the test split was run once.
 - *A is outside its language.* The production parser was written for Turkish and English receipts and finds almost no CORD totals. Its row shows that the rules flag what it cannot read (no silent errors); it says nothing about Turkish receipts.
-- *Free tier.* Gemini `gemini-3.1-flash-lite` (the free tier of `gemini-3.5-flash` allows 20 requests a day) and Gemma 4 26B (`gemma-4-26b-a4b-it`; the 31B model kept answering "high demand") on the same key, temperature 0, one run per method: a fresh run can differ on a few receipts. Costs are paid-tier equivalents computed from the token counts; nothing was paid. Gemma ends some answers with a stray closing code fence; the parser drops it since the test run, which changes no Gemini answer.
-- *B is partial and B-open is pending.* The daily quota of `gemini-3.1-flash-lite` ran out after C, D and the first 35 receipts of B, and Gemma 4 kept answering "high demand" for long stretches, so the B-open row is added when its run completes. Both runs resume from their caches, and the table is regenerated.
-- *What the rules cannot see.* Any error that keeps the sums intact: a misread item name, a scale error, tax filed as service or as an item, a tax line left out of a tax-included receipt. With CORD's cash rounding, a sum within 250 rupiah (under 2 US cents) of the total also passes, so a wrong last digit can slip through.
+- *Free tier.* Gemini `gemini-3.1-flash-lite` (the free tier of `gemini-3.5-flash` allows 20 requests a day) and Gemma 4 26B (`gemma-4-26b-a4b-it`; the 31B model kept answering "high demand") on the same key, temperature 0, one run per method: a fresh run can differ on a few receipts. Costs are paid-tier equivalents computed from the token counts; nothing was paid. Gemma ends some answers with a stray closing code fence, which the parser drops; under schema-constrained decoding at temperature 0 it also entered a token-repetition loop inside an item name on 14 receipts, so output is capped at 2,048 tokens and the rules flag the truncated JSON (on 082 the retry fixed it). Neither change affects any Gemini answer.
+- *What the rules cannot see.* Any error that keeps the sums intact: a misread item name, a scale error, tax filed as service or as an item, a tax line left out of a tax-included receipt. With CORD's cash rounding, a sum within 250 rupiah (under 2 US cents) of the total also passes, so a wrong last digit can slip through (095). A line whose amount OCR lost is not checked either (019).
 - *Images* are the Hugging Face datasets-server renditions at the original resolution, not the original files.
 
 **Run it** (from `backend/`):

@@ -5,70 +5,72 @@
  "models": [
   "gemini-3.1-flash-lite"
  ],
- "complete": false,
- "stopped": "gemini daily quota is used up (HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. * Quota exceeded for metric: generativelanguage.googleapis.com/ge). Try again after it resets.",
+ "complete": true,
+ "stopped": null,
  "n_total": 100,
- "created": "2026-12-03T12:22:00+00:00",
+ "created": "2026-12-08T07:30:25+00:00",
  "rules": "item rules, tolerance 0.02, tax-included accepted, cash rounding 100/500 IDR",
  "metrics": {
-  "n": 35,
+  "n": 100,
   "totals": {
    "micro": {
-    "precision": 0.8571428571428571,
-    "recall": 0.8888888888888888,
-    "f1": 0.8727272727272727
+    "precision": 0.8859649122807017,
+    "recall": 0.926605504587156,
+    "f1": 0.9058295964125561
    },
    "fields": {
     "subtotal": {
-     "precision": 0.875,
-     "recall": 0.9130434782608695,
-     "f1": 0.8936170212765957
+     "precision": 0.8840579710144928,
+     "recall": 0.9384615384615385,
+     "f1": 0.9104477611940298
     },
     "discount": {
-     "precision": 0.5,
-     "recall": 0.6666666666666666,
-     "f1": 0.5714285714285715
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "f1": 0.7272727272727272
     },
     "service": {
-     "precision": 0.7142857142857143,
+     "precision": 0.8,
      "recall": 1.0,
-     "f1": 0.8333333333333333
+     "f1": 0.888888888888889
     },
     "tax": {
-     "precision": 0.9285714285714286,
-     "recall": 0.8125,
-     "f1": 0.8666666666666666
+     "precision": 0.9736842105263158,
+     "recall": 0.9024390243902439,
+     "f1": 0.9367088607594938
     },
     "total": {
-     "precision": 0.8857142857142857,
-     "recall": 0.9117647058823529,
-     "f1": 0.8985507246376812
+     "precision": 0.88,
+     "recall": 0.9263157894736842,
+     "f1": 0.9025641025641025
     }
    }
   },
   "items": {
-   "precision": 0.797752808988764,
-   "recall": 0.8452380952380952,
-   "f1": 0.8208092485549132
+   "precision": 0.8070866141732284,
+   "recall": 0.8070866141732284,
+   "f1": 0.8070866141732284
   },
   "suspicious": {
-   "judged": 32,
-   "wrong": 7,
-   "flagged": 4,
+   "judged": 93,
+   "wrong": 14,
+   "flagged": 9,
    "precision": 1.0,
-   "recall": 0.5714285714285714,
+   "recall": 0.6428571428571429,
    "silent_errors": [
     "019",
     "030",
-    "034"
+    "034",
+    "042",
+    "095"
    ]
   },
-  "accuracy": 0.78125,
-  "seconds_per_receipt": 13.480285714285715,
-  "prompt_tokens_per_receipt": 731.2285714285714,
-  "output_tokens_per_receipt": 259.57142857142856,
-  "calls_per_receipt": 1.2285714285714286,
-  "cost_per_receipt_usd": 0.0005721642857142857
+  "accuracy": 0.8494623655913979,
+  "seconds_per_receipt": 11.024979999999996,
+  "prompt_tokens_per_receipt": 696.31,
+  "output_tokens_per_receipt": 244.24,
+  "calls_per_receipt": 1.19,
+  "cost_per_receipt_usd": 0.0005404375000000001
  },
  "receipts": [
   {
@@ -118,7 +120,7 @@
    "latency_ms": 3875.0,
    "prompt_tokens": 1417,
    "output_tokens": 268,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 5.063,
    "calls": 2,
    "gold_consistent": false,
@@ -202,7 +204,7 @@
    "latency_ms": 2859.0,
    "prompt_tokens": 477,
    "output_tokens": 203,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 4.077,
    "calls": 1,
    "gold_consistent": true,
@@ -278,7 +280,7 @@
    "latency_ms": 14672.0,
    "prompt_tokens": 504,
    "output_tokens": 160,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 15.499,
    "calls": 1,
    "gold_consistent": true,
@@ -348,7 +350,7 @@
    "latency_ms": 4562.0,
    "prompt_tokens": 488,
    "output_tokens": 118,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 5.276,
    "calls": 1,
    "gold_consistent": true,
@@ -389,6 +391,94 @@
    }
   },
   {
+   "id": "004",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "TCE BLACKCOFFE",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 82000.0
+     },
+     {
+      "name": "AVOCADO COFFEE",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 61000.0
+     },
+     {
+      "name": "CHIKEN KATSU FF",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 51000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 194000.0,
+     "discount": 19400.0,
+     "service": null,
+     "tax": null,
+     "total": 174600.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 148000.00 - discount 19400.00 + service 0.00 + tax 0.00 = 128600.00, but total is 174600.00 (difference 46000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 10094.0,
+   "prompt_tokens": 1473,
+   "output_tokens": 429,
+   "cached_calls": 2,
+   "seconds": 11.39,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      1,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
    "id": "005",
    "method": "B",
    "provider": "gemini",
@@ -418,7 +508,7 @@
    "latency_ms": 23187.0,
    "prompt_tokens": 488,
    "output_tokens": 137,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 24.711,
    "calls": 1,
    "gold_consistent": true,
@@ -500,7 +590,7 @@
    "latency_ms": 30141.0,
    "prompt_tokens": 498,
    "output_tokens": 206,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 30.932,
    "calls": 1,
    "gold_consistent": true,
@@ -576,7 +666,7 @@
    "latency_ms": 10812.0,
    "prompt_tokens": 491,
    "output_tokens": 165,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 11.573,
    "calls": 1,
    "gold_consistent": true,
@@ -658,7 +748,7 @@
    "latency_ms": 10375.0,
    "prompt_tokens": 510,
    "output_tokens": 207,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 11.616,
    "calls": 1,
    "gold_consistent": true,
@@ -728,7 +818,7 @@
    "latency_ms": 1735.0,
    "prompt_tokens": 475,
    "output_tokens": 121,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 2.303,
    "calls": 1,
    "gold_consistent": false,
@@ -800,7 +890,7 @@
    "latency_ms": 4203.0,
    "prompt_tokens": 493,
    "output_tokens": 119,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 4.897,
    "calls": 1,
    "gold_consistent": true,
@@ -870,7 +960,7 @@
    "latency_ms": 4782.0,
    "prompt_tokens": 465,
    "output_tokens": 113,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 5.221,
    "calls": 1,
    "gold_consistent": true,
@@ -946,7 +1036,7 @@
    "latency_ms": 1063.0,
    "prompt_tokens": 518,
    "output_tokens": 170,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 1.756,
    "calls": 1,
    "gold_consistent": false,
@@ -1034,7 +1124,7 @@
    "latency_ms": 9173.0,
    "prompt_tokens": 1386,
    "output_tokens": 338,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 10.318,
    "calls": 2,
    "gold_consistent": true,
@@ -1151,7 +1241,7 @@
    "latency_ms": 12517.0,
    "prompt_tokens": 1715,
    "output_tokens": 786,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 14.041,
    "calls": 2,
    "gold_consistent": true,
@@ -1229,7 +1319,7 @@
    "latency_ms": 14344.0,
    "prompt_tokens": 485,
    "output_tokens": 157,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 15.022,
    "calls": 1,
    "gold_consistent": true,
@@ -1323,7 +1413,7 @@
    "latency_ms": 2750.0,
    "prompt_tokens": 539,
    "output_tokens": 310,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 4.054,
    "calls": 1,
    "gold_consistent": true,
@@ -1423,7 +1513,7 @@
    "latency_ms": 6329.0,
    "prompt_tokens": 1513,
    "output_tokens": 630,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 8.248,
    "calls": 2,
    "gold_consistent": true,
@@ -1493,7 +1583,7 @@
    "latency_ms": 3547.0,
    "prompt_tokens": 471,
    "output_tokens": 121,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 4.049,
    "calls": 1,
    "gold_consistent": true,
@@ -1569,7 +1659,7 @@
    "latency_ms": 4516.0,
    "prompt_tokens": 470,
    "output_tokens": 163,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 4.997,
    "calls": 1,
    "gold_consistent": true,
@@ -1677,7 +1767,7 @@
    "latency_ms": 6999.0,
    "prompt_tokens": 1566,
    "output_tokens": 660,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 7.932,
    "calls": 2,
    "gold_consistent": true,
@@ -1755,7 +1845,7 @@
    "latency_ms": 1922.0,
    "prompt_tokens": 499,
    "output_tokens": 168,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 2.745,
    "calls": 1,
    "gold_consistent": true,
@@ -1831,7 +1921,7 @@
    "latency_ms": 55531.0,
    "prompt_tokens": 487,
    "output_tokens": 164,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 56.418,
    "calls": 1,
    "gold_consistent": true,
@@ -1907,7 +1997,7 @@
    "latency_ms": 41391.0,
    "prompt_tokens": 476,
    "output_tokens": 155,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 41.994,
    "calls": 1,
    "gold_consistent": true,
@@ -1989,7 +2079,7 @@
    "latency_ms": 2859.0,
    "prompt_tokens": 536,
    "output_tokens": 224,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 3.992,
    "calls": 1,
    "gold_consistent": true,
@@ -2071,7 +2161,7 @@
    "latency_ms": 5234.0,
    "prompt_tokens": 501,
    "output_tokens": 224,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 6.405,
    "calls": 1,
    "gold_consistent": true,
@@ -2159,7 +2249,7 @@
    "latency_ms": 3655.0,
    "prompt_tokens": 1465,
    "output_tokens": 446,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 5.69,
    "calls": 2,
    "gold_consistent": true,
@@ -2235,7 +2325,7 @@
    "latency_ms": 4343.0,
    "prompt_tokens": 495,
    "output_tokens": 163,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 5.155,
    "calls": 1,
    "gold_consistent": true,
@@ -2317,7 +2407,7 @@
    "latency_ms": 2734.0,
    "prompt_tokens": 512,
    "output_tokens": 221,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 4.264,
    "calls": 1,
    "gold_consistent": true,
@@ -2423,7 +2513,7 @@
    "latency_ms": 55781.0,
    "prompt_tokens": 1698,
    "output_tokens": 789,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 57.631,
    "calls": 2,
    "gold_consistent": true,
@@ -2493,7 +2583,7 @@
    "latency_ms": 2391.0,
    "prompt_tokens": 489,
    "output_tokens": 116,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 3.006,
    "calls": 1,
    "gold_consistent": true,
@@ -2572,7 +2662,7 @@
    "latency_ms": 72219.0,
    "prompt_tokens": 517,
    "output_tokens": 187,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 73.797,
    "calls": 1,
    "gold_consistent": true,
@@ -2642,7 +2732,7 @@
    "latency_ms": 2313.0,
    "prompt_tokens": 489,
    "output_tokens": 120,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 3.27,
    "calls": 1,
    "gold_consistent": true,
@@ -2724,7 +2814,7 @@
    "latency_ms": 3954.0,
    "prompt_tokens": 530,
    "output_tokens": 233,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 5.081,
    "calls": 1,
    "gold_consistent": true,
@@ -2806,7 +2896,7 @@
    "latency_ms": 3703.0,
    "prompt_tokens": 513,
    "output_tokens": 219,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "seconds": 4.855,
    "calls": 1,
    "gold_consistent": true,
@@ -2909,7 +2999,7 @@
    "latency_ms": 4922.0,
    "prompt_tokens": 1417,
    "output_tokens": 504,
-   "cached_calls": 0,
+   "cached_calls": 2,
    "seconds": 5.922,
    "calls": 2,
    "gold_consistent": true,
@@ -2949,6 +3039,5230 @@
     "wrong": [
      "total"
     ]
+   }
+  },
+  {
+   "id": "036",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "geera XXLCnspy Chicken",
+      "qty": 1.0,
+      "unit_price": 40000.0,
+      "line_total": 40000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 40000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 906.0,
+   "prompt_tokens": 488,
+   "output_tokens": 121,
+   "cached_calls": 1,
+   "seconds": 2.062,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "037",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Popcorn Salt S",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 20000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 12312.0,
+   "prompt_tokens": 470,
+   "output_tokens": 107,
+   "cached_calls": 1,
+   "seconds": 13.13,
+   "calls": 1,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "038",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "XLBQrgPark10x",
+      "qty": 1.0,
+      "unit_price": 78000.0,
+      "line_total": 78000.0
+     },
+     {
+      "name": "SicitoBabi",
+      "qty": 1.0,
+      "unit_price": 65000.0,
+      "line_total": 65000.0
+     },
+     {
+      "name": "Hotolate Tahu",
+      "qty": 1.0,
+      "unit_price": 58000.0,
+      "line_total": 58000.0
+     },
+     {
+      "name": "OF Fish Fillet Garic",
+      "qty": 1.0,
+      "unit_price": 108000.0,
+      "line_total": 108000.0
+     },
+     {
+      "name": "LMPork Belly",
+      "qty": 1.0,
+      "unit_price": 88000.0,
+      "line_total": 88000.0
+     },
+     {
+      "name": "Siew Mai",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 38800.0
+     },
+     {
+      "name": "KwanYin Cup",
+      "qty": 2.0,
+      "unit_price": 25000.0,
+      "line_total": 50000.0
+     },
+     {
+      "name": "Herbalelly",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 38000.0
+     },
+     {
+      "name": "Mi Qnde-Onde",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 38000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 561800.0,
+     "discount": null,
+     "service": 42135.0,
+     "tax": 60394.0,
+     "total": 664329.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 11515.0,
+   "prompt_tokens": 595,
+   "output_tokens": 536,
+   "cached_calls": 1,
+   "seconds": 13.483,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     7,
+     9,
+     9
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "039",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "HPL754R LUNCH 90X3P SETW/REDBA6&SPO0",
+      "qty": 8.0,
+      "unit_price": 243.0,
+      "line_total": 1944.0
+     },
+     {
+      "name": "PL50 RE CASE7L/CUP",
+      "qty": 5.0,
+      "unit_price": 195.0,
+      "line_total": 975.0
+     },
+     {
+      "name": "HP75ABRUMCH PCXZP SET/ELACK RAGSP",
+      "qty": 4.0,
+      "unit_price": 243.08,
+      "line_total": 972.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 34120.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 'HP75ABRUMCH PCXZP SET/ELACK RAGSP': qty 4 x unit_price 243.08 = 972.32, but line_total is 972.00.",
+     "item_index": 2
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 3891.00 - discount 0.00 + service 0.00 + tax 0.00 = 3891.00, but total is 34120.00 (difference 30229.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 3891000.00 - discount 0.00 + service 0.00 + tax 0.00 = 3891000.00, but total is 34120.00 (difference -3856880.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 12124.0,
+   "prompt_tokens": 1652,
+   "output_tokens": 534,
+   "cached_calls": 2,
+   "seconds": 13.816,
+   "calls": 2,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     0,
+     3,
+     3
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "040",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "ShackLestars.A.ll",
+      "qty": 227.0,
+      "unit_price": null,
+      "line_total": 54000.0
+     },
+     {
+      "name": "Bakery Aneka sicir bana.Pizeayokohar men.Daging.abon.keju.cokelat,dll",
+      "qty": 27.0,
+      "unit_price": null,
+      "line_total": 14000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 68000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 15593.0,
+   "prompt_tokens": 532,
+   "output_tokens": 186,
+   "cached_calls": 1,
+   "seconds": 16.83,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "041",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Chicken Maryland",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 47619.0
+     },
+     {
+      "name": "Cappucino Hot/Iced",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 30303.0
+     },
+     {
+      "name": "Naga Lychee Juice",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 34632.0
+     },
+     {
+      "name": "Cafe Latte",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 30303.0
+     },
+     {
+      "name": "Hot Chocolate Marshmallo",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 30303.0
+     },
+     {
+      "name": "Chicken Cesar Salad",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 43290.0
+     },
+     {
+      "name": "Mineral Water",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 12987.0
+     },
+     {
+      "name": "Mineral Water",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 12987.0
+     },
+     {
+      "name": "Lychee/Peach/Lemon/Mango",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 25974.0
+     },
+     {
+      "name": "Chicken Maryland",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 47619.0
+     }
+    ],
+    "totals": {
+     "subtotal": 316017.0,
+     "discount": null,
+     "service": 48982.68,
+     "tax": null,
+     "total": 365000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1875.0,
+   "prompt_tokens": 602,
+   "output_tokens": 570,
+   "cached_calls": 1,
+   "seconds": 3.554,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     10,
+     10,
+     10
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "042",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Pei Chicken HCC,1Pce",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 15000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 15000.0,
+     "discount": null,
+     "service": 1500.0,
+     "tax": null,
+     "total": 16500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 15688.0,
+   "prompt_tokens": 494,
+   "output_tokens": 120,
+   "cached_calls": 1,
+   "seconds": 16.675,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      1,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      1
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "service",
+     "tax"
+    ]
+   }
+  },
+  {
+   "id": "043",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Pcs=Cheese Tart",
+      "qty": 6.0,
+      "unit_price": null,
+      "line_total": 165000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 165000.0,
+     "discount": null,
+     "service": null,
+     "tax": 15000.0,
+     "total": 165000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1406.0,
+   "prompt_tokens": 531,
+   "output_tokens": 134,
+   "cached_calls": 0,
+   "seconds": 2.454,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "044",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Combo1",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 30000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 30000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 8922.0,
+   "prompt_tokens": 461,
+   "output_tokens": 106,
+   "cached_calls": 1,
+   "seconds": 9.473,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "045",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Lemon Tea (L)",
+      "qty": 1.0,
+      "unit_price": 28000.0,
+      "line_total": 28000.0
+     },
+     {
+      "name": "Mike & Ike Original",
+      "qty": 1.0,
+      "unit_price": 28000.0,
+      "line_total": 28000.0
+     },
+     {
+      "name": "Mike& Berry",
+      "qty": 1.0,
+      "unit_price": 7000.0,
+      "line_total": 7000.0
+     },
+     {
+      "name": "Roti Keju Manis",
+      "qty": 1.0,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 88000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 63000.00 - discount 0.00 + service 0.00 + tax 0.00 = 63000.00, but total is 88000.00 (difference 25000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 31156.0,
+   "prompt_tokens": 1412,
+   "output_tokens": 526,
+   "cached_calls": 0,
+   "seconds": 32.189,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     4,
+     4
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "046",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "S-Bubble Milk Tea",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "S-Caramel Milk Tea",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1187.0,
+   "prompt_tokens": 504,
+   "output_tokens": 168,
+   "cached_calls": 1,
+   "seconds": 2.077,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "047",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "COPIA1/GB",
+      "qty": 1.0,
+      "unit_price": 45000.0,
+      "line_total": 45000.0
+     },
+     {
+      "name": "COPIA1/GB",
+      "qty": null,
+      "unit_price": 18000.0,
+      "line_total": 18000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": 0.0,
+     "service": null,
+     "tax": null,
+     "total": 63000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 28812.0,
+   "prompt_tokens": 579,
+   "output_tokens": 167,
+   "cached_calls": 1,
+   "seconds": 29.837,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "048",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "S-Hazelnut KOI Cafe",
+      "qty": 1.0,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 22728.0,
+     "discount": null,
+     "service": null,
+     "tax": 2272.0,
+     "total": 25000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1219.0,
+   "prompt_tokens": 506,
+   "output_tokens": 125,
+   "cached_calls": 1,
+   "seconds": 1.988,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "049",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Ptgs Eggtart",
+      "qty": 1.0,
+      "unit_price": 12000.0,
+      "line_total": 12000.0
+     },
+     {
+      "name": "Choco Mel",
+      "qty": 1.0,
+      "unit_price": 11000.0,
+      "line_total": 11000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 23000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 23000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 8406.0,
+   "prompt_tokens": 498,
+   "output_tokens": 169,
+   "cached_calls": 1,
+   "seconds": 9.449,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "050",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "SpcFrice Cauuurry",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 17727.0
+     }
+    ],
+    "totals": {
+     "subtotal": 17727.0,
+     "discount": null,
+     "service": null,
+     "tax": 1773.0,
+     "total": 19500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1110.0,
+   "prompt_tokens": 497,
+   "output_tokens": 119,
+   "cached_calls": 1,
+   "seconds": 1.987,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "051",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "NASI GORENG",
+      "qty": 4.0,
+      "unit_price": null,
+      "line_total": 165460.0
+     },
+     {
+      "name": "BIHUN GORENG SEAFOOD",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 40456.0
+     },
+     {
+      "name": "KWETIAW SEAFOOD SIRAM",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 42274.0
+     },
+     {
+      "name": "NASI GORENG",
+      "qty": 2.0,
+      "unit_price": null,
+      "line_total": 55456.0
+     }
+    ],
+    "totals": {
+     "subtotal": 303646.0,
+     "discount": null,
+     "service": null,
+     "tax": 30365.0,
+     "total": 334000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1547.0,
+   "prompt_tokens": 577,
+   "output_tokens": 275,
+   "cached_calls": 1,
+   "seconds": 3.604,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     4,
+     4
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "052",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "THAI ICED TEA",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "THAI ICED TEA",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 40000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 7172.0,
+   "prompt_tokens": 510,
+   "output_tokens": 172,
+   "cached_calls": 1,
+   "seconds": 8.149,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "053",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Pecel Komplit + Nasi",
+      "qty": 1.0,
+      "unit_price": 42000.0,
+      "line_total": 42000.0
+     },
+     {
+      "name": "SOTOKUDUS",
+      "qty": 1.0,
+      "unit_price": 47000.0,
+      "line_total": 47000.0
+     },
+     {
+      "name": "Mineral water",
+      "qty": 2.0,
+      "unit_price": 9000.0,
+      "line_total": 18000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 107000.0,
+     "discount": null,
+     "service": 5350.0,
+     "tax": 11235.0,
+     "total": 123585.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 4609.0,
+   "prompt_tokens": 526,
+   "output_tokens": 236,
+   "cached_calls": 1,
+   "seconds": 6.649,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "054",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "KACANG MERAH",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 10000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 10000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 10000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 17968.0,
+   "prompt_tokens": 468,
+   "output_tokens": 113,
+   "cached_calls": 1,
+   "seconds": 18.652,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "055",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "APPLE CINNAMON PASTRY",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 22000.0
+     },
+     {
+      "name": "ROYALCHEESE TART",
+      "qty": 2.0,
+      "unit_price": null,
+      "line_total": 32000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 5000.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 54000.00 - discount 0.00 + service 0.00 + tax 0.00 = 54000.00, but total is 5000.00 (difference -49000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 54000.00 - discount 0.00 + service 0.00 + tax 0.00 = 54000.00, but total is 5000.00 (difference -49000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 12015.0,
+   "prompt_tokens": 1248,
+   "output_tokens": 320,
+   "cached_calls": 2,
+   "seconds": 12.911,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "056",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "AIR MINERAL",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 8181.0
+     }
+    ],
+    "totals": {
+     "subtotal": 8181.0,
+     "discount": null,
+     "service": null,
+     "tax": 818.0,
+     "total": 8909.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 8181.00 - discount 0.00 + service 0.00 + tax 818.00 = 8999.00, but total is 8909.00 (difference -90.00). Treating the tax as included gives 8181.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 8181.00 - discount 0.00 + service 0.00 + tax 818.00 = 8999.00, but total is 8909.00 (difference -90.00). Treating the tax as included gives 8181.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 10359.0,
+   "prompt_tokens": 1219,
+   "output_tokens": 220,
+   "cached_calls": 2,
+   "seconds": 11.965,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "057",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "ICED TT",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "ICEOGT",
+      "qty": 1.0,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 42000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1125.0,
+   "prompt_tokens": 457,
+   "output_tokens": 163,
+   "cached_calls": 1,
+   "seconds": 2.233,
+   "calls": 1,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "058",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "PHO RO TAT",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 55000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 55000.0,
+     "discount": null,
+     "service": null,
+     "tax": 5500.0,
+     "total": 60500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 26078.0,
+   "prompt_tokens": 498,
+   "output_tokens": 116,
+   "cached_calls": 1,
+   "seconds": 27.836,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "059",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Tahu Isi",
+      "qty": 2.0,
+      "unit_price": null,
+      "line_total": 78000.0
+     },
+     {
+      "name": "Tea",
+      "qty": 5.0,
+      "unit_price": null,
+      "line_total": 30000.0
+     },
+     {
+      "name": "Kepiting7-8.4ons-.Chilly",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 297490.0
+     },
+     {
+      "name": "Udang Telur Asin-Regular",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 47500.0
+     },
+     {
+      "name": "Kailan.2Rasa",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 45000.0
+     },
+     {
+      "name": "Mantau'-2ncs",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 25000.0
+     },
+     {
+      "name": "Sweet Tea",
+      "qty": 2.0,
+      "unit_price": null,
+      "line_total": 16000.0
+     },
+     {
+      "name": "Nasi Putih",
+      "qty": 7.0,
+      "unit_price": null,
+      "line_total": 42000.0
+     },
+     {
+      "name": "Mantau.-3pcs",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 37500.0
+     }
+    ],
+    "totals": {
+     "subtotal": 618490.0,
+     "discount": null,
+     "service": null,
+     "tax": 61849.0,
+     "total": 680500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 8312.0,
+   "prompt_tokens": 597,
+   "output_tokens": 508,
+   "cached_calls": 1,
+   "seconds": 11.561,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     9,
+     9,
+     9
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "060",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Topping Milo Sparkle",
+      "qty": 1.0,
+      "unit_price": 1250.0,
+      "line_total": 1250.0
+     },
+     {
+      "name": "Bola Ubi MiniOriginal 14 Pcs",
+      "qty": 2.0,
+      "unit_price": 12500.0,
+      "line_total": 25000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 26250.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 26250.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 34781.0,
+   "prompt_tokens": 511,
+   "output_tokens": 175,
+   "cached_calls": 1,
+   "seconds": 36.834,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "061",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "TALAH UNGU",
+      "qty": 1.0,
+      "unit_price": 5500.0,
+      "line_total": 5500.0
+     },
+     {
+      "name": "AREH-AREM",
+      "qty": 1.0,
+      "unit_price": 3000.0,
+      "line_total": 3000.0
+     },
+     {
+      "name": "LEMPER",
+      "qty": 2.0,
+      "unit_price": 3000.0,
+      "line_total": 6000.0
+     },
+     {
+      "name": "HIKA SEDANG",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "PLASTIK KECIL",
+      "qty": 1.0,
+      "unit_price": 0.0,
+      "line_total": 0.0
+     },
+     {
+      "name": "TEH KOTAK",
+      "qty": 1.0,
+      "unit_price": 5000.0,
+      "line_total": 5000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 24500.0,
+     "discount": 13000.0,
+     "service": null,
+     "tax": null,
+     "total": 24500.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 19500.00 - discount 13000.00 + service 0.00 + tax 0.00 = 6500.00, but total is 24500.00 (difference 18000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'TALAH UNGU': qty 1 x unit_price 6500.00 = 6500.00, but line_total is 5500.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 2 'AREH-AREM': qty 1 x unit_price 8000.00 = 8000.00, but line_total is 3000.00.",
+     "item_index": 1
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 3 'LEMPER': qty 2 x unit_price 1800.00 = 3600.00, but line_total is 3000.00.",
+     "item_index": 2
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 6 'TEH KOTAK': qty 1 x unit_price 500.00 = 500.00, but line_total is 5000.00.",
+     "item_index": 5
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 16500.00 - discount 0.00 + service 0.00 + tax 0.00 = 16500.00, but total is 24500.00 (difference 8000.00). Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4531.0,
+   "prompt_tokens": 1988,
+   "output_tokens": 718,
+   "cached_calls": 2,
+   "seconds": 6.805,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      1,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     6,
+     6
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "062",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "XXI Java Tea (M)",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 18000.0
+     },
+     {
+      "name": "Combo 2",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 30000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 48000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1062.0,
+   "prompt_tokens": 486,
+   "output_tokens": 155,
+   "cached_calls": 1,
+   "seconds": 2.764,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "063",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Kopi Susu Kampung",
+      "qty": 1.0,
+      "unit_price": 19000.0,
+      "line_total": 19000.0
+     },
+     {
+      "name": "Kopi Susu Kampung",
+      "qty": 2.0,
+      "unit_price": 19000.0,
+      "line_total": 38000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 57000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 57000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 922.0,
+   "prompt_tokens": 507,
+   "output_tokens": 172,
+   "cached_calls": 1,
+   "seconds": 3.068,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "064",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "STNGLE SCOOF",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 16000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 16000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 781.0,
+   "prompt_tokens": 464,
+   "output_tokens": 108,
+   "cached_calls": 1,
+   "seconds": 1.941,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "065",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "ubur Polos + Telur",
+      "qty": 1.0,
+      "unit_price": 13000.0,
+      "line_total": 13000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 13000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 13000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 703.0,
+   "prompt_tokens": 468,
+   "output_tokens": 121,
+   "cached_calls": 1,
+   "seconds": 2.091,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "066",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "PILLOH DURIA",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 36364.0
+     },
+     {
+      "name": "PLASTIK25",
+      "qty": null,
+      "unit_price": null,
+      "line_total": null
+     }
+    ],
+    "totals": {
+     "subtotal": 36364.0,
+     "discount": null,
+     "service": null,
+     "tax": 3636.0,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1141.0,
+   "prompt_tokens": 503,
+   "output_tokens": 160,
+   "cached_calls": 1,
+   "seconds": 2.303,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "067",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "2005-CHEESEJOHN",
+      "qty": 1.0,
+      "unit_price": 9500.0,
+      "line_total": 9500.0
+     }
+    ],
+    "totals": {
+     "subtotal": 9500.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 9500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3782.0,
+   "prompt_tokens": 485,
+   "output_tokens": 118,
+   "cached_calls": 1,
+   "seconds": 4.917,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "068",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "ICED TT",
+      "qty": 1.0,
+      "unit_price": 20000.0,
+      "line_total": 20000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 20000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1672.0,
+   "prompt_tokens": 468,
+   "output_tokens": 112,
+   "cached_calls": 1,
+   "seconds": 2.925,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "069",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "SOFT MORNING ROLL",
+      "qty": 1.0,
+      "unit_price": 18000.0,
+      "line_total": 18000.0
+     },
+     {
+      "name": "REAL HONEY PANCAKE BREAD",
+      "qty": 2.0,
+      "unit_price": 10000.0,
+      "line_total": 20000.0
+     },
+     {
+      "name": "CUSTARD BRIOCHE",
+      "qty": 4.0,
+      "unit_price": 9000.0,
+      "line_total": 36000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 74000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1391.0,
+   "prompt_tokens": 512,
+   "output_tokens": 222,
+   "cached_calls": 1,
+   "seconds": 3.851,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "070",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "UDANGRE",
+      "qty": 2.0,
+      "unit_price": 216000.0,
+      "line_total": 432000.0
+     },
+     {
+      "name": "AYMGR JUN NJAN",
+      "qty": 1.0,
+      "unit_price": 108000.0,
+      "line_total": 108000.0
+     },
+     {
+      "name": "SAPOTH SEAFOOD",
+      "qty": 1.0,
+      "unit_price": 172000.0,
+      "line_total": 172000.0
+     },
+     {
+      "name": "POCAT.3",
+      "qty": 2.0,
+      "unit_price": 111000.0,
+      "line_total": 222000.0
+     },
+     {
+      "name": "GURAME FILLET M",
+      "qty": 1.0,
+      "unit_price": 163000.0,
+      "line_total": 163000.0
+     },
+     {
+      "name": "BIHUN GORENG JJ",
+      "qty": 1.0,
+      "unit_price": 116000.0,
+      "line_total": 116000.0
+     },
+     {
+      "name": "ICEDTEA",
+      "qty": 5.0,
+      "unit_price": 12000.0,
+      "line_total": 60000.0
+     },
+     {
+      "name": "NAS1PUTIH",
+      "qty": 7.0,
+      "unit_price": 10000.0,
+      "line_total": 70000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 1343000.0,
+     "discount": null,
+     "service": 80580.0,
+     "tax": 142358.0,
+     "total": 1565938.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2250.0,
+   "prompt_tokens": 682,
+   "output_tokens": 515,
+   "cached_calls": 1,
+   "seconds": 6.128,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     8,
+     8,
+     10
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "071",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "CukaApel Tetes1",
+      "qty": 1.0,
+      "unit_price": 198000.0,
+      "line_total": 198000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 198000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 198000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "missing_total",
+     "message": "The grand total is missing.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 4422.0,
+   "prompt_tokens": 1136,
+   "output_tokens": 244,
+   "cached_calls": 2,
+   "seconds": 5.127,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "072",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Choco Devil",
+      "qty": 1.0,
+      "unit_price": 15909.0,
+      "line_total": 15909.0
+     }
+    ],
+    "totals": {
+     "subtotal": 15909.0,
+     "discount": null,
+     "service": null,
+     "tax": 1591.0,
+     "total": 17500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2344.0,
+   "prompt_tokens": 496,
+   "output_tokens": 121,
+   "cached_calls": 1,
+   "seconds": 4.192,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "073",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "1001-ChocoBun",
+      "qty": 1.0,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 22000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1828.0,
+   "prompt_tokens": 503,
+   "output_tokens": 117,
+   "cached_calls": 1,
+   "seconds": 3.16,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "074",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "BLACKCURRANT",
+      "qty": 1.0,
+      "unit_price": 32000.0,
+      "line_total": 32000.0
+     },
+     {
+      "name": "SPRITE",
+      "qty": 1.0,
+      "unit_price": 32000.0,
+      "line_total": 32000.0
+     },
+     {
+      "name": "GRILLED CALAMARI",
+      "qty": 1.0,
+      "unit_price": 85000.0,
+      "line_total": 85000.0
+     },
+     {
+      "name": "DINE FOR 2",
+      "qty": 1.0,
+      "unit_price": 129000.0,
+      "line_total": 129000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 278000.0,
+     "discount": null,
+     "service": 22240.0,
+     "tax": 30024.0,
+     "total": 330264.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3656.0,
+   "prompt_tokens": 559,
+   "output_tokens": 289,
+   "cached_calls": 1,
+   "seconds": 5.52,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     4,
+     4,
+     4
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "075",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "CHOCOFUFF",
+      "qty": 1.0,
+      "unit_price": 29091.0,
+      "line_total": 29091.0
+     },
+     {
+      "name": "CREAMY BEEF CLSFTC",
+      "qty": 1.0,
+      "unit_price": 42727.0,
+      "line_total": 42727.0
+     },
+     {
+      "name": "NEW ORIENTALCHK RICE",
+      "qty": 1.0,
+      "unit_price": 34545.0,
+      "line_total": 34545.0
+     },
+     {
+      "name": "LIPTON PITCHER",
+      "qty": 1.0,
+      "unit_price": 54545.0,
+      "line_total": 54545.0
+     },
+     {
+      "name": "SC/P SUPER SUFREME",
+      "qty": 1.0,
+      "unit_price": 47273.0,
+      "line_total": 47273.0
+     },
+     {
+      "name": "CR/P BLACK PEPP BEEF",
+      "qty": 1.0,
+      "unit_price": 48182.0,
+      "line_total": 48182.0
+     }
+    ],
+    "totals": {
+     "subtotal": 256363.0,
+     "discount": null,
+     "service": null,
+     "tax": 25637.0,
+     "total": 282000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2187.0,
+   "prompt_tokens": 546,
+   "output_tokens": 401,
+   "cached_calls": 1,
+   "seconds": 4.021,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     6,
+     6,
+     6
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "076",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "BASO TAHU",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 46000.0
+     },
+     {
+      "name": "NASI PUTIH",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 6000.0
+     },
+     {
+      "name": "BASO TAHU",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 46000.0
+     },
+     {
+      "name": "NASI PUTIH",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 12000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 110000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 5500.0,
+   "prompt_tokens": 489,
+   "output_tokens": 248,
+   "cached_calls": 1,
+   "seconds": 6.439,
+   "calls": 1,
+   "gold_consistent": false,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      0
+     ]
+    },
+    "items": [
+     4,
+     4,
+     4
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "077",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "TRIPPLE CHEESE",
+      "qty": 1.0,
+      "unit_price": 17000.0,
+      "line_total": 17000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 17000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 17000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1344.0,
+   "prompt_tokens": 489,
+   "output_tokens": 119,
+   "cached_calls": 1,
+   "seconds": 2.836,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "078",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Lemon Tea (L)",
+      "qty": 1.0,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     },
+     {
+      "name": "Extra Jelly Lychee",
+      "qty": null,
+      "unit_price": 5000.0,
+      "line_total": 5000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 30000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2782.0,
+   "prompt_tokens": 472,
+   "output_tokens": 162,
+   "cached_calls": 1,
+   "seconds": 3.978,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "079",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "1001-Choco Bun",
+      "qty": 1.0,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 22000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 22000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1234.0,
+   "prompt_tokens": 495,
+   "output_tokens": 122,
+   "cached_calls": 1,
+   "seconds": 2.801,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "080",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Viet Milk Coffee",
+      "qty": 1.0,
+      "unit_price": 25000.0,
+      "line_total": 25000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 25000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 25000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2515.0,
+   "prompt_tokens": 479,
+   "output_tokens": 117,
+   "cached_calls": 1,
+   "seconds": 3.316,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "081",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "3002-Kyoto Choco Mochi",
+      "qty": 2.0,
+      "unit_price": 14000.0,
+      "line_total": 28000.0
+     },
+     {
+      "name": "1001-Choco Bum",
+      "qty": 1.0,
+      "unit_price": 22000.0,
+      "line_total": 22000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 50000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1969.0,
+   "prompt_tokens": 508,
+   "output_tokens": 176,
+   "cached_calls": 1,
+   "seconds": 3.468,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "082",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Chocolate Log Cake",
+      "qty": 1.0,
+      "unit_price": 115000.0,
+      "line_total": 115000.0
+     },
+     {
+      "name": "Snowman Cake Chocolate",
+      "qty": 1.0,
+      "unit_price": 60000.0,
+      "line_total": 60000.0
+     },
+     {
+      "name": "Strawberry Log Cake",
+      "qty": 2.0,
+      "unit_price": 105000.0,
+      "line_total": 210000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 385000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 385000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1890.0,
+   "prompt_tokens": 544,
+   "output_tokens": 226,
+   "cached_calls": 1,
+   "seconds": 3.683,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "083",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "COOKIESND CFEFM",
+      "qty": 1.0,
+      "unit_price": 20909.0,
+      "line_total": 20909.0
+     }
+    ],
+    "totals": {
+     "subtotal": 20909.0,
+     "discount": null,
+     "service": null,
+     "tax": 2091.0,
+     "total": 23000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3187.0,
+   "prompt_tokens": 492,
+   "output_tokens": 124,
+   "cached_calls": 1,
+   "seconds": 4.089,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "084",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Kroket",
+      "qty": 1.0,
+      "unit_price": 12000.0,
+      "line_total": 12000.0
+     },
+     {
+      "name": "Arem Arem",
+      "qty": 2.0,
+      "unit_price": 12000.0,
+      "line_total": 24000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 36000.0,
+     "discount": null,
+     "service": null,
+     "tax": 3600.0,
+     "total": 39600.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2375.0,
+   "prompt_tokens": 516,
+   "output_tokens": 173,
+   "cached_calls": 1,
+   "seconds": 3.863,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "085",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Nasi Putih",
+      "qty": 3.0,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "Nasi Tambah",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 30000.0
+     },
+     {
+      "name": "Ayam Pop",
+      "qty": 2.0,
+      "unit_price": null,
+      "line_total": null
+     },
+     {
+      "name": "Samabal SP",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 40000.0
+     },
+     {
+      "name": "Sambal Gabus Asin Cb",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 11000.0
+     },
+     {
+      "name": "KerupuK Kuah",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 18000.0
+     },
+     {
+      "name": "Unknown Item",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 15000.0
+     },
+     {
+      "name": "Telur Dadar",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 10000.0
+     },
+     {
+      "name": "Teh Es",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 7000.0
+     },
+     {
+      "name": "Teh Manis",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 9000.0
+     },
+     {
+      "name": "Es Batu",
+      "qty": 1.0,
+      "unit_price": null,
+      "line_total": 4000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 179500.0,
+     "discount": null,
+     "service": null,
+     "tax": 17950.0,
+     "total": 197450.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 144000.00 - discount 0.00 + service 0.00 + tax 17950.00 = 161950.00, but total is 197450.00 (difference 35500.00). Treating the tax as included gives 144000.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 129000.00 - discount 0.00 + service 0.00 + tax 17950.00 = 146950.00, but total is 197450.00 (difference 50500.00). Treating the tax as included gives 129000.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 114219.0,
+   "prompt_tokens": 1877,
+   "output_tokens": 1060,
+   "cached_calls": 2,
+   "seconds": 117.892,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     4,
+     11,
+     11
+    ],
+    "wrong": [
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "086",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "Chrezemania",
+      "qty": 1.0,
+      "unit_price": 9500.0,
+      "line_total": 9500.0
+     },
+     {
+      "name": "Mamamia",
+      "qty": 1.0,
+      "unit_price": 12500.0,
+      "line_total": 12500.0
+     }
+    ],
+    "totals": {
+     "subtotal": 22000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 22000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 2360.0,
+   "prompt_tokens": 497,
+   "output_tokens": 166,
+   "cached_calls": 1,
+   "seconds": 3.707,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "087",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "VAIIIA E",
+      "qty": 4.0,
+      "unit_price": null,
+      "line_total": 36500.0
+     }
+    ],
+    "totals": {
+     "subtotal": 36500.0,
+     "discount": null,
+     "service": null,
+     "tax": 3650.0,
+     "total": 40150.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'VAIIIA E': qty 4 x unit_price 36500.00 = 146000.00, but line_total is 36500.00.",
+     "item_index": 0
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 2266.0,
+   "prompt_tokens": 1228,
+   "output_tokens": 239,
+   "cached_calls": 2,
+   "seconds": 3.539,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "088",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "STIXECLAIRS",
+      "qty": 1.0,
+      "unit_price": 19000.0,
+      "line_total": 19000.0
+     },
+     {
+      "name": "ALMONDCREAM CHEESE",
+      "qty": 1.0,
+      "unit_price": 28000.0,
+      "line_total": 28000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 47000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 47000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 19219.0,
+   "prompt_tokens": 513,
+   "output_tokens": 173,
+   "cached_calls": 1,
+   "seconds": 20.529,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "089",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "XXLCrispy Chicken",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 0.0
+     },
+     {
+      "name": "ITEMS:1",
+      "qty": 1.0,
+      "unit_price": 40000.0,
+      "line_total": 40000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 40000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 40000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 5031.0,
+   "prompt_tokens": 483,
+   "output_tokens": 160,
+   "cached_calls": 1,
+   "seconds": 6.365,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     2,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "090",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "CIRENG PANDAWA",
+      "qty": 1.0,
+      "unit_price": 26818.0,
+      "line_total": 26818.0
+     }
+    ],
+    "totals": {
+     "subtotal": 26818.0,
+     "discount": null,
+     "service": null,
+     "tax": 2681.0,
+     "total": 29500.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 6031.0,
+   "prompt_tokens": 491,
+   "output_tokens": 124,
+   "cached_calls": 1,
+   "seconds": 7.879,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "091",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "BAKS0BNKS",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 15000.0
+     },
+     {
+      "name": "GORENGAN",
+      "qty": 6.0,
+      "unit_price": null,
+      "line_total": 6000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 21000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1000.0,
+   "prompt_tokens": 490,
+   "output_tokens": 154,
+   "cached_calls": 1,
+   "seconds": 2.535,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "092",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "901016 -TICKETCP",
+      "qty": 4.0,
+      "unit_price": 60000.0,
+      "line_total": 240000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 240000.0,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 240000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3703.0,
+   "prompt_tokens": 491,
+   "output_tokens": 127,
+   "cached_calls": 1,
+   "seconds": 4.943,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     0,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "093",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "THAI ICED TEA (L",
+      "qty": 1.0,
+      "unit_price": 16363.0,
+      "line_total": 16363.0
+     }
+    ],
+    "totals": {
+     "subtotal": 16363.0,
+     "discount": null,
+     "service": null,
+     "tax": 1636.0,
+     "total": 17999.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1125.0,
+   "prompt_tokens": 485,
+   "output_tokens": 125,
+   "cached_calls": 1,
+   "seconds": 2.278,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "094",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "TAHU GORENG",
+      "qty": 1.0,
+      "unit_price": 28000.0,
+      "line_total": 28000.0
+     },
+     {
+      "name": "CAKWE",
+      "qty": 1.0,
+      "unit_price": 17000.0,
+      "line_total": 17000.0
+     },
+     {
+      "name": "PHOTAICHINTR",
+      "qty": 1.0,
+      "unit_price": 63000.0,
+      "line_total": 63000.0
+     },
+     {
+      "name": "TEA",
+      "qty": 1.0,
+      "unit_price": 11000.0,
+      "line_total": 11000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 119000.0,
+     "discount": null,
+     "service": 8330.0,
+     "tax": 12733.0,
+     "total": 140063.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 3781.0,
+   "prompt_tokens": 581,
+   "output_tokens": 283,
+   "cached_calls": 1,
+   "seconds": 6.013,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     4,
+     4,
+     4
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "095",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "BASO TAHU",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 43181.0
+     },
+     {
+      "name": "ES JERUK",
+      "qty": null,
+      "unit_price": null,
+      "line_total": 13000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 56181.0,
+     "discount": null,
+     "service": null,
+     "tax": 5618.0,
+     "total": 62000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 1 'BASO TAHU': qty 143181 x unit_price 43181.00 = 6182698761.00, but line_total is 113000.00.",
+     "item_index": 0
+    },
+    {
+     "kind": "line_total_mismatch",
+     "message": "Item 2 'ES JERUK': qty 13000 x unit_price 56181.00 = 730353000.00, but line_total is 5618.00.",
+     "item_index": 1
+    },
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 118618.00 - discount 0.00 + service 0.00 + tax 61799.00 = 180417.00, but total is 62000.00 (difference -118417.00). Treating the tax as included gives 118618.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 11000.0,
+   "prompt_tokens": 1523,
+   "output_tokens": 341,
+   "cached_calls": 2,
+   "seconds": 12.052,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     2,
+     2,
+     2
+    ],
+    "wrong": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "096",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "BBQ Chicken",
+      "qty": 1.0,
+      "unit_price": 41000.0,
+      "line_total": 41000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 41000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1032.0,
+   "prompt_tokens": 487,
+   "output_tokens": 112,
+   "cached_calls": 1,
+   "seconds": 1.925,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "097",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "BUBUR GO",
+      "qty": 2.0,
+      "unit_price": 20000.0,
+      "line_total": 40000.0
+     },
+     {
+      "name": "PUYUH GO",
+      "qty": 2.0,
+      "unit_price": 3000.0,
+      "line_total": 6000.0
+     },
+     {
+      "name": "SATEZATIGO",
+      "qty": 3.0,
+      "unit_price": 3000.0,
+      "line_total": 9000.0
+     }
+    ],
+    "totals": {
+     "subtotal": null,
+     "discount": null,
+     "service": null,
+     "tax": null,
+     "total": 55000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 1657.0,
+   "prompt_tokens": 531,
+   "output_tokens": 213,
+   "cached_calls": 1,
+   "seconds": 3.404,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      0,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     3,
+     3,
+     3
+    ],
+    "wrong": []
+   }
+  },
+  {
+   "id": "098",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "BLACK PEPPER MEATBALL PAS",
+      "qty": 1.0,
+      "unit_price": 77000.0,
+      "line_total": 77000.0
+     },
+     {
+      "name": "TRUFFLE CREAM",
+      "qty": 1.0,
+      "unit_price": 59000.0,
+      "line_total": 59000.0
+     },
+     {
+      "name": "EARLGREY MILKTEA",
+      "qty": 1.0,
+      "unit_price": 215000.0,
+      "line_total": 215000.0
+     }
+    ],
+    "totals": {
+     "subtotal": 79000.0,
+     "discount": null,
+     "service": 12900.0,
+     "tax": 22790.0,
+     "total": 250590.0
+    }
+   },
+   "suspicious": true,
+   "violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 351000.00 - discount 0.00 + service 12900.00 + tax 22790.00 = 386690.00, but total is 250590.00 (difference -136100.00). Treating the tax as included gives 363900.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "first_violations": [
+    {
+     "kind": "total_mismatch",
+     "message": "Sum of line totals 351000.00 - discount 0.00 + service 12900.00 + tax 22790.00 = 386690.00, but total is 250590.00 (difference -136100.00). Treating the tax as included gives 363900.00, which does not match either. Cash rounding to 100/500 does not explain the difference.",
+     "item_index": null
+    }
+   ],
+   "attempts": 2,
+   "error": null,
+   "latency_ms": 9485.0,
+   "prompt_tokens": 1574,
+   "output_tokens": 478,
+   "cached_calls": 2,
+   "seconds": 13.17,
+   "calls": 2,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      0,
+      1,
+      1
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      1,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      0,
+      1,
+      1
+     ]
+    },
+    "items": [
+     0,
+     3,
+     3
+    ],
+    "wrong": [
+     "total",
+     "items"
+    ]
+   }
+  },
+  {
+   "id": "099",
+   "method": "B",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "receipt": {
+    "items": [
+     {
+      "name": "1FL-Xmas 30Off",
+      "qty": 1.0,
+      "unit_price": 68180.0,
+      "line_total": 68180.0
+     }
+    ],
+    "totals": {
+     "subtotal": 68180.0,
+     "discount": 0.0,
+     "service": 0.0,
+     "tax": 6818.0,
+     "total": 75000.0
+    }
+   },
+   "suspicious": false,
+   "violations": [],
+   "first_violations": [],
+   "attempts": 1,
+   "error": null,
+   "latency_ms": 7766.0,
+   "prompt_tokens": 595,
+   "output_tokens": 129,
+   "cached_calls": 1,
+   "seconds": 10.383,
+   "calls": 1,
+   "gold_consistent": true,
+   "score": {
+    "fields": {
+     "subtotal": [
+      1,
+      0,
+      0
+     ],
+     "discount": [
+      0,
+      0,
+      0
+     ],
+     "service": [
+      0,
+      0,
+      0
+     ],
+     "tax": [
+      1,
+      0,
+      0
+     ],
+     "total": [
+      1,
+      0,
+      0
+     ]
+    },
+    "items": [
+     1,
+     1,
+     1
+    ],
+    "wrong": []
    }
   }
  ]

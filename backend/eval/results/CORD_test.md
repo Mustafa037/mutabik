@@ -1,9 +1,10 @@
 | Method | Model | Totals F1 | Item F1 | Correct receipts | Suspicious precision / recall | Silent errors | s / receipt | Tokens / receipt | $ / 1k receipts* |
 |---|---|---|---|---|---|---|---|---|---|
 | **A** PaddleOCR + parser, no LLM | — | 1.8% | — | 1.1% | 98.9% / 100.0% | 0 | 7.1 | — | — |
-| **B** OCR text → LLM (partial: 35/100) | gemini-3.1-flash-lite | 87.3% | 82.1% | 78.1% | 100.0% / 57.1% | 3 | 13.5 | 991 | 0.57 |
+| **B** OCR text → LLM | gemini-3.1-flash-lite | 90.6% | 80.7% | 84.9% | 100.0% / 64.3% | 5 | 11.0 | 941 | 0.54 |
 | **C** image → LLM | gemini-3.1-flash-lite | 96.0% | 94.4% | 97.8% | — / 0.0% | 2 | 21.1 | 1,711 | 0.70 |
 | **D** image + OCR text → LLM | gemini-3.1-flash-lite | 93.8% | 93.7% | 97.8% | — / 0.0% | 2 | 7.7 | 1,834 | 0.72 |
+| **B-open** OCR text → open-weights LLM | gemma-4-26b-a4b-it | 63.5% | 44.6% | 48.4% | 97.6% / 83.3% | 8 | 19.9 | 1,690 | — |
 
 CORD v2 `test` split, 100 receipts. Every answer is checked by the same rules (item rules, tolerance 0.02, tax-included accepted, cash rounding 100/500 IDR); a failing answer is retried once with the violations, then flagged as suspicious.
 
