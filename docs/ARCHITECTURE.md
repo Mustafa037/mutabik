@@ -150,7 +150,7 @@ Telefon için ayrı, ince bir arayüz; FastAPI `/m/` altında statik olarak suna
 - **Gerçek hata fişleri testi** (`tests/test_real_receipts.py`): gerçek bir fiş yanlış okunduğunda OCR satırları *önce* bu dosyaya eklenir, test kırılırken görülür, sonra kod düzeltilir. Fişlerdeki kişisel/terminal bilgileri çıkarılır.
 - `backend/tests` (pytest): reconciler (yöntemler ve ödeme kontrolü dahil), parser (tutar/tarih/anahtar kelime/OCR hataları/gerçek fiş düzeni), kategori, işletme anahtarı, yön düzeltme, veritabanı göçü ve **tüm API** (gerçek SQLite + gerçek ön işleme, OCR yerine sahte motor → hızlı, model gerektirmez).
 - `backend/eval`: tüm hattın alan bazlı doğruluğunu ölçer; sentetik bozulmalarla (döndürme, bulanıklık, gürültü, loş ışık, eğiklik) dayanıklılığı gösterir. **Gerçek fişlerinizle** `python -m eval.evaluate --dir klasörünüz` çalıştırıp gerçek sayıyı README'ye yazın.
-- `backend/eval/cord`: CORD v2 test setinde A/B/C/D yöntemleri aynı kurallarla (README tablosu). Sonuçlar `eval/results/*.json`, tablo betikle üretilir.
+- `backend/eval/cord`: CORD v2 test setinde A/B/C/D/B-open yöntemleri aynı kurallarla (README tablosu). Sonuçlar `eval/results/*.json`, tablo betikle üretilir.
 - GitHub Actions: her push'ta testler; `cord-eval-smoke` işi 20 CORD fişini önbellekten, API anahtarı olmadan koşar (`eval/cord/fixture`).
 
 ## 8. Sınırlar

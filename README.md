@@ -1,8 +1,8 @@
 # Mutabık
 
-**Okuduğunu doğrulayan fiş OCR'ı.** Fiş fotoğrafını okur, sonucu **Matrah + KDV = Toplam** kuralıyla kontrol eder; tutmayan fişi nedeniyle birlikte "şüpheli" işaretler. Türkçe ve İngilizce fişleri okur. Ücretli API, bulut ve GPU gerektirmez; isteğe bağlı LLM ile kalem çıkarımı Gemini'nin ücretsiz katmanını kullanır.
+**Okuduğunu aritmetik kurallarla doğrulayan fiş okuma sistemi.** Yerel OCR hattı (OpenCV + PaddleOCR, CPU) Türkçe ve İngilizce fiş fotoğraflarından toplamları okur, sonucu **Matrah + KDV = Toplam** ve **Nakit − Para Üstü = Toplam** kurallarıyla kontrol eder; tutmayan fişi sessizce kaydetmek yerine nedeniyle birlikte "şüpheli" işaretler. İsteğe bağlı LLM katmanı (Gemini API ücretsiz katmanı ve Gemma 4) ise fişteki ürün satırlarını (kalemleri) çıkarır ve aynı kural denetiminden geçirir: hesap tutmazsa modele hatayla birlikte bir kez daha sorulur, yine tutmazsa şüpheli işaretlenir.
 
-*English: a receipt OCR pipeline that cross-checks each reading (subtotal + tax = total, cash − change = total) and flags only the receipts whose numbers don't add up. Python, FastAPI, PaddleOCR (CPU), OpenCV, SQLite, Streamlit, mobile PWA. Runs locally. An optional LLM path (Gemini API free tier) reads line items and passes the same kind of rule check: see the [CORD benchmark](#llm-line-item-extraction-cord-benchmark).*
+*English: a receipt reading system that verifies every reading with deterministic arithmetic rules. The local pipeline (Python, FastAPI, OpenCV, PaddleOCR on CPU, SQLite, Streamlit, mobile PWA) reads totals and checks `subtotal + tax = total` and `cash − change = total`, flagging only the receipts that don't add up. An optional LLM layer (Gemini API free tier and Gemma 4) extracts individual line items under the same rule check — a failing answer is retried once with the violations, then flagged as suspicious: see the [CORD benchmark](#llm-line-item-extraction-cord-benchmark).*
 
 ## Ekran görüntüleri
 
@@ -39,6 +39,8 @@ flowchart LR
 2. **OCR:** PaddleOCR her satırı kutu ve güvenle verir. OCR hata yapabilir (`Ş` → `$`, `*94,00` → `494,00`).
 3. **Ayrıştırma:** kurallar ve satır düzeni ile işletme, tarih, matrah, KDV, toplam, KDV oranı ve ödeme bulunur.
 4. **Mutabakat:** `Matrah + KDV = Toplam` kontrol edilir. Matrah basılı değilse `KDV %10 9,68` satırından toplamdan bağımsız türetilir. İkinci kontrol ödemedir (`nakit − para üstü = toplam`); `*94,00`'ı `494,00` okuyan bir hata böyle yakalanır. Kanıt tutmazsa fiş şüpheli olur, tutarı sessizce değiştirmez.
+
+İsteğe bağlı **LLM ile kalem çıkarımı** yolunda ürün satırlarını (`adet × birim fiyat = satır tutarı`) ve toplamları model okur; aynı deterministik kurallar cevabı denetler, tutmayan cevabı hatasıyla birlikte bir kez daha sorar ([CORD kıyası](#llm-line-item-extraction-cord-benchmark)).
 
 Ayrıntılar: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 
@@ -98,7 +100,7 @@ cd backend && pip install -r requirements-dev.txt && python -m pytest
 cd frontend && python -m pytest
 ```
 
-366 test (277 backend, 89 frontend). Backend testleri sahte OCR motoruyla çalışır; veritabanı, ön işleme ve HTTP katmanı gerçektir. LLM çağrıları sahte istemciyle test edilir, ağa çıkılmaz.
+367 test (278 backend, 89 frontend). Backend testleri sahte OCR motoruyla çalışır; veritabanı, ön işleme ve HTTP katmanı gerçektir. LLM çağrıları sahte istemciyle test edilir, ağa çıkılmaz.
 
 ## Doğruluk ölçümü
 

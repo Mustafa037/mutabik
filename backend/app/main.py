@@ -73,8 +73,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="Akıllı Harcama & Fiş Mutabakat Sistemi",
     description=(
-        "Reads Turkish and English receipts (OpenCV + PaddleOCR), extracts merchant, date, "
-        "tax and total, and reconciles subtotal + tax against the total."
+        "Reads Turkish and English receipts locally (OpenCV + PaddleOCR) and checks subtotal + tax = total; "
+        "an optional LLM path (Gemini / Gemma 4) extracts line items under the same arithmetic rule check."
     ),
     version=__version__,
     lifespan=lifespan,
