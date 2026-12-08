@@ -167,13 +167,14 @@ def test_gemini_request_format(tmp_path: Path) -> None:
     assert parts[0]["inline_data"]["mime_type"] == "image/jpeg" and parts[1]["text"] == "read"
     assert payload["generationConfig"]["responseSchema"] == schema
     assert payload["generationConfig"]["responseMimeType"] == "application/json"
+    assert payload["generationConfig"]["maxOutputTokens"] == 2048
 
 
 def test_groq_is_text_only_and_reads_usage(tmp_path: Path) -> None:
     reply = json.dumps(
         {"choices": [{"message": {"content": '{"items": []}'}}], "usage": {"prompt_tokens": 50, "completion_tokens": 9}}
     ).encode()
-    client, transport, _ = _client(tmp_path, [(200, {}, reply)])
+    client, transport, _ = _client(tmp_path, [(200, {}, reply)], max_output_tokens=1024)
     with pytest.raises(ValueError):
         client.generate(LLMRequest(prompt="x", provider="groq", image=b"1"))
     response = client.generate(LLMRequest(prompt="return JSON", provider="groq", schema={"type": "OBJECT"}))
@@ -181,6 +182,7 @@ def test_groq_is_text_only_and_reads_usage(tmp_path: Path) -> None:
     url, headers, body = transport.requests[0]
     assert url.endswith("/chat/completions") and headers["Authorization"] == f"Bearer {SECRET}"
     assert json.loads(body)["response_format"] == {"type": "json_object"}
+    assert json.loads(body)["max_tokens"] == 1024
 
 
 def test_gemini_without_candidates_is_an_error(tmp_path: Path) -> None:

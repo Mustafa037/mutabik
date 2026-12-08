@@ -140,6 +140,7 @@ class LLMConfig:
     offline: bool = False
     timeout_s: float = 120.0
     max_retries: int = 3
+    max_output_tokens: int = 2048  # stops runaway repetition loops (e.g. Gemma 4) before socket timeout
 
     @classmethod
     def from_env(cls) -> "LLMConfig":
@@ -153,6 +154,7 @@ class LLMConfig:
             cache_dir=Path(os.environ.get("LLM_CACHE_DIR") or DEFAULT_CACHE_DIR),
             offline=os.environ.get("LLM_OFFLINE", "0").strip().lower() in ("1", "true", "yes"),
             max_retries=_env_int("LLM_MAX_RETRIES", cls.max_retries, 0),
+            max_output_tokens=_env_int("LLM_MAX_OUTPUT_TOKENS", cls.max_output_tokens, 1),
         )
 
     def model_for(self, provider: str) -> str:
@@ -280,7 +282,7 @@ class LLMClient:
         if not api_key:
             raise LLMError(f"{KEY_ENV[request.provider]} is not set; add it to the .env file in the repo root.")
 
-        url, headers, body = self._build(request, model, api_key)
+        url, headers, body = self._build(request, model, api_key, self.config.max_output_tokens)
         data, latency_ms = self._send(request.provider, url, headers, body)
         text, prompt_tokens, output_tokens = self._parse(request.provider, data)
         response = LLMResponse(text, request.provider, model, prompt_tokens, output_tokens, round(latency_ms, 1), False, key)
@@ -314,7 +316,9 @@ class LLMClient:
 
     # -- request / response formats --------------------------------------------------------
     @staticmethod
-    def _build(request: LLMRequest, model: str, api_key: str) -> tuple[str, dict[str, str], bytes]:
+    def _build(
+        request: LLMRequest, model: str, api_key: str, max_output_tokens: int = 2048
+    ) -> tuple[str, dict[str, str], bytes]:
         """URL, headers and JSON body for ``request``."""
         if request.provider == "gemini":
             parts: list[dict[str, Any]] = []
@@ -323,7 +327,7 @@ class LLMClient:
                     {"inline_data": {"mime_type": request.image_mime, "data": base64.b64encode(request.image).decode("ascii")}}
                 )
             parts.append({"text": request.prompt})
-            generation: dict[str, Any] = {"temperature": request.temperature}
+            generation: dict[str, Any] = {"temperature": request.temperature, "maxOutputTokens": max_output_tokens}
             if request.schema is not None:
                 generation["responseMimeType"] = "application/json"
                 generation["responseSchema"] = request.schema
@@ -334,6 +338,7 @@ class LLMClient:
             body = {
                 "model": model,
                 "temperature": request.temperature,
+                "max_tokens": max_output_tokens,
                 "messages": [{"role": "user", "content": request.prompt}],
             }
             if request.schema is not None:
