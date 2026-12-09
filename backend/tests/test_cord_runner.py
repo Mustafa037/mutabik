@@ -174,12 +174,12 @@ def test_table_uses_full_runs_in_method_order(tmp_path: Path) -> None:
     text = table.render(results, "test")
     rows = [line for line in text.splitlines() if line.startswith("| **")]
     assert rows[0].startswith("| **A**") and "| 10.0% | — |" in rows[0]
-    assert "(partial: 2/3)" in rows[1] and "| 90.0% | 75.0% |" in rows[1] and "| 0.75 |" in rows[1]
+    assert "(kısmi: 2/3)" in rows[1] and "| 90.0% | 75.0% |" in rows[1] and "| 0.75 |" in rows[1]
     assert "1,500" in rows[1]  # tokens per receipt
 
 
 def test_table_without_results() -> None:
-    assert "No full CORD test results" in table.render([], "test")
+    assert "Henüz tam CORD test sonucu yok" in table.render([], "test")
 
 
 def test_update_readme_replaces_only_the_block(tmp_path: Path) -> None:

@@ -3,7 +3,7 @@
 Usage (from ``backend/``)::
 
     python -m eval.cord.table --split test
-    python -m eval.cord.table --split test --out eval/results/CORD_test.md --readme ../README.md
+    python -m eval.cord.table --split test --out eval/results/CORD_test.md --readme ../docs/CORD_KIYASI.md
 
 ``--readme`` replaces the text between ``<!-- cord-table:start -->`` and ``<!-- cord-table:end -->``.
 Only full runs are used (files from ``--limit`` runs end in ``_first<N>`` and are ignored).
@@ -21,12 +21,12 @@ from eval.cord import SPLITS
 RESULTS_DIR: Final[Path] = Path(__file__).resolve().parents[1] / "results"
 METHOD_ORDER: Final[tuple[str, ...]] = ("A", "B", "C", "D", "B-open", "B-groq")
 DESCRIPTIONS: Final[dict[str, str]] = {
-    "A": "PaddleOCR + parser, no LLM",
-    "B": "OCR text → LLM",
-    "C": "image → LLM",
-    "D": "image + OCR text → LLM",
-    "B-open": "OCR text → open-weights LLM",
-    "B-groq": "OCR text → LLM on Groq",
+    "A": "PaddleOCR + ayrıştırıcı, LLM yok",
+    "B": "OCR metni → LLM",
+    "C": "görsel → LLM",
+    "D": "görsel + OCR metni → LLM",
+    "B-open": "OCR metni → açık ağırlıklı LLM",
+    "B-groq": "OCR metni → Groq üzerinde LLM",
 }
 START: Final[str] = "<!-- cord-table:start -->"
 END: Final[str] = "<!-- cord-table:end -->"
@@ -54,10 +54,10 @@ def _num(value: Optional[float], digits: int = 1) -> str:
 def render(results: list[dict[str, Any]], split: str) -> str:
     """Markdown table (plus notes) for ``results``."""
     if not results:
-        return f"_No full CORD {split} results yet: run `python -m eval.cord --split {split}`._\n"
+        return f"_Henüz tam CORD {split} sonucu yok: `python -m eval.cord --split {split}` çalıştırın._\n"
     lines = [
-        "| Method | Model | Totals F1 | Item F1 | Correct receipts | Suspicious precision / recall | Silent errors "
-        "| s / receipt | Tokens / receipt | $ / 1k receipts* |",
+        "| Yöntem | Model | Toplam F1 | Kalem F1 | Doğru fiş | Şüpheli kesinlik / duyarlılık | Sessiz hata "
+        "| sn / fiş | Token / fiş | $ / 1000 fiş* |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for payload in results:
@@ -67,7 +67,7 @@ def render(results: list[dict[str, Any]], split: str) -> str:
         cost = m["cost_per_receipt_usd"]
         name = f"**{payload['method']}** {DESCRIPTIONS.get(payload['method'], '')}"
         if not payload["complete"]:
-            name += f" (partial: {m['n']}/{payload['n_total']})"
+            name += f" (kısmi: {m['n']}/{payload['n_total']})"
         lines.append(
             "| "
             + " | ".join(
@@ -90,17 +90,17 @@ def render(results: list[dict[str, Any]], split: str) -> str:
     judged = results[0]["metrics"]["suspicious"]["judged"]
     lines += [
         "",
-        f"CORD v2 `{split}` split, {n} receipts. Every answer is checked by the same rules ({results[0]['rules']}); "
-        "a failing answer is retried once with the violations, then flagged as suspicious.",
+        f"CORD v2 `{split}` bölümü, {n} fiş. Her cevap aynı kurallarla denetlenir (aşağıdaki Kurallar bölümüne bakın); "
+        "kuralı bozan cevap ihlallerle birlikte bir kez daha sorulur, yine bozuksa şüpheli işaretlenir.",
         "",
-        f"- *Correct receipts* and *suspicious precision / recall* use the {judged} receipts whose gold labels pass the "
-        "rules themselves. A receipt is wrong when total, tax, service, discount or the line amounts differ from the "
-        "gold label (item names are scored only in Item F1).",
-        "- *Silent errors*: wrong answers that were not flagged.",
-        "- *s / receipt*: OCR time on a laptop CPU plus the latency of the LLM calls that answered (rate-limit and "
-        "retry waits excluded); free-tier latency varies with load.",
-        "- \\* Paid-tier equivalent from token counts (`eval/cord/prices.json`); the runs used the free tier. "
-        "A has no item extraction.",
+        f"- *Doğru fiş* ile *şüpheli kesinlik / duyarlılık*, etiketi kuralları kendisi geçen {judged} fişle hesaplanır. "
+        "Toplam, vergi, servis, indirim ya da satır tutarları etiketten farklıysa fiş yanlış sayılır "
+        "(kalem adları yalnızca Kalem F1'de puanlanır).",
+        "- *Sessiz hata*: şüpheli işaretlenmeyen yanlış cevaplar.",
+        "- *sn / fiş*: dizüstü CPU'da OCR süresi ile cevabı veren LLM çağrılarının gecikmesi "
+        "(hız sınırı ve yeniden deneme beklemeleri hariç); ücretsiz katmanda gecikme yüke göre değişir.",
+        "- \\* Token sayılarından hesaplanan ücretli katman karşılığı (`eval/cord/prices.json`); koşular ücretsiz "
+        "katmanda yapıldı. A kalem çıkarmaz.",
     ]
     return "\n".join(lines) + "\n"
 
