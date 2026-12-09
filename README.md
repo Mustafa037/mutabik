@@ -1,5 +1,7 @@
 # Mutabık
 
+**Türkçe** · [English](README.en.md)
+
 **Okuduğunu doğrulayan fiş okuma sistemi.** Yerel OCR hattı (OpenCV + PaddleOCR, CPU) Türkçe ve İngilizce fiş fotoğraflarından toplamları okur, sonucu **Matrah + KDV = Toplam** ve **Nakit − Para Üstü = Toplam** kurallarıyla kontrol eder; tutmayan fişi sessizce kaydetmek yerine nedeniyle birlikte "şüpheli" işaretler. İsteğe bağlı LLM katmanı ürün satırlarını da çıkarır ve aynı kurallardan geçirir.
 
 *English: a receipt reader that checks every reading with arithmetic rules (subtotal + tax = total, cash − change = total) and flags only the receipts that don't add up. Local pipeline (Python, FastAPI, OpenCV, PaddleOCR on CPU, SQLite, Streamlit, mobile PWA) plus an optional LLM line-item layer under the same rules.*
